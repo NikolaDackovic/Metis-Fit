@@ -1,4 +1,4 @@
-import { LOCALE_INFO, type SupportedLocale } from '@grit/translations';
+import { LOCALE_INFO, type SupportedLocale } from '@grit/translations/core';
 import { Check, Languages, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

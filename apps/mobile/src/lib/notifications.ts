@@ -1,5 +1,5 @@
 import type { NotificationDto, NotificationListDto } from '@grit/validation';
-import { INTL_LOCALE, normalizeLocale } from '@grit/translations';
+import { INTL_LOCALE, normalizeLocale } from '@grit/translations/core';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { api } from './api';

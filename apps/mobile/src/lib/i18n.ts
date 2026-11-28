@@ -1,11 +1,11 @@
 import {
-  createI18n,
   isRtl,
   LOCALE_INFO,
   normalizeLocale,
   SUPPORTED_LOCALES,
   type SupportedLocale,
-} from '@grit/translations';
+} from '@grit/translations/core';
+import { createLazyI18n, loadLocale } from '@grit/translations/lazy';
 import { getLocales } from 'expo-localization';
 import type { i18n } from 'i18next';
 import { initReactI18next } from 'react-i18next';
@@ -29,11 +29,12 @@ export async function setupI18n(): Promise<i18n> {
   syncNativeDirection(isRtl(lng));
   // Web: the first visit in Arabic (browser language) reloads once with the right direction.
   if (Platform.OS === 'web' && isRtl(lng) !== startupRtl) window.location.reload();
-  return createI18n(lng, {}, [initReactI18next]);
+  return createLazyI18n(lng, {}, [initReactI18next]);
 }
 
 export async function setAppLocale(instance: i18n, lng: SupportedLocale) {
   await secureStorage.setItem(KEY, lng);
+  await loadLocale(instance, lng);
   await instance.changeLanguage(lng);
   // Switching to or from Arabic flips the whole layout, which needs a restart on phones.
   applyDirection(isRtl(lng), {

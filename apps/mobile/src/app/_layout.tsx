@@ -26,7 +26,7 @@ import { rememberBrandColors } from '@/lib/brand-boot';
 import { setupI18n } from '@/lib/i18n';
 import { clubShortName, useClub } from '@/lib/queries';
 import { useWorkout } from '@/lib/workout-store';
-import { setClubName } from '@grit/translations';
+import { setClubName } from '@grit/translations/core';
 import { useTranslation } from 'react-i18next';
 import { OfflineBanner } from '@/components/OfflineBanner';
 import { watchGlobalErrors } from '@/lib/crash-report';
