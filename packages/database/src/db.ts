@@ -827,6 +827,7 @@ export interface MuscleGroupTranslations {
 }
 
 export interface NotificationPreferences {
+  bedtime: string | null;
   classes: Generated<boolean>;
   club: Generated<boolean>;
   coaching: Generated<boolean>;
@@ -834,6 +835,7 @@ export interface NotificationPreferences {
   push_enabled: Generated<boolean>;
   updated_at: Generated<Timestamp>;
   user_id: string;
+  water_reminder: Generated<boolean>;
 }
 
 export interface Notifications {

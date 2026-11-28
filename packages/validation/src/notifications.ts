@@ -66,6 +66,13 @@ export const notificationPreferencesDto = z.object({
   coaching: z.boolean(),
   /** Promotions; stored as the member's marketing consent (members only). */
   marketing: z.boolean(),
+  /** Water reminders during the day while today's goal is not reached. */
+  waterReminder: z.boolean(),
+  /** Bedtime (HH:MM); a reminder comes 30 minutes before. Null = off. */
+  bedtime: z
+    .string()
+    .regex(/^([01]\d|2[0-3]):[0-5]\d$/)
+    .nullable(),
 });
 export type NotificationPreferencesDto = z.infer<typeof notificationPreferencesDto>;
 export const updateNotificationPreferencesBody = notificationPreferencesDto.partial();

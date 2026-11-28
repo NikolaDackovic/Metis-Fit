@@ -716,6 +716,14 @@
       "trainer_day": {
         "title": "今日安排：团课 {{classes}}，私教 {{sessions}}",
         "body": "第一节在 {{time}}。完整日程在「工作」标签中。"
+      },
+      "water_reminder": {
+        "title": "该喝杯水了",
+        "body": "今天：{{ml}} / {{goal}} 毫升。喝完记得记录。"
+      },
+      "bedtime_reminder": {
+        "title": "快到睡觉时间了",
+        "body": "计划 {{time}} 睡觉。放下手机，放松一下。"
       }
     },
     "notifications": {
@@ -736,7 +744,13 @@
       "marketing": "优惠和折扣",
       "marketing_hint": "俱乐部优惠。你可以随时撤回同意。",
       "coaching": "指导与提醒",
-      "coaching_hint": "每周报告、休息几天后的训练提醒以及测量提醒"
+      "coaching_hint": "每周报告、休息几天后的训练提醒以及测量提醒",
+      "reminders": "提醒",
+      "water": "喝水提醒",
+      "water_hint": "在 11、14、17 和 20 点提醒，达到每日目标后不再提醒。",
+      "bedtime": "睡眠提醒",
+      "bedtime_hint": "睡前半小时提醒。",
+      "bedtime_pick": "我的睡觉时间"
     },
     "loyalty": {
       "title": "{{club}} 积分",

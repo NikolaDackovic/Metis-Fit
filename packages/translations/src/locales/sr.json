@@ -2968,6 +2968,14 @@
       "trainer_day": {
         "title": "Tvoj dan: grupni {{classes}}, personalni {{sessions}}",
         "body": "Prvi termin je {{time}}. Ceo raspored je u kartici Posao."
+      },
+      "water_reminder": {
+        "title": "Vreme je za čašu vode",
+        "body": "Danas: {{ml}} od {{goal}} ml. Upiši kad popiješ."
+      },
+      "bedtime_reminder": {
+        "title": "Uskoro na spavanje",
+        "body": "Planirani odlazak na spavanje u {{time}}. Odloži telefon i opusti se."
       }
     },
     "notifications": {
@@ -2988,7 +2996,13 @@
       "marketing": "Akcije i popusti",
       "marketing_hint": "Ponude kluba. Saglasnost možete povući u svakom trenutku.",
       "coaching": "Vođenje i podsetnici",
-      "coaching_hint": "Nedeljni izveštaj, podsetnik za trening posle par dana pauze i za merenje"
+      "coaching_hint": "Nedeljni izveštaj, podsetnik za trening posle par dana pauze i za merenje",
+      "reminders": "Podsetnici",
+      "water": "Podsetnik za vodu",
+      "water_hint": "U 11, 14, 17 i 20 h, samo dok ne popiješ dnevni cilj.",
+      "bedtime": "Podsetnik za san",
+      "bedtime_hint": "Pola sata pre vremena za spavanje.",
+      "bedtime_pick": "Idem na spavanje u"
     },
     "loyalty": {
       "title": "{{club}} poeni",

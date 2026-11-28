@@ -1,13 +1,16 @@
 import type { NotificationPreferencesDto } from '@grit/validation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Toggle } from '@/components/Toggle';
 import { useWebPushState, WebPushCard } from '@/components/WebPushCard';
-import { Card, Skeleton } from '@/components/ui';
+import { Card, SectionTitle, Skeleton } from '@/components/ui';
 import { api } from '@/lib/api';
 import { pushSupported } from '@/lib/push';
-import { color, type } from '@/theme';
+import { color, fonts, type } from '@/theme';
+
+type BoolPref = Exclude<keyof NotificationPreferencesDto, 'bedtime'>;
+const BEDTIMES = ['21:30', '22:00', '22:30', '23:00', '23:30', '00:00'];
 
 /** Push and per-category notification switches (also shown in Profile). */
 export function NotificationPrefs() {
@@ -31,7 +34,7 @@ export function NotificationPrefs() {
     onSuccess: (d) => qc.setQueryData(key, d),
   });
   if (!q.data) return <Skeleton height={220} />;
-  const rows: Array<{ k: keyof NotificationPreferencesDto; label: string; hint: string }> = [
+  const rows: Array<{ k: BoolPref; label: string; hint: string }> = [
     ...(pushSupported || webPush === 'on'
       ? [
           {
@@ -81,6 +84,49 @@ export function NotificationPrefs() {
           </View>
         ))}
       </Card>
+      <SectionTitle>{t('app.notifications.reminders')}</SectionTitle>
+      <Card style={{ gap: 0, paddingVertical: 4 }}>
+        <View style={styles.pref}>
+          <View style={{ flex: 1 }}>
+            <Text style={type.body}>{t('app.notifications.water')}</Text>
+            <Text style={type.bodySm}>{t('app.notifications.water_hint')}</Text>
+          </View>
+          <Toggle
+            value={q.data.waterReminder}
+            onValueChange={(v) => save.mutate({ waterReminder: v })}
+            accessibilityLabel={t('app.notifications.water')}
+          />
+        </View>
+        <View style={[styles.pref, styles.divider]}>
+          <View style={{ flex: 1 }}>
+            <Text style={type.body}>{t('app.notifications.bedtime')}</Text>
+            <Text style={type.bodySm}>{t('app.notifications.bedtime_hint')}</Text>
+          </View>
+          <Toggle
+            value={q.data.bedtime !== null}
+            onValueChange={(v) => save.mutate({ bedtime: v ? '23:00' : null })}
+            accessibilityLabel={t('app.notifications.bedtime')}
+          />
+        </View>
+        {q.data.bedtime !== null && (
+          <View style={styles.times} accessibilityLabel={t('app.notifications.bedtime_pick')}>
+            {BEDTIMES.map((time) => {
+              const on = q.data!.bedtime === time;
+              return (
+                <Pressable
+                  key={time}
+                  onPress={() => save.mutate({ bedtime: time })}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected: on }}
+                  style={[styles.chip, on && styles.chipOn]}
+                >
+                  <Text style={[styles.chipText, on && { color: color.onAccent }]}>{time}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        )}
+      </Card>
     </>
   );
 }
@@ -88,4 +134,15 @@ export function NotificationPrefs() {
 const styles = StyleSheet.create({
   pref: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
   divider: { borderTopWidth: 1, borderTopColor: color.border.subtle },
+  times: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingBottom: 12 },
+  chip: {
+    paddingHorizontal: 12,
+    height: 34,
+    borderRadius: 17,
+    borderWidth: 1,
+    borderColor: color.border.subtle,
+    justifyContent: 'center',
+  },
+  chipOn: { backgroundColor: color.accent[500], borderColor: color.accent[500] },
+  chipText: { fontFamily: fonts.semibold, fontSize: 13, color: color.text.primary },
 });

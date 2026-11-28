@@ -23,6 +23,8 @@ const DEFAULT_PREFS: NotificationPreferencesDto = {
   club: true,
   coaching: true,
   marketing: false,
+  waterReminder: false,
+  bedtime: null,
 };
 
 async function inbox(tx: Tx, userId: string): Promise<NotificationListDto> {
@@ -61,7 +63,15 @@ async function prefs(tx: Tx, userId: string): Promise<NotificationPreferencesDto
     .then((r) => r.rows[0]!.ok);
   const p = await tx
     .selectFrom('notification_preferences')
-    .select(['push_enabled', 'membership', 'classes', 'club', 'coaching'])
+    .select([
+      'push_enabled',
+      'membership',
+      'classes',
+      'club',
+      'coaching',
+      'water_reminder',
+      'bedtime',
+    ])
     .where('user_id', '=', userId)
     .executeTakeFirst();
   return p
@@ -72,6 +82,8 @@ async function prefs(tx: Tx, userId: string): Promise<NotificationPreferencesDto
         club: p.club,
         coaching: p.coaching,
         marketing,
+        waterReminder: p.water_reminder,
+        bedtime: p.bedtime?.slice(0, 5) ?? null,
       }
     : { ...DEFAULT_PREFS, marketing };
 }
@@ -126,6 +138,8 @@ export function createNotificationService(db: Kysely<DB>) {
           classes: next.classes,
           club: next.club,
           coaching: next.coaching,
+          water_reminder: next.waterReminder,
+          bedtime: next.bedtime,
         };
         await tx
           .insertInto('notification_preferences')

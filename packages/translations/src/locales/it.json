@@ -730,6 +730,14 @@
       "trainer_day": {
         "title": "La tua giornata: corsi {{classes}}, sessioni {{sessions}}",
         "body": "Il primo è {{time}}. Il programma completo è nella scheda Lavoro."
+      },
+      "water_reminder": {
+        "title": "È ora di un bicchiere d'acqua",
+        "body": "Oggi: {{ml}} di {{goal}} ml. Segnalo quando bevi."
+      },
+      "bedtime_reminder": {
+        "title": "Presto a dormire",
+        "body": "Ora di dormire prevista {{time}}. Metti giù il telefono e rilassati."
       }
     },
     "notifications": {
@@ -750,7 +758,13 @@
       "marketing": "Offerte e sconti",
       "marketing_hint": "Offerte del club. Puoi revocare il consenso in qualsiasi momento.",
       "coaching": "Accompagnamento e promemoria",
-      "coaching_hint": "Riepilogo settimanale, promemoria dopo qualche giorno di pausa e per le misurazioni"
+      "coaching_hint": "Riepilogo settimanale, promemoria dopo qualche giorno di pausa e per le misurazioni",
+      "reminders": "Promemoria",
+      "water": "Promemoria acqua",
+      "water_hint": "Alle 11, 14, 17 e 20, solo finché non raggiungi l'obiettivo.",
+      "bedtime": "Promemoria sonno",
+      "bedtime_hint": "Mezz'ora prima di dormire.",
+      "bedtime_pick": "Vado a dormire alle"
     },
     "loyalty": {
       "title": "Punti {{club}}",

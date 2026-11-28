@@ -730,6 +730,14 @@
       "trainer_day": {
         "title": "Dein Tag: Kurse {{classes}}, Termine {{sessions}}",
         "body": "Der erste ist {{time}}. Dein ganzer Plan ist im Tab Arbeit."
+      },
+      "water_reminder": {
+        "title": "Zeit für ein Glas Wasser",
+        "body": "Heute: {{ml}} von {{goal}} ml. Trag es ein, wenn du trinkst."
+      },
+      "bedtime_reminder": {
+        "title": "Bald Schlafenszeit",
+        "body": "Geplante Schlafenszeit {{time}}. Leg das Handy weg und entspann dich."
       }
     },
     "notifications": {
@@ -750,7 +758,13 @@
       "marketing": "Angebote und Rabatte",
       "marketing_hint": "Angebote des Clubs. Du kannst die Einwilligung jederzeit widerrufen.",
       "coaching": "Begleitung und Erinnerungen",
-      "coaching_hint": "Wochenbericht, Erinnerung nach ein paar Tagen Pause und ans Messen"
+      "coaching_hint": "Wochenbericht, Erinnerung nach ein paar Tagen Pause und ans Messen",
+      "reminders": "Erinnerungen",
+      "water": "Wasser-Erinnerung",
+      "water_hint": "Um 11, 14, 17 und 20 Uhr, nur bis du dein Tagesziel erreichst.",
+      "bedtime": "Schlaf-Erinnerung",
+      "bedtime_hint": "Eine halbe Stunde vor der Schlafenszeit.",
+      "bedtime_pick": "Meine Schlafenszeit"
     },
     "loyalty": {
       "title": "{{club}}-Punkte",

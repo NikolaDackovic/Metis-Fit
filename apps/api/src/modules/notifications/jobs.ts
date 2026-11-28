@@ -244,6 +244,45 @@ export interface JobResult {
   pushed: number;
 }
 
+/** Water at 11, 14, 17 and 20 h (first half hour) for those who asked, while today's goal is not met. */
+async function waterReminder(db: Kysely<DB>, at: Date) {
+  const hour = sql`extract(hour from ${local(at)})::int`;
+  return sql`
+    insert into public.notifications (club_id, user_id, kind, category, params, link, dedupe_key, push_status)
+    select null, m.user_id, 'water_reminder', 'coaching',
+           jsonb_build_object('ml', coalesce(c.water_ml, 0), 'goal', g.goal), '/today',
+           'water:' || ${today(at)} || ':' || ${hour}, ${pushStateFor(uid)}
+    from public.notification_preferences m
+    cross join lateral (
+      select coalesce((select public.setting_int_for(mm.club_id, 'habits.water_goal_ml', 2500)
+                       from public.members mm
+                       where mm.user_id = m.user_id and mm.deactivated_at is null
+                       order by mm.created_at limit 1), 2500) as goal) g
+    left join public.daily_checkins c on c.user_id = m.user_id and c.day = ${today(at)}
+    where m.water_reminder
+      and ${hour} in (11, 14, 17, 20) and extract(minute from ${local(at)}) < 30
+      and coalesce(c.water_ml, 0) < g.goal
+      and exists (select 1 from public.push_tokens t where t.user_id = m.user_id)
+    ${ON_CONFLICT}
+  `.execute(db);
+}
+
+/** 30 minutes before the bedtime the person set: time to wind down (once a night). */
+async function bedtimeReminder(db: Kysely<DB>, at: Date) {
+  const remind = sql`(m.bedtime - interval '30 minutes')`;
+  return sql`
+    insert into public.notifications (club_id, user_id, kind, category, params, link, dedupe_key, push_status)
+    select null, m.user_id, 'bedtime_reminder', 'coaching',
+           jsonb_build_object('time', to_char(m.bedtime, 'HH24:MI')), '/today',
+           'bed:' || to_char(${local(at)} - interval '12 hours', 'YYYY-MM-DD'), ${pushStateFor(uid)}
+    from public.notification_preferences m
+    where m.bedtime is not null
+      and (extract(epoch from (${local(at)}::time - ${remind}))::int + 86400) % 86400 < 900
+      and exists (select 1 from public.push_tokens t where t.user_id = m.user_id)
+    ${ON_CONFLICT}
+  `.execute(db);
+}
+
 /** One pass of every automation, then push delivery. */
 export async function runNotificationJobs(
   db: Kysely<DB>,
@@ -262,7 +301,14 @@ export async function runNotificationJobs(
     const r = await job(db);
     created += Number(r.numAffectedRows ?? 0);
   }
-  for (const job of [weeklyReport, trainingNudge, measureNudge, trainerDay]) {
+  for (const job of [
+    weeklyReport,
+    trainingNudge,
+    measureNudge,
+    trainerDay,
+    waterReminder,
+    bedtimeReminder,
+  ]) {
     const r = await job(db, at);
     created += Number(r.numAffectedRows ?? 0);
   }

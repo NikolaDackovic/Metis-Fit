@@ -2932,6 +2932,14 @@
       "trainer_day": {
         "title": "Your day: classes {{classes}}, sessions {{sessions}}",
         "body": "The first one is {{time}}. Your full schedule is in the Work tab."
+      },
+      "water_reminder": {
+        "title": "Time for a glass of water",
+        "body": "Today: {{ml}} of {{goal}} ml. Log it when you drink."
+      },
+      "bedtime_reminder": {
+        "title": "Bedtime soon",
+        "body": "Planned bedtime {{time}}. Put the phone down and unwind."
       }
     },
     "notifications": {
@@ -2952,7 +2960,13 @@
       "marketing": "Offers and discounts",
       "marketing_hint": "Club offers. You can withdraw consent at any time.",
       "coaching": "Coaching and reminders",
-      "coaching_hint": "Weekly report, a nudge after a few days off, and a measurement reminder"
+      "coaching_hint": "Weekly report, a nudge after a few days off, and a measurement reminder",
+      "reminders": "Reminders",
+      "water": "Water reminder",
+      "water_hint": "At 11, 14, 17 and 20 h, only until you reach your daily goal.",
+      "bedtime": "Sleep reminder",
+      "bedtime_hint": "Half an hour before bedtime.",
+      "bedtime_pick": "My bedtime"
     },
     "loyalty": {
       "title": "{{club}} points",
