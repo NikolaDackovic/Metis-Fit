@@ -46,6 +46,9 @@ export function PlatformPage() {
   return (
     <>
       <PageHeader title={t('admin.platform.title')} subtitle={t('admin.platform.subtitle')} />
+      <p className="mb-4 rounded-md border border-border-subtle bg-bg-surface px-3 py-2 text-xs text-text-secondary">
+        {t('admin.platform.only_you')}
+      </p>
       <div className="mb-4">
         <Tabs
           value={view}

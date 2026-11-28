@@ -20,15 +20,25 @@ export function BusyCard() {
   });
   const [visible, setVisible] = useState(true);
   const [capacity, setCapacity] = useState('');
+  const [closeHours, setCloseHours] = useState('3');
   useEffect(() => {
     if (!q.data) return;
     setVisible(q.data.visible);
     setCapacity(q.data.capacity ? String(q.data.capacity) : '');
+    setCloseHours(String(q.data.autoCloseHours));
   }, [q.data]);
   const cap = capacity.trim() ? Number(capacity) : null;
-  const invalid = cap !== null && (!Number.isInteger(cap) || cap < 1 || cap > 10_000);
+  const close = Number(closeHours);
+  const closeInvalid = !Number.isInteger(close) || close < 1 || close > 12;
+  const invalid =
+    (cap !== null && (!Number.isInteger(cap) || cap < 1 || cap > 10_000)) || closeInvalid;
   const save = useMutation({
-    mutationFn: () => api.put<BusySettings>('/admin/busy-settings', { visible, capacity: cap }),
+    mutationFn: () =>
+      api.put<BusySettings>('/admin/busy-settings', {
+        visible,
+        capacity: cap,
+        autoCloseHours: close,
+      }),
     onSuccess: (d) => {
       qc.setQueryData(KEY, d);
       toast.success(t('admin.club.saved'));
@@ -67,7 +77,9 @@ export function BusyCard() {
           <Field
             label={t('admin.busy.capacity')}
             hint={t('admin.busy.capacity_hint')}
-            error={invalid ? 'admin.busy.capacity_invalid' : undefined}
+            error={
+              cap !== null && invalid && !closeInvalid ? 'admin.busy.capacity_invalid' : undefined
+            }
           >
             {(p) => (
               <Input
@@ -78,6 +90,24 @@ export function BusyCard() {
                 max={10000}
                 value={capacity}
                 onChange={(e) => setCapacity(e.target.value)}
+                className="w-40"
+              />
+            )}
+          </Field>
+          <Field
+            label={t('admin.busy.auto_close')}
+            hint={t('admin.busy.auto_close_hint')}
+            error={closeInvalid ? 'admin.busy.auto_close_invalid' : undefined}
+          >
+            {(p) => (
+              <Input
+                {...p}
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={12}
+                value={closeHours}
+                onChange={(e) => setCloseHours(e.target.value)}
                 className="w-40"
               />
             )}

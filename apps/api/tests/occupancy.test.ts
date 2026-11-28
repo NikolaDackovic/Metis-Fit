@@ -81,7 +81,22 @@ describe('gym occupancy (F13-1)', () => {
     expect((await h.http.get('/v1/admin/busy-settings').set(owner.auth)).body.data).toEqual({
       visible: false,
       capacity: 50,
+      autoCloseHours: 3,
     });
+    // The locker / visit end time is set here too (1-12 h).
+    await h.http
+      .put('/v1/admin/busy-settings')
+      .set(owner.auth)
+      .send({ visible: true, capacity: null, autoCloseHours: 2 })
+      .expect(200);
+    expect(
+      (await h.http.get('/v1/admin/busy-settings').set(owner.auth)).body.data.autoCloseHours,
+    ).toBe(2);
+    await h.http
+      .put('/v1/admin/busy-settings')
+      .set(owner.auth)
+      .send({ visible: true, capacity: null, autoCloseHours: 24 })
+      .expect(400);
   });
 
   it('levels: against capacity, else against the busiest hour', () => {

@@ -50,7 +50,7 @@ export default function HealthScreen() {
           icon={LineChart}
           title={t('app.hub.progress')}
           text={t('app.hub.progress_text')}
-          onPress={() => router.push({ pathname: '/classes', params: { view: 'progress' } })}
+          onPress={() => router.push('/progress')}
         />
         <HubTile
           icon={Camera}

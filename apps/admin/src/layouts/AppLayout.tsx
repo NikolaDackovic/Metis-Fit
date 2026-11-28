@@ -61,7 +61,8 @@ import { BrandMark } from './BrandMark';
 /** Tabs in the phone bottom bar before "More". */
 const PHONE_TABS = 4;
 
-type NavGroup = 'front' | 'training' | 'cafe' | 'content' | 'business' | 'team' | 'club';
+type NavGroup =
+  'front' | 'training' | 'cafe' | 'content' | 'business' | 'team' | 'club' | 'platform';
 /** Grouped by who uses it: reception, trainers, content for the member app, the facility. */
 const NAV: Array<{
   to: string;
@@ -320,18 +321,19 @@ const NAV: Array<{
   },
   { to: '/map', group: 'club', label: 'admin.nav.map', icon: MapIcon, permission: 'map.edit' },
   {
-    to: '/platform',
-    group: 'club',
-    label: 'admin.nav.platform',
-    icon: Globe,
-    permission: 'platform', // shown to the platform owner only
-  },
-  {
     to: '/staff',
     group: 'club',
     label: 'admin.nav.staff',
     icon: ShieldCheck,
     permission: 'staff.manage',
+  },
+  // Metis Fit itself (all gyms): only the platform owner sees this group; gyms never do.
+  {
+    to: '/platform',
+    group: 'platform',
+    label: 'admin.nav.platform',
+    icon: Globe,
+    permission: 'platform',
   },
 ];
 

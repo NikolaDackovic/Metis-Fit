@@ -22,7 +22,7 @@ async function closeStale(tx: Tx) {
 }
 
 async function autoCloseHours(tx: Tx) {
-  return sql<{ h: number }>`select public.setting_int('visits.auto_close_hours', 5) as h`
+  return sql<{ h: number }>`select public.setting_int('visits.auto_close_hours', 3) as h`
     .execute(tx)
     .then((r) => r.rows[0]!.h);
 }

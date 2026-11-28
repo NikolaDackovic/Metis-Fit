@@ -465,7 +465,8 @@
         "club": "Klub",
         "cafe": "Kafić",
         "business": "Poslovanje",
-        "team": "Tim"
+        "team": "Tim",
+        "platform": "Metis Fit platforma"
       },
       "alerts": "Upozorenja",
       "announcements": "Obaveštenja",
@@ -2153,7 +2154,8 @@
       "errors_app": {
         "member": "Aplikacija",
         "admin": "Admin"
-      }
+      },
+      "only_you": "Ovo vidiš samo ti, kao vlasnik Metis Fit platforme. Vlasnici i osoblje teretana (i GRIT-a) ovu stranicu ne vide i ne mogu da suspenduju nijednu teretanu."
     },
     "busy": {
       "title": "Gužva u teretani",
@@ -2161,7 +2163,10 @@
       "visible": "Prikaži članovima",
       "capacity": "Kapacitet (broj ljudi)",
       "capacity_hint": "Za prikaz u procentima. Prazno: poređenje sa najprometnijim satom.",
-      "capacity_invalid": "Unesi ceo broj od 1 do 10000."
+      "capacity_invalid": "Unesi ceo broj od 1 do 10000.",
+      "auto_close": "Ormarić i dolazak se završavaju posle (sati)",
+      "auto_close_hint": "Ako član ne odjavi izlazak, dolazak se sam zatvara i ormarić oslobađa posle ovoliko sati.",
+      "auto_close_invalid": "Ceo broj od 1 do 12."
     },
     "pauses": {
       "title": "Pauze: {{plan}}",

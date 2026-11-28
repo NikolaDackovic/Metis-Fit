@@ -24,5 +24,7 @@ export type GymBusyDto = z.infer<typeof gymBusyDto>;
 export const busySettingsBody = z.object({
   visible: z.boolean(),
   capacity: z.number().int().min(1).max(10_000).nullable(),
+  /** A visit (and its locker) ends by itself after this many hours if nobody checks out. */
+  autoCloseHours: z.number().int().min(1).max(12).default(3),
 });
 export type BusySettings = z.infer<typeof busySettingsBody>;

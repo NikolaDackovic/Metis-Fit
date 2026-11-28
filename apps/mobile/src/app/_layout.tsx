@@ -168,6 +168,7 @@ export default function RootLayout() {
             <Stack.Screen name="trainer-slots" />
             <Stack.Screen name="calendar" />
             <Stack.Screen name="leaderboard" />
+            <Stack.Screen name="progress" />
             <Stack.Screen name="appearance" />
             <Stack.Screen name="change-password" />
             <Stack.Screen

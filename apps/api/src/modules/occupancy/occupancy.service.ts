@@ -19,13 +19,15 @@ async function settingsOf(tx: Tx): Promise<BusySettings> {
   const rows = await tx
     .selectFrom('settings')
     .select(['key', 'value'])
-    .where('key', 'in', ['occupancy.visible', 'occupancy.capacity'])
+    .where('key', 'in', ['occupancy.visible', 'occupancy.capacity', 'visits.auto_close_hours'])
     .execute();
   const get = (k: string) => rows.find((r) => r.key === k)?.value;
   const cap = get('occupancy.capacity');
+  const close = get('visits.auto_close_hours');
   return {
     visible: get('occupancy.visible') !== false,
     capacity: typeof cap === 'number' && cap > 0 ? cap : null,
+    autoCloseHours: typeof close === 'number' && close >= 1 ? close : 3,
   };
 }
 
@@ -57,7 +59,7 @@ async function compute(tx: Tx): Promise<GymBusyDto> {
       currentHour: clock.hour,
     };
 
-  const hours = sql`public.setting_int('visits.auto_close_hours', 5)`;
+  const hours = sql`public.setting_int('visits.auto_close_hours', 3)`;
   const now = await sql<{ n: number }>`
     select count(*)::int as n from public.visits
     where ended_at is null and started_at > now() - make_interval(hours => ${hours})`
@@ -132,6 +134,7 @@ export function createOccupancyService(db: Kysely<DB>) {
         for (const [key, value] of [
           ['occupancy.visible', body.visible],
           ['occupancy.capacity', body.capacity],
+          ['visits.auto_close_hours', body.autoCloseHours],
         ] as const) {
           const v = JSON.stringify(value);
           await tx

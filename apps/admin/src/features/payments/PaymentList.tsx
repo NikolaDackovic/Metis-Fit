@@ -12,12 +12,12 @@ export function PaymentList({ items, showMember }: { items: PaymentDto[]; showMe
   const { t } = useTranslation();
   return (
     <>
-      <ul className="divide-y divide-border-subtle md:hidden">
+      <ul className="divide-y divide-border-subtle xl:hidden">
         {items.map((p) => (
           <PaymentCard key={p.id} p={p} showMember={showMember} />
         ))}
       </ul>
-      <div className="hidden md:block">
+      <div className="hidden xl:block">
         <Table>
           <thead>
             <tr>
@@ -65,7 +65,10 @@ function PaymentRow({ p, showMember }: { p: PaymentDto; showMember?: boolean }) 
       <Td className="tabular whitespace-nowrap">{f.dateTime(p.paidAt)}</Td>
       {showMember && (
         <Td>
-          <Link to={`/members/${p.memberId}`} className="font-semibold hover:text-accent-400">
+          <Link
+            to={`/members/${p.memberId}`}
+            className="whitespace-nowrap font-semibold hover:text-accent-400"
+          >
             {p.memberName}
           </Link>
           <p className="tabular text-xs text-text-secondary">{p.memberNumber}</p>

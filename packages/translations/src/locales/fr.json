@@ -1887,7 +1887,8 @@
         "club": "Club",
         "cafe": "Café",
         "business": "Gestion",
-        "team": "Équipe"
+        "team": "Équipe",
+        "platform": "Metis Fit platform"
       },
       "alerts": "Alertes",
       "announcements": "Annonces",
@@ -3536,7 +3537,8 @@
       "errors_app": {
         "member": "App",
         "admin": "Admin"
-      }
+      },
+      "only_you": "Only you see this, as the Metis Fit platform owner. Gym owners and staff (GRIT too) never see this page and cannot suspend any gym."
     },
     "busy": {
       "title": "Affluence de la salle",
@@ -3544,7 +3546,10 @@
       "visible": "Afficher aux membres",
       "capacity": "Capacité (personnes)",
       "capacity_hint": "Pour un pourcentage. Vide : comparaison avec l'heure la plus chargée.",
-      "capacity_invalid": "Saisis un nombre entier de 1 à 10000."
+      "capacity_invalid": "Saisis un nombre entier de 1 à 10000.",
+      "auto_close": "Visit and locker end after (hours)",
+      "auto_close_hint": "If a member does not check out, the visit closes and the locker frees up after this many hours.",
+      "auto_close_invalid": "A whole number from 1 to 12."
     },
     "pauses": {
       "title": "Pauses : {{plan}}",

@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
 import { color } from '@/theme';
-import boxing from '../../assets/club/backdrop-boxing.jpg';
-import cardio from '../../assets/club/backdrop-cardio.jpg';
-import lifting from '../../assets/club/backdrop-lifting.jpg';
-import hall from '../../assets/club/main-hall.jpg';
+import bench from '../../assets/club/backdrop-bench.jpg';
+import sneakers from '../../assets/club/backdrop-sneakers.jpg';
 
-/** Several gyms, not one: the darkened photo behind the sign-in screens fades through a few. */
-const PHOTOS = [hall, cardio, lifting, boxing];
+/** Behind the sign-in screens: training shoes on a plyo box, then a bench press (darkened, fading). */
+const PHOTOS = [sneakers, bench];
 const EVERY_MS = 6000;
 
 export function AuthBackdrop({ children }: { children: ReactNode }) {
@@ -26,7 +24,7 @@ export function AuthBackdrop({ children }: { children: ReactNode }) {
     <View style={styles.wrap}>
       <Animated.Image
         source={PHOTOS[i]}
-        style={[styles.photo, { opacity: Animated.multiply(fade, 0.28) }]}
+        style={[styles.photo, { opacity: Animated.multiply(fade, 0.34) }]}
         resizeMode="cover"
         accessibilityIgnoresInvertColors
       />

@@ -297,7 +297,7 @@ function buildReminders({
         key: 'measure',
         icon: Ruler,
         text: t('app.profile.rem_measure'),
-        to: { pathname: '/(tabs)/classes', params: { view: 'progress' } },
+        to: '/progress',
       });
   }
   return out.slice(0, 5);

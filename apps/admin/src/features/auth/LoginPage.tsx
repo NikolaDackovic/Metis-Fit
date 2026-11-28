@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Field, Input, Select } from '@/components/ui/Field';
 import { PlatformWordmark } from '@/layouts/PlatformWordmark';
-import hall from '../../../../../assets/club/main-hall.jpg';
+import hall from '../../../../../assets/club/login-bench.jpg';
 import { ApiError } from '@/lib/api';
 import { AUTH_MODE, devSignIn, signInWithPassword } from '@/lib/auth';
 
