@@ -3644,6 +3644,16 @@
         "visits": "Days at the gym",
         "classes": "Group classes"
       }
+    },
+    "webpush": {
+      "title": "Notifications on this phone",
+      "install": "To get notifications on an iPhone, add the app to your home screen: in Safari tap Share, then \"Add to Home Screen\", and open it from there.",
+      "denied": "Notifications are blocked. Turn them on in your phone Settings: Notifications → Metis Fit.",
+      "off": "Reminders for classes, trainer sessions and messages arrive even when the app is closed.",
+      "on": "On. Notifications arrive on this phone.",
+      "enable": "Turn on notifications",
+      "disable": "Turn off on this phone",
+      "failed": "That did not work. Try again."
     }
   },
   "equipment": {

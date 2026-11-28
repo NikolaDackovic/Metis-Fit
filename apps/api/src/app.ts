@@ -40,6 +40,8 @@ export interface AppDeps {
   accessTokenSecret: string;
   /** Uploaded images (trainer photos). */
   media: MediaStore;
+  /** Web push public key (VAPID) for the app to subscribe with; null when web push is off. */
+  webPushPublicKey?: string | null;
   /** AI meal plans (null planner when no API key is configured). */
   mealPlanner: MealPlanner;
   /** Café: hands paid orders to the POS / fiscal system (null = not configured). */

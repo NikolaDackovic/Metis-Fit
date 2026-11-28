@@ -10,9 +10,14 @@ import {
   notificationPreferencesDto,
   pushTokenBody,
   updateNotificationPreferencesBody,
+  webPushBody,
+  webPushRemoveBody,
 } from '@grit/validation';
+import { withStaffTx } from '../../database/tx';
+import { AppError } from '../../shared/errors';
 import { access, defineRoute } from '../../shared/route';
 import { createNotificationService } from './notifications.service';
+import { isPushEndpoint, webToken } from './web-push';
 
 const TAG = ['Notifications'];
 const ok = z.object({ ok: z.literal(true) });
@@ -91,6 +96,65 @@ export const notificationsRoutes = [
     handler: async ({ actor, body, deps }) => ({
       data: await createNotificationService(deps.db).removeToken(actor!, body.token),
     }),
+  }),
+
+  defineRoute({
+    method: 'get',
+    path: '/public/push-key',
+    access: access.public,
+    summary: 'Public key the app uses to turn on web push (null when off)',
+    tags: TAG,
+    response: z.object({ key: z.string().nullable() }),
+    handler: async ({ deps }) => ({ data: { key: deps.webPushPublicKey ?? null } }),
+  }),
+  defineRoute({
+    method: 'post',
+    path: '/me/push-web',
+    access: access.self,
+    summary: 'Turn on push on this phone or browser (web push subscription)',
+    tags: TAG,
+    body: webPushBody,
+    response: ok,
+    handler: async ({ actor, body, deps }) => {
+      if (!isPushEndpoint(body.endpoint))
+        throw new AppError('VALIDATION_ERROR', 'errors.validation.failed');
+      const token = webToken(body.endpoint);
+      await withStaffTx(deps.db, async (tx) => {
+        // A device belongs to whoever signed in on it last.
+        await tx
+          .insertInto('push_tokens')
+          .values({ token, user_id: actor!.userId, platform: 'web' })
+          .onConflict((oc) =>
+            oc.column('token').doUpdateSet({ user_id: actor!.userId, last_seen_at: new Date() }),
+          )
+          .execute();
+        await tx
+          .insertInto('web_push_subscriptions')
+          .values({ token, endpoint: body.endpoint, ...body.keys })
+          .onConflict((oc) => oc.column('token').doUpdateSet({ ...body.keys }))
+          .execute();
+      });
+      return { data: { ok: true as const } };
+    },
+  }),
+  defineRoute({
+    method: 'post',
+    path: '/me/push-web/remove',
+    access: access.self,
+    summary: 'Turn off push on this phone or browser',
+    tags: TAG,
+    body: webPushRemoveBody,
+    response: ok,
+    handler: async ({ actor, body, deps }) => {
+      await withStaffTx(deps.db, (tx) =>
+        tx
+          .deleteFrom('push_tokens')
+          .where('token', '=', webToken(body.endpoint))
+          .where('user_id', '=', actor!.userId)
+          .execute(),
+      );
+      return { data: { ok: true as const } };
+    },
   }),
 
   // ── Staff ───────────────────────────────────────────────────────────────────

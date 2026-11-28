@@ -1350,6 +1350,16 @@
         "visits": "Días en el gimnasio",
         "classes": "Clases grupales"
       }
+    },
+    "webpush": {
+      "title": "Notificaciones en este teléfono",
+      "install": "Para recibir notificaciones en iPhone, añade la app a la pantalla de inicio: en Safari toca Compartir, luego \"Añadir a pantalla de inicio\", y ábrela desde allí.",
+      "denied": "Las notificaciones están bloqueadas. Actívalas en Ajustes: Notificaciones → Metis Fit.",
+      "off": "Recordatorios de clases, sesiones con el entrenador y mensajes llegan aunque la app esté cerrada.",
+      "on": "Activadas. Las notificaciones llegan a este teléfono.",
+      "enable": "Activar notificaciones",
+      "disable": "Desactivar en este teléfono",
+      "failed": "No funcionó. Inténtalo de nuevo."
     }
   },
   "errors": {

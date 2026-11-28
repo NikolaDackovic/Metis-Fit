@@ -1350,6 +1350,16 @@
         "visits": "Giorni in palestra",
         "classes": "Corsi di gruppo"
       }
+    },
+    "webpush": {
+      "title": "Notifiche su questo telefono",
+      "install": "Per ricevere notifiche su iPhone, aggiungi l'app alla schermata Home: in Safari tocca Condividi, poi \"Aggiungi alla schermata Home\", e aprila da lì.",
+      "denied": "Le notifiche sono bloccate. Attivale in Impostazioni: Notifiche → Metis Fit.",
+      "off": "Promemoria per corsi, sessioni con il trainer e messaggi arrivano anche ad app chiusa.",
+      "on": "Attive. Le notifiche arrivano su questo telefono.",
+      "enable": "Attiva notifiche",
+      "disable": "Disattiva su questo telefono",
+      "failed": "Non è riuscito. Riprova."
     }
   },
   "errors": {

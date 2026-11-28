@@ -157,3 +157,10 @@ export const alertDismissBody = z.object({
   days: z.number().int().min(1).max(365),
 });
 export type AlertDismissBody = z.infer<typeof alertDismissBody>;
+
+/** A browser push subscription (PushSubscription.toJSON()). */
+export const webPushBody = z.object({
+  endpoint: z.string().url().max(1000),
+  keys: z.object({ p256dh: z.string().min(10).max(200), auth: z.string().min(4).max(100) }),
+});
+export const webPushRemoveBody = z.object({ endpoint: z.string().url().max(1000) });

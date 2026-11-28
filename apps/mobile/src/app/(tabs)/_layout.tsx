@@ -20,6 +20,7 @@ import { useAppMode } from '@/lib/app-mode';
 import { processPendingJoin } from '@/lib/join';
 import { useMe } from '@/lib/queries';
 import { registerForPush, usePushNavigation } from '@/lib/push';
+import { refreshWebPush } from '@/lib/web-push';
 import { color, fonts } from '@/theme';
 
 /**
@@ -34,6 +35,7 @@ export default function TabsLayout() {
   // and turn the sign-up details into the member profile.
   useEffect(() => {
     void registerForPush();
+    void refreshWebPush();
     void processPendingJoin().then((created) => {
       if (created) void qc.invalidateQueries({ queryKey: ['me'] });
     });

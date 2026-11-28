@@ -1284,6 +1284,20 @@ export interface WorkoutTemplates {
   updated_at: Generated<Timestamp>;
 }
 
+export interface AppSecrets {
+  created_at: Generated<Timestamp>;
+  key: string;
+  value: string;
+}
+
+export interface WebPushSubscriptions {
+  auth: string;
+  created_at: Generated<Timestamp>;
+  endpoint: string;
+  p256dh: string;
+  token: string;
+}
+
 export interface ClientErrors {
   app: string;
   created_at: Generated<Timestamp>;
@@ -1525,7 +1539,9 @@ export interface DB {
   member_link_codes: MemberLinkCodes;
   member_notes: MemberNotes;
   member_nutrition_plans: MemberNutritionPlans;
+  app_secrets: AppSecrets;
   client_errors: ClientErrors;
+  web_push_subscriptions: WebPushSubscriptions;
   media_objects: MediaObjects;
   members: Members;
   membership_overview: MembershipOverview;

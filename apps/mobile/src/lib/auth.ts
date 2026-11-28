@@ -5,6 +5,7 @@ import { API_URL, ApiError, configureApi } from './api';
 import { secureStorage } from './storage';
 import { clearOfflinePass } from './offline-pass';
 import { unregisterPush } from './push';
+import { forgetWebPush } from './web-push';
 import { useWorkout } from './workout-store';
 
 /**
@@ -218,6 +219,7 @@ export async function signOut() {
   if (useAuth.getState().status === 'signedIn') await workouts.sync().catch(() => undefined);
   workouts.reset();
   await unregisterPush();
+  await forgetWebPush();
   await clearOfflinePass();
   if (AUTH_MODE === 'dev') await secureStorage.removeItem(DEV_TOKEN);
   else await sb().auth.signOut();

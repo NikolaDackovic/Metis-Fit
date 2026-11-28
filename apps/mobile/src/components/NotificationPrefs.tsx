@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import { Toggle } from '@/components/Toggle';
+import { useWebPushState, WebPushCard } from '@/components/WebPushCard';
 import { Card, Skeleton } from '@/components/ui';
 import { api } from '@/lib/api';
 import { pushSupported } from '@/lib/push';
@@ -12,6 +13,7 @@ import { color, type } from '@/theme';
 export function NotificationPrefs() {
   const { t } = useTranslation();
   const qc = useQueryClient();
+  const [webPush, setWebPush] = useWebPushState();
   const key = ['me', 'notification-preferences'];
   const q = useQuery({
     queryKey: key,
@@ -30,7 +32,7 @@ export function NotificationPrefs() {
   });
   if (!q.data) return <Skeleton height={220} />;
   const rows: Array<{ k: keyof NotificationPreferencesDto; label: string; hint: string }> = [
-    ...(pushSupported
+    ...(pushSupported || webPush === 'on'
       ? [
           {
             k: 'pushEnabled' as const,
@@ -62,21 +64,24 @@ export function NotificationPrefs() {
     },
   ];
   return (
-    <Card style={{ gap: 0, paddingVertical: 4 }}>
-      {rows.map((r, i) => (
-        <View key={r.k} style={[styles.pref, i > 0 && styles.divider]}>
-          <View style={{ flex: 1 }}>
-            <Text style={type.body}>{r.label}</Text>
-            <Text style={type.bodySm}>{r.hint}</Text>
+    <>
+      <WebPushCard state={webPush} onChange={setWebPush} />
+      <Card style={{ gap: 0, paddingVertical: 4 }}>
+        {rows.map((r, i) => (
+          <View key={r.k} style={[styles.pref, i > 0 && styles.divider]}>
+            <View style={{ flex: 1 }}>
+              <Text style={type.body}>{r.label}</Text>
+              <Text style={type.bodySm}>{r.hint}</Text>
+            </View>
+            <Toggle
+              value={q.data[r.k]}
+              onValueChange={(v) => save.mutate({ [r.k]: v })}
+              accessibilityLabel={r.label}
+            />
           </View>
-          <Toggle
-            value={q.data[r.k]}
-            onValueChange={(v) => save.mutate({ [r.k]: v })}
-            accessibilityLabel={r.label}
-          />
-        </View>
-      ))}
-    </Card>
+        ))}
+      </Card>
+    </>
   );
 }
 

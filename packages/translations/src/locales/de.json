@@ -1350,6 +1350,16 @@
         "visits": "Tage im Studio",
         "classes": "Gruppenkurse"
       }
+    },
+    "webpush": {
+      "title": "Mitteilungen auf diesem Handy",
+      "install": "Für Mitteilungen auf dem iPhone füge die App zum Home-Bildschirm hinzu: In Safari auf Teilen, dann „Zum Home-Bildschirm“, und von dort öffnen.",
+      "denied": "Mitteilungen sind blockiert. Aktiviere sie in den Einstellungen: Mitteilungen → Metis Fit.",
+      "off": "Erinnerungen an Kurse, Trainertermine und Nachrichten kommen auch bei geschlossener App.",
+      "on": "Aktiv. Mitteilungen kommen auf dieses Handy.",
+      "enable": "Mitteilungen aktivieren",
+      "disable": "Auf diesem Handy ausschalten",
+      "failed": "Hat nicht geklappt. Versuche es erneut."
     }
   },
   "errors": {

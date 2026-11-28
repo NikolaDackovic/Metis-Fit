@@ -3693,6 +3693,16 @@
         "visits": "Dani u teretani",
         "classes": "Grupni treninzi"
       }
+    },
+    "webpush": {
+      "title": "Obaveštenja na ovom telefonu",
+      "install": "Da bi obaveštenja stizala na iPhone, dodaj aplikaciju na početni ekran: u Safariju dodirni Podeli, pa „Dodaj na početni ekran“, i otvori je odatle.",
+      "denied": "Obaveštenja su blokirana. Uključi ih u Podešavanjima telefona: Obaveštenja → Metis Fit.",
+      "off": "Podsetnici za treninge, termine sa trenerom i poruke stižu i kad je aplikacija zatvorena.",
+      "on": "Uključeno. Obaveštenja stižu na ovaj telefon.",
+      "enable": "Uključi obaveštenja",
+      "disable": "Isključi na ovom telefonu",
+      "failed": "Nije uspelo. Pokušaj ponovo."
     }
   },
   "equipment": {

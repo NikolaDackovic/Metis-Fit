@@ -7,6 +7,11 @@ import { createWebhookSender, deliverFiscal } from './modules/cafe/pos';
 import { createAuthAdmin } from './modules/staff/auth-admin';
 import { startNotificationScheduler } from './modules/notifications/jobs';
 import { createExpoPushSender } from './modules/notifications/push';
+import {
+  combineSenders,
+  createWebPushSender,
+  loadWebPushKeys,
+} from './modules/notifications/web-push';
 import { createMealPlanner } from './modules/nutrition/meal-planner';
 import {
   createLocalMediaStore,
@@ -38,8 +43,14 @@ await (
 ).catch((err: unknown) => logger.warn({ err }, 'could not install default club photos'));
 
 const posSender = createWebhookSender(env.CAFE_POS_SECRET, logger);
+// Web push keys live in the database (made on first start); without them only the inbox works.
+const webPushKeys = await loadWebPushKeys(db).catch((err: unknown) => {
+  logger.warn({ err }, 'web push disabled: keys unavailable');
+  return null;
+});
 
 const app = createApp({
+  webPushPublicKey: webPushKeys?.publicKey ?? null,
   authAdmin: createAuthAdmin({
     db,
     supabaseUrl: env.SUPABASE_URL,
@@ -70,10 +81,13 @@ const app = createApp({
   }),
 });
 
-const push =
+const expoPush =
   env.PUSH_PROVIDER === 'expo'
     ? createExpoPushSender({ accessToken: env.EXPO_ACCESS_TOKEN, logger })
     : null;
+const push = webPushKeys
+  ? combineSenders(createWebPushSender(db, webPushKeys, logger), expoPush)
+  : expoPush;
 const stopJobs = env.NOTIFICATION_JOBS ? startNotificationScheduler(db, push, logger) : () => {};
 // Café: retry POS hand-overs that failed (the POS may have been offline).
 const fiscalTimer = setInterval(() => {
