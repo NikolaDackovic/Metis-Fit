@@ -810,7 +810,9 @@
       "manual_title": "Ručni ulaz",
       "manual_hint": "Za člana bez telefona ili interneta. Važe ista pravila kao za QR.",
       "recent": "Danas na ulazu",
-      "no_recent": "Danas još nema pokušaja ulaza."
+      "no_recent": "Danas još nema pokušaja ulaza.",
+      "self_scan": "Skenirao sam na ulazu",
+      "tap_close": "Dodirni bilo gde ili pritisni Esc da zatvoriš"
     },
     "equipment": {
       "title": "Oprema",

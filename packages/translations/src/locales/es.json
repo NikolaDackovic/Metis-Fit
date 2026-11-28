@@ -2131,7 +2131,9 @@
       "manual_title": "Entrada manual",
       "manual_hint": "Para socios sin teléfono o internet. Se aplican las mismas reglas que con QR.",
       "recent": "Hoy en la puerta",
-      "no_recent": "Aún no hay intentos de entrada hoy."
+      "no_recent": "Aún no hay intentos de entrada hoy.",
+      "self_scan": "Scanned at the door with their phone",
+      "tap_close": "Tap anywhere or press Esc to close"
     },
     "attendance": {
       "empty": "Aún no hay visitas registradas.",

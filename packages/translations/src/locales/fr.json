@@ -2159,7 +2159,9 @@
       "manual_title": "Entrée manuelle",
       "manual_hint": "Pour les membres sans téléphone ou sans internet. Les mêmes règles que pour le QR s’appliquent.",
       "recent": "Aujourd’hui à l’entrée",
-      "no_recent": "Aucune tentative d’entrée aujourd’hui."
+      "no_recent": "Aucune tentative d’entrée aujourd’hui.",
+      "self_scan": "Scanned at the door with their phone",
+      "tap_close": "Tap anywhere or press Esc to close"
     },
     "attendance": {
       "empty": "Aucune visite enregistrée.",

@@ -11,7 +11,7 @@ import {
   XCircle,
   MonitorSmartphone,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { StatusBadge } from '@/components/ui/Badge';
@@ -24,6 +24,7 @@ import { api, ApiError } from '@/lib/api';
 import { clubToday, useFormat } from '@/lib/format';
 import { useCan } from '@/lib/me';
 import { CameraScanner, cameraScanSupported } from './CameraScanner';
+import { EntryFlash, flashFromResult, useSelfScanFlashes, type Flash } from './EntryFlash';
 import { InsideNow } from './InsideNow';
 import { beep } from './sound';
 
@@ -45,7 +46,14 @@ export function CheckinPage() {
 
   const refocus = () => setTimeout(() => inputRef.current?.focus(), 0);
 
+  const [flash, setFlash] = useState<Flash | null>(null);
+  const closeFlash = useCallback(() => {
+    setFlash(null);
+    refocus();
+  }, []);
+  useSelfScanFlashes(setFlash);
   const onResult = (r: AccessResultDto) => {
+    setFlash(flashFromResult(r));
     setResult(r);
     setError(null);
     beep(r.result === 'granted');
@@ -85,6 +93,7 @@ export function CheckinPage() {
 
   return (
     <>
+      <EntryFlash flash={flash} onClose={closeFlash} />
       <PageHeader
         title={t('admin.checkin.title')}
         subtitle={t('admin.checkin.subtitle')}

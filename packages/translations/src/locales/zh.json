@@ -2103,7 +2103,9 @@
       "manual_title": "手动入场",
       "manual_hint": "适用于没有手机或网络的会员。规则与二维码相同。",
       "recent": "今日门口记录",
-      "no_recent": "今天还没有入场记录。"
+      "no_recent": "今天还没有入场记录。",
+      "self_scan": "Scanned at the door with their phone",
+      "tap_close": "Tap anywhere or press Esc to close"
     },
     "attendance": {
       "empty": "还没有到访记录。",

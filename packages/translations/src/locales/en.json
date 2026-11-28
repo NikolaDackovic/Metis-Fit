@@ -805,7 +805,9 @@
       "manual_title": "Manual check-in",
       "manual_hint": "For members without a phone or internet. The same rules as QR apply.",
       "recent": "Today at the door",
-      "no_recent": "No check-in attempts today yet."
+      "no_recent": "No check-in attempts today yet.",
+      "self_scan": "Scanned at the door with their phone",
+      "tap_close": "Tap anywhere or press Esc to close"
     },
     "equipment": {
       "title": "Equipment",

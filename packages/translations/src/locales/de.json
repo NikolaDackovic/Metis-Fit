@@ -2131,7 +2131,9 @@
       "manual_title": "Manueller Einlass",
       "manual_hint": "Für Mitglieder ohne Handy oder Internet. Es gelten dieselben Regeln wie beim QR-Code.",
       "recent": "Heute am Eingang",
-      "no_recent": "Heute noch keine Einlassversuche."
+      "no_recent": "Heute noch keine Einlassversuche.",
+      "self_scan": "Scanned at the door with their phone",
+      "tap_close": "Tap anywhere or press Esc to close"
     },
     "attendance": {
       "empty": "Noch keine Besuche erfasst.",

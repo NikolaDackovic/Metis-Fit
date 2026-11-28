@@ -23,7 +23,7 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { MemberAvatar } from '@/components/MemberAvatar';
@@ -40,6 +40,7 @@ import { RecordPaymentModal } from '../payments/PaymentActions';
 import { AssignMembershipModal } from '../members/AssignMembershipModal';
 import { MemberFormModal } from '../members/MemberFormModal';
 import { CameraScanner, cameraScanSupported } from './CameraScanner';
+import { EntryFlash, flashFromResult, useSelfScanFlashes, type Flash } from './EntryFlash';
 import { RecentAttempts, ResultPanel } from './CheckinPage';
 import { InsideNow } from './InsideNow';
 import { beep } from './sound';
@@ -156,7 +157,11 @@ export function ReceptionPage() {
     enabled: Boolean(memberId),
   });
 
+  const [flash, setFlash] = useState<Flash | null>(null);
+  const closeFlash = useCallback(() => setFlash(null), []);
+  useSelfScanFlashes(setFlash);
   const afterAccess = (r: AccessResultDto) => {
+    setFlash(flashFromResult(r));
     setScan(r);
     setScanError(null);
     beep(r.result === 'granted');
@@ -213,6 +218,7 @@ export function ReceptionPage() {
 
   return (
     <div className="flex flex-col gap-5">
+      <EntryFlash flash={flash} onClose={closeFlash} />
       <div className="flex flex-wrap items-end gap-3">
         <div className="min-w-0 flex-[1_1_16rem]">
           <h1 className="font-display text-2xl tracking-tight uppercase">
