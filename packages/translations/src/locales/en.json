@@ -3614,6 +3614,23 @@
       "title": "Something went wrong",
       "text": "The error was reported. Try again or go back to Home.",
       "home": "Go to Home"
+    },
+    "leaderboard": {
+      "title": "Leaderboard",
+      "row_hint": "Who came to the gym most this month",
+      "no_membership": "The leaderboard is for gym members.",
+      "my_days_one": "{{count}} day at the gym",
+      "my_days_other": "{{count}} days at the gym",
+      "my_rank": "Place {{rank}} on the leaderboard",
+      "my_rank_hidden": "You would be number {{rank}}. Turn on showing to be listed.",
+      "first_visit": "Come in today to get on the board.",
+      "show_me": "Show me on the leaderboard",
+      "show_me_hint": "Others see only your first name and last initial.",
+      "top": "This month",
+      "empty": "Nobody is listed yet. Be the first.",
+      "you": "you",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days"
     }
   },
   "equipment": {

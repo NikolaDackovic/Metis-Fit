@@ -3661,6 +3661,25 @@
       "title": "Nešto nije u redu",
       "text": "Greška je prijavljena. Pokušaj ponovo ili se vrati na početnu.",
       "home": "Na početnu"
+    },
+    "leaderboard": {
+      "title": "Rang lista",
+      "row_hint": "Ko je najviše puta došao ovog meseca",
+      "no_membership": "Rang lista je za članove teretane.",
+      "my_days_one": "{{count}} dan u teretani",
+      "my_days_few": "{{count}} dana u teretani",
+      "my_days_other": "{{count}} dana u teretani",
+      "my_rank": "{{rank}}. mesto na rang listi",
+      "my_rank_hidden": "Bio bi {{rank}}. na listi. Uključi prikaz da te drugi vide.",
+      "first_visit": "Dođi danas i uđi na listu.",
+      "show_me": "Prikaži me na rang listi",
+      "show_me_hint": "Drugi vide samo ime i prvo slovo prezimena.",
+      "top": "Ovog meseca",
+      "empty": "Još niko nije uključio prikaz. Budi prvi.",
+      "you": "ti",
+      "days_one": "{{count}} dan",
+      "days_few": "{{count}} dana",
+      "days_other": "{{count}} dana"
     }
   },
   "equipment": {

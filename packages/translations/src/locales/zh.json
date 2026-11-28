@@ -1297,6 +1297,21 @@
       "title": "出了点问题",
       "text": "错误已上报。请重试或返回首页。",
       "home": "返回首页"
+    },
+    "leaderboard": {
+      "title": "排行榜",
+      "row_hint": "本月到馆次数最多的人",
+      "no_membership": "排行榜仅限会员。",
+      "my_days_other": "到馆 {{count}} 天",
+      "my_rank": "排行榜第 {{rank}} 名",
+      "my_rank_hidden": "你会排在第 {{rank}} 名。开启显示即可上榜。",
+      "first_visit": "今天来健身就能上榜。",
+      "show_me": "在排行榜上显示我",
+      "show_me_hint": "其他人只能看到你的名字和姓氏首字母。",
+      "top": "本月",
+      "empty": "还没有人上榜，做第一个吧。",
+      "you": "你",
+      "days_other": "{{count}} 天"
     }
   },
   "errors": {

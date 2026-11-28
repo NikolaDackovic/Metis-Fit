@@ -1320,6 +1320,23 @@
       "title": "Algo salió mal",
       "text": "El error fue reportado. Inténtalo de nuevo o vuelve al inicio.",
       "home": "Ir al inicio"
+    },
+    "leaderboard": {
+      "title": "Clasificación",
+      "row_hint": "Quién vino más veces este mes",
+      "no_membership": "La clasificación es para socios.",
+      "my_days_one": "{{count}} día en el gimnasio",
+      "my_days_other": "{{count}} días en el gimnasio",
+      "my_rank": "Puesto {{rank}} en la clasificación",
+      "my_rank_hidden": "Estarías en el puesto {{rank}}. Activa la opción para aparecer.",
+      "first_visit": "Ven hoy y entra en la lista.",
+      "show_me": "Mostrarme en la clasificación",
+      "show_me_hint": "Los demás solo ven tu nombre e inicial.",
+      "top": "Este mes",
+      "empty": "Aún no hay nadie. Sé el primero.",
+      "you": "tú",
+      "days_one": "{{count}} día",
+      "days_other": "{{count}} días"
     }
   },
   "errors": {

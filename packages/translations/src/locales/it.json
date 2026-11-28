@@ -1320,6 +1320,23 @@
       "title": "Qualcosa è andato storto",
       "text": "L'errore è stato segnalato. Riprova o torna alla home.",
       "home": "Vai alla home"
+    },
+    "leaderboard": {
+      "title": "Classifica",
+      "row_hint": "Chi è venuto più spesso questo mese",
+      "no_membership": "La classifica è per i soci.",
+      "my_days_one": "{{count}} giorno in palestra",
+      "my_days_other": "{{count}} giorni in palestra",
+      "my_rank": "{{rank}}° posto in classifica",
+      "my_rank_hidden": "Saresti {{rank}}°. Attiva la visualizzazione per comparire.",
+      "first_visit": "Vieni oggi ed entra in classifica.",
+      "show_me": "Mostrami in classifica",
+      "show_me_hint": "Gli altri vedono solo nome e iniziale.",
+      "top": "Questo mese",
+      "empty": "Ancora nessuno. Sii il primo.",
+      "you": "tu",
+      "days_one": "{{count}} giorno",
+      "days_other": "{{count}} giorni"
     }
   },
   "errors": {

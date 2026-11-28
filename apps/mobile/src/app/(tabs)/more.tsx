@@ -14,6 +14,7 @@ import {
   Settings,
   ShieldCheck,
   type LucideIcon,
+  Trophy,
 } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -118,6 +119,15 @@ export default function MoreScreen() {
           />
         )}
         <Item icon={Flame} label={t('app.hub.food')} to="/food-log" divider />
+        {linked && (
+          <Item
+            icon={Trophy}
+            label={t('app.leaderboard.title')}
+            hint={t('app.leaderboard.row_hint')}
+            to="/leaderboard"
+            divider
+          />
+        )}
         {linked && (
           <Item
             icon={CalendarPlus}

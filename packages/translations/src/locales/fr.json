@@ -1343,6 +1343,25 @@
       "title": "Un problème est survenu",
       "text": "L'erreur a été signalée. Réessaie ou reviens à l'accueil.",
       "home": "Accueil"
+    },
+    "leaderboard": {
+      "title": "Classement",
+      "row_hint": "Qui est venu le plus ce mois-ci",
+      "no_membership": "Le classement est réservé aux membres.",
+      "my_days_one": "{{count}} jour à la salle",
+      "my_days_many": "{{count}} jours à la salle",
+      "my_days_other": "{{count}} jours à la salle",
+      "my_rank": "{{rank}}e place du classement",
+      "my_rank_hidden": "Tu serais {{rank}}e. Active l'affichage pour apparaître.",
+      "first_visit": "Viens aujourd'hui pour entrer au classement.",
+      "show_me": "M'afficher dans le classement",
+      "show_me_hint": "Les autres voient seulement ton prénom et ton initiale.",
+      "top": "Ce mois-ci",
+      "empty": "Personne pour l'instant. Sois le premier.",
+      "you": "toi",
+      "days_one": "{{count}} jour",
+      "days_many": "{{count}} jours",
+      "days_other": "{{count}} jours"
     }
   },
   "errors": {

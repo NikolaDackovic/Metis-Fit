@@ -34,3 +34,16 @@ export const myChallengeDto = challengeDto.extend({
   periodEnd: z.string(),
 });
 export type MyChallengeDto = z.infer<typeof myChallengeDto>;
+
+/** Monthly visit ranking (days with an entry). Only members who opted in are listed by name. */
+export const leaderboardDto = z.object({
+  /** YYYY-MM of the current month (Europe/Belgrade). */
+  month: z.string(),
+  visible: z.boolean(),
+  me: z.object({ days: z.number().int(), rank: z.number().int().nullable() }),
+  top: z.array(
+    z.object({ rank: z.number().int(), name: z.string(), days: z.number().int(), isMe: z.boolean() }),
+  ),
+});
+export type LeaderboardDto = z.infer<typeof leaderboardDto>;
+export const leaderboardBody = z.object({ visible: z.boolean() });

@@ -708,6 +708,7 @@ export interface Members {
   first_name: string;
   id: Generated<string>;
   last_name: string;
+  leaderboard_visible: Generated<boolean>;
   marketing_opt_in: Generated<boolean>;
   member_number: Generated<string>;
   notes_public: string | null;

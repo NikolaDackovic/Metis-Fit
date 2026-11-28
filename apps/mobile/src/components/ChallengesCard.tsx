@@ -2,7 +2,8 @@ import type { MyChallengeDto } from '@grit/validation';
 import { useQuery } from '@tanstack/react-query';
 import { CheckCircle2, Trophy } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Card } from '@/components/ui';
 import { api } from '@/lib/api';
 import { useFormat } from '@/lib/format';
@@ -35,6 +36,9 @@ export function ChallengesCard() {
       <View style={styles.head}>
         <Trophy size={18} color={color.accent[400]} />
         <Text style={[type.label, { flex: 1 }]}>{t('app.challenges.title')}</Text>
+        <Pressable onPress={() => router.push('/leaderboard')} accessibilityRole="link" hitSlop={8}>
+          <Text style={styles.reward}>{t('app.leaderboard.title')}</Text>
+        </Pressable>
       </View>
       {q.data.map((c) => {
         const pct = Math.min(1, c.progress / c.target);

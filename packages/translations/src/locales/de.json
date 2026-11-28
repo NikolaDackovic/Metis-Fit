@@ -1320,6 +1320,23 @@
       "title": "Etwas ist schiefgelaufen",
       "text": "Der Fehler wurde gemeldet. Versuche es erneut oder gehe zur Startseite.",
       "home": "Zur Startseite"
+    },
+    "leaderboard": {
+      "title": "Rangliste",
+      "row_hint": "Wer diesen Monat am häufigsten da war",
+      "no_membership": "Die Rangliste ist für Mitglieder.",
+      "my_days_one": "{{count}} Tag im Studio",
+      "my_days_other": "{{count}} Tage im Studio",
+      "my_rank": "Platz {{rank}} der Rangliste",
+      "my_rank_hidden": "Du wärst auf Platz {{rank}}. Aktiviere die Anzeige, um gelistet zu werden.",
+      "first_visit": "Komm heute vorbei und steig ein.",
+      "show_me": "Mich in der Rangliste zeigen",
+      "show_me_hint": "Andere sehen nur Vornamen und Initiale.",
+      "top": "Diesen Monat",
+      "empty": "Noch niemand gelistet. Sei der Erste.",
+      "you": "du",
+      "days_one": "{{count}} Tag",
+      "days_other": "{{count}} Tage"
     }
   },
   "errors": {
