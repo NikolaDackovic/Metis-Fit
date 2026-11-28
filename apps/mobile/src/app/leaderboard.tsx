@@ -85,7 +85,7 @@ export default function LeaderboardScreen() {
               <Text style={type.bodySm}>{t('app.leaderboard.empty')}</Text>
             </Card>
           ) : (
-            <Card style={{ paddingVertical: 4 }}>
+            <Card style={{ paddingVertical: 0, overflow: 'hidden' }}>
               {d.top.map((r, i) => (
                 <View
                   key={`${r.rank}-${i}`}
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     backgroundColor: color.accent.tint,
   },
   optin: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14 },
   rowMe: { backgroundColor: color.accent.tint, marginHorizontal: -16, paddingHorizontal: 16 },
   divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.border.subtle },
   rank: { width: 28, alignItems: 'center' },
