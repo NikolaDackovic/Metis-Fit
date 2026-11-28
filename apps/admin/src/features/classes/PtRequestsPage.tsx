@@ -46,10 +46,7 @@ export function PtRequestsPage() {
     <>
       <PageHeader title={t('admin.pt.title')} subtitle={t('admin.pt.subtitle')} />
       <Card>
-        <div
-          role="group"
-          className="no-scrollbar flex gap-1 overflow-x-auto border-b border-border-subtle p-4"
-        >
+        <div role="group" className="flex flex-wrap gap-1 border-b border-border-subtle p-4">
           {[...PT_REQUEST_STATUSES, ''].map((s) => (
             <button
               key={s || 'all'}

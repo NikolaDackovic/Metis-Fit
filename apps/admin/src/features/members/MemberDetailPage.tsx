@@ -362,7 +362,7 @@ function MembershipsTab({
         onActivate={onActivate}
         onPauses={onPauses}
       />
-      <div className="hidden md:block">
+      <div className="hidden xl:block">
         <Table>
           <thead>
             <tr>
@@ -659,7 +659,7 @@ function MembershipCards({
   const { t } = useTranslation();
   const f = useFormat();
   return (
-    <ul className="divide-y divide-border-subtle md:hidden">
+    <ul className="divide-y divide-border-subtle xl:hidden">
       {items.map((ms) => (
         <li key={ms.id} className={cn('px-4 py-3.5', ms.state === 'cancelled' && 'opacity-60')}>
           <div className="flex items-start justify-between gap-3">

@@ -166,7 +166,13 @@ export function MemberTabCard({ memberId }: { memberId: string }) {
               aria-label={t('admin.loans.other')}
               className="min-w-0 flex-1"
             />
-            <Button type="submit" size="md" disabled={!item.trim()} loading={lend.isPending}>
+            <Button
+              type="submit"
+              size="md"
+              className="shrink-0 whitespace-nowrap"
+              disabled={!item.trim()}
+              loading={lend.isPending}
+            >
               <Plus className="size-4" aria-hidden />
               {t('admin.loans.lend_button')}
             </Button>

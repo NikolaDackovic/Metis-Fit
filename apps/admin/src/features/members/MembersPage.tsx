@@ -90,7 +90,7 @@ export function MembersPage() {
           <div
             role="group"
             aria-label={t('admin.members.filter_status')}
-            className="no-scrollbar -mx-4 flex gap-1 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0"
+            className="flex flex-wrap gap-1"
           >
             {STATUS_FILTERS.map((s) => (
               <button
@@ -128,7 +128,7 @@ export function MembersPage() {
         ) : (
           <>
             {/* Phone: card list (no horizontal scrolling) */}
-            <ul className="divide-y divide-border-subtle md:hidden">
+            <ul className="divide-y divide-border-subtle xl:hidden">
               {list.data.items.map((m) => (
                 <li key={m.id}>
                   <Link
@@ -161,7 +161,7 @@ export function MembersPage() {
                 </li>
               ))}
             </ul>
-            <div className="hidden md:block">
+            <div className="hidden xl:block">
               <Table>
                 <thead>
                   <tr>

@@ -89,7 +89,7 @@ export function AttendancePage() {
           <EmptyState icon={CalendarCheck} title={t('admin.attendance.empty_period')} />
         ) : (
           <>
-            <ul className="divide-y divide-border-subtle md:hidden">
+            <ul className="divide-y divide-border-subtle xl:hidden">
               {q.data.items.map((a) => (
                 <li key={a.id} className="flex items-start gap-3 px-4 py-3">
                   {a.result === 'granted' ? (
@@ -114,7 +114,7 @@ export function AttendancePage() {
                 </li>
               ))}
             </ul>
-            <div className="hidden md:block">
+            <div className="hidden xl:block">
               <Table>
                 <thead>
                   <tr>

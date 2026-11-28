@@ -60,10 +60,7 @@ export function MaintenancePage() {
         }
       />
       <Card>
-        <div
-          role="group"
-          className="no-scrollbar flex gap-1 overflow-x-auto border-b border-border-subtle p-4"
-        >
+        <div role="group" className="flex flex-wrap gap-1 border-b border-border-subtle p-4">
           {['open', 'in_progress', 'resolved', 'rejected', ''].map((s) => (
             <button
               key={s || 'all'}
