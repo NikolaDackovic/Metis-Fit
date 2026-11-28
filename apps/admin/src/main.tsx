@@ -12,6 +12,7 @@ function ClubName() {
   return null;
 }
 import { initAuth } from './lib/auth';
+import { watchGlobalErrors } from './lib/crash-report';
 import { setupI18n } from './lib/i18n';
 import './styles.css';
 
@@ -27,6 +28,7 @@ const queryClient = new QueryClient({
   },
 });
 
+watchGlobalErrors();
 const [i18n] = await Promise.all([setupI18n(), initAuth()]);
 
 createRoot(document.getElementById('root')!).render(

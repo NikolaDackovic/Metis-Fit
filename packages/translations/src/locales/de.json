@@ -1315,6 +1315,11 @@
     "offline": {
       "title": "Offline",
       "text": "Gespeicherte Daten. Buchungen und Zahlungen funktionieren wieder mit Verbindung."
+    },
+    "crash": {
+      "title": "Etwas ist schiefgelaufen",
+      "text": "Der Fehler wurde gemeldet. Versuche es erneut oder gehe zur Startseite.",
+      "home": "Zur Startseite"
     }
   },
   "errors": {
@@ -3421,7 +3426,15 @@
       "reactivated": "Das Studio ist wieder aktiv.",
       "suspend": "Sperren",
       "suspended": "Das Studio ist gesperrt.",
-      "suspend_hint": "Niemand kann das Studio nutzen (weder Personal noch Mitglieder), bis du es wieder aktivierst. Den Grund sieht nur die Plattform."
+      "suspend_hint": "Niemand kann das Studio nutzen (weder Personal noch Mitglieder), bis du es wieder aktivierst. Den Grund sieht nur die Plattform.",
+      "errors": "Fehler",
+      "errors_empty": "Keine Fehler in den letzten 30 Tagen.",
+      "errors_hint": "Fehler in App und Admin (letzte 30 Tage). Ohne persönliche Daten gesendet.",
+      "errors_details": "Details",
+      "errors_app": {
+        "member": "App",
+        "admin": "Admin"
+      }
     },
     "busy": {
       "title": "Auslastung des Studios",

@@ -34,11 +34,13 @@ import { publicRoutes } from './public/public.routes';
 import { reportsRoutes } from './reports/reports.routes';
 import { shiftsRoutes } from './shifts/shifts.routes';
 import { clubsRoutes } from './clubs/clubs.routes';
+import { clientErrorRoutes } from './client-errors/client-errors.routes';
 
 /** Single registry of all API routes: mounted by app.ts, documented by openapi.ts, audited by tests. */
 export const allRoutes: RouteDef[] = [
   ...healthRoutes,
   ...publicRoutes,
+  ...clientErrorRoutes,
   ...meRoutes,
   ...meMembershipRoutes,
   ...membersRoutes,

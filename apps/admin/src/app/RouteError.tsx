@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useRouteError } from 'react-router';
 import { Button } from '@/components/ui/Button';
+import { reportCrash } from '@/lib/crash-report';
 
 const RELOAD_KEY = 'grit.admin.chunk_reload';
 
@@ -16,6 +17,9 @@ export function RouteError() {
   const stale = /dynamically imported module|Importing a module script failed|Loading chunk/i.test(
     String(error?.message ?? error),
   );
+  useEffect(() => {
+    if (!stale && error) reportCrash(error);
+  }, [stale, error]);
   useEffect(() => {
     if (!stale) return;
     try {

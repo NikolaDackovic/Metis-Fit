@@ -1315,6 +1315,11 @@
     "offline": {
       "title": "Sin conexión",
       "text": "Datos guardados. Reservas y pagos funcionan al volver la conexión."
+    },
+    "crash": {
+      "title": "Algo salió mal",
+      "text": "El error fue reportado. Inténtalo de nuevo o vuelve al inicio.",
+      "home": "Ir al inicio"
     }
   },
   "errors": {
@@ -3421,7 +3426,15 @@
       "reactivated": "El gimnasio vuelve a estar activo.",
       "suspend": "Suspender",
       "suspended": "Gimnasio suspendido.",
-      "suspend_hint": "Nadie podrá usar el gimnasio (ni personal ni socios) hasta que lo reactives. Solo la plataforma ve el motivo."
+      "suspend_hint": "Nadie podrá usar el gimnasio (ni personal ni socios) hasta que lo reactives. Solo la plataforma ve el motivo.",
+      "errors": "Errores",
+      "errors_empty": "Sin errores en los últimos 30 días.",
+      "errors_hint": "Errores en la app y el admin (últimos 30 días). Enviados sin datos personales.",
+      "errors_details": "Detalles",
+      "errors_app": {
+        "member": "App",
+        "admin": "Admin"
+      }
     },
     "busy": {
       "title": "Afluencia del gimnasio",

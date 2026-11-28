@@ -1315,6 +1315,11 @@
     "offline": {
       "title": "Offline",
       "text": "Dati salvati. Prenotazioni e pagamenti tornano con la connessione."
+    },
+    "crash": {
+      "title": "Qualcosa è andato storto",
+      "text": "L'errore è stato segnalato. Riprova o torna alla home.",
+      "home": "Vai alla home"
     }
   },
   "errors": {
@@ -3421,7 +3426,15 @@
       "reactivated": "La palestra è di nuovo attiva.",
       "suspend": "Sospendi",
       "suspended": "Palestra sospesa.",
-      "suspend_hint": "Nessuno potrà usare la palestra (né personale né soci) finché non la riattivi. Il motivo lo vede solo la piattaforma."
+      "suspend_hint": "Nessuno potrà usare la palestra (né personale né soci) finché non la riattivi. Il motivo lo vede solo la piattaforma.",
+      "errors": "Errori",
+      "errors_empty": "Nessun errore negli ultimi 30 giorni.",
+      "errors_hint": "Errori nell'app e nell'admin (ultimi 30 giorni). Inviati senza dati personali.",
+      "errors_details": "Dettagli",
+      "errors_app": {
+        "member": "App",
+        "admin": "Admin"
+      }
     },
     "busy": {
       "title": "Affluenza in palestra",

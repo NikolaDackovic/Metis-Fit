@@ -268,6 +268,10 @@ export async function runNotificationJobs(
   }
   // F13-4: points for challenges reached (also given when the member opens them).
   created += await awardChallenges(db);
+  // Crash reports are only useful for a while.
+  await sql`delete from public.client_errors where created_at < now() - interval '30 days'`.execute(
+    db,
+  );
   const pushed = await deliverPending(db, push);
   return { created, pushed };
 }

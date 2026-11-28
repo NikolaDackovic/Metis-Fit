@@ -29,10 +29,15 @@ import { useWorkout } from '@/lib/workout-store';
 import { setClubName } from '@grit/translations';
 import { useTranslation } from 'react-i18next';
 import { OfflineBanner } from '@/components/OfflineBanner';
+import { watchGlobalErrors } from '@/lib/crash-report';
 import { color } from '@/theme';
 import { loadSelectedClub, onClubChange } from '@/lib/club-select';
 
 void SplashScreen.preventAutoHideAsync();
+watchGlobalErrors();
+
+// A crashing screen shows a way out instead of a blank page.
+export { CrashScreen as ErrorBoundary } from '@/components/CrashScreen';
 
 const queryClient = new QueryClient({
   defaultOptions: {

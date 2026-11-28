@@ -2145,7 +2145,15 @@
       "reactivated": "Teretana je ponovo aktivna.",
       "suspend": "Suspenduj",
       "suspended": "Teretana je suspendovana.",
-      "suspend_hint": "Niko neće moći da koristi teretanu (ni osoblje ni članovi) dok je ponovo ne aktiviraš. Razlog vidi samo platforma."
+      "suspend_hint": "Niko neće moći da koristi teretanu (ni osoblje ni članovi) dok je ponovo ne aktiviraš. Razlog vidi samo platforma.",
+      "errors": "Greške",
+      "errors_empty": "Nema prijavljenih grešaka u poslednjih 30 dana.",
+      "errors_hint": "Greške koje su korisnici dobili u aplikaciji i adminu (poslednjih 30 dana). Šalju se bez ličnih podataka.",
+      "errors_details": "Detalji",
+      "errors_app": {
+        "member": "Aplikacija",
+        "admin": "Admin"
+      }
     },
     "busy": {
       "title": "Gužva u teretani",
@@ -3648,6 +3656,11 @@
     "offline": {
       "title": "Bez interneta",
       "text": "Prikazujem sačuvane podatke. Rezervacije i uplate rade kad se veza vrati."
+    },
+    "crash": {
+      "title": "Nešto nije u redu",
+      "text": "Greška je prijavljena. Pokušaj ponovo ili se vrati na početnu.",
+      "home": "Na početnu"
     }
   },
   "equipment": {

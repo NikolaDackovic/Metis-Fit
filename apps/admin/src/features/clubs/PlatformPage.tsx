@@ -12,6 +12,7 @@ import { Tabs } from '@/components/ui/Table';
 import { toast } from '@/components/ui/Toast';
 import { api, ApiError } from '@/lib/api';
 import { useFormat } from '@/lib/format';
+import { ClientErrorsList } from './ClientErrorsList';
 
 const TONE: Record<ClubStatus, 'warning' | 'success' | 'danger'> = {
   pending: 'warning',
@@ -24,11 +25,13 @@ export function PlatformPage() {
   const { t } = useTranslation();
   const f = useFormat();
   const qc = useQueryClient();
-  const [status, setStatus] = useState<ClubStatus>('pending');
+  const [view, setView] = useState<ClubStatus | 'errors'>('pending');
+  const status: ClubStatus = view === 'errors' ? 'pending' : view;
   const [suspending, setSuspending] = useState<PlatformClubDto | null>(null);
   const q = useQuery({
     queryKey: ['platform', 'clubs', status],
     queryFn: () => api.get<PlatformClubDto[]>('/platform/clubs', { status }),
+    enabled: view !== 'errors',
   });
   const act = useMutation({
     mutationFn: ({ id, action }: { id: string; action: 'approve' | 'reactivate' }) =>
@@ -45,15 +48,20 @@ export function PlatformPage() {
       <PageHeader title={t('admin.platform.title')} subtitle={t('admin.platform.subtitle')} />
       <div className="mb-4">
         <Tabs
-          value={status}
-          onChange={setStatus}
-          tabs={(['pending', 'active', 'suspended'] as const).map((s) => ({
-            value: s,
-            label: t(`admin.platform.status.${s}`),
-          }))}
+          value={view}
+          onChange={setView}
+          tabs={[
+            ...(['pending', 'active', 'suspended'] as const).map((s) => ({
+              value: s,
+              label: t(`admin.platform.status.${s}`),
+            })),
+            { value: 'errors' as const, label: t('admin.platform.errors') },
+          ]}
         />
       </div>
-      {q.isPending ? (
+      {view === 'errors' ? (
+        <ClientErrorsList />
+      ) : q.isPending ? (
         <Skeleton className="h-60" />
       ) : q.isError ? (
         <ErrorState error={q.error} onRetry={() => void q.refetch()} />

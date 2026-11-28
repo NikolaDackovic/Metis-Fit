@@ -1283,6 +1283,17 @@ export interface WorkoutTemplates {
   updated_at: Generated<Timestamp>;
 }
 
+export interface ClientErrors {
+  app: string;
+  created_at: Generated<Timestamp>;
+  id: Generated<string>;
+  message: string;
+  path: string | null;
+  release: string | null;
+  stack: string | null;
+  user_agent: string | null;
+}
+
 export interface MediaObjects {
   content_type: string;
   created_at: Generated<Timestamp>;
@@ -1513,6 +1524,7 @@ export interface DB {
   member_link_codes: MemberLinkCodes;
   member_notes: MemberNotes;
   member_nutrition_plans: MemberNutritionPlans;
+  client_errors: ClientErrors;
   media_objects: MediaObjects;
   members: Members;
   membership_overview: MembershipOverview;

@@ -2123,7 +2123,15 @@
       "reactivated": "The gym is active again.",
       "suspend": "Suspend",
       "suspended": "The gym is suspended.",
-      "suspend_hint": "Nobody can use the gym (neither staff nor members) until you reactivate it. Only the platform sees the reason."
+      "suspend_hint": "Nobody can use the gym (neither staff nor members) until you reactivate it. Only the platform sees the reason.",
+      "errors": "Errors",
+      "errors_empty": "No errors reported in the last 30 days.",
+      "errors_hint": "Errors people hit in the app and the admin (last 30 days). Sent without personal data.",
+      "errors_details": "Details",
+      "errors_app": {
+        "member": "App",
+        "admin": "Admin"
+      }
     },
     "busy": {
       "title": "Gym occupancy",
@@ -3601,6 +3609,11 @@
     "offline": {
       "title": "Offline",
       "text": "Showing saved data. Bookings and payments work once you are back online."
+    },
+    "crash": {
+      "title": "Something went wrong",
+      "text": "The error was reported. Try again or go back to Home.",
+      "home": "Go to Home"
     }
   },
   "equipment": {

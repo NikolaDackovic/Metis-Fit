@@ -1338,6 +1338,11 @@
     "offline": {
       "title": "Hors ligne",
       "text": "Données enregistrées. Réservations et paiements reprennent avec la connexion."
+    },
+    "crash": {
+      "title": "Un problème est survenu",
+      "text": "L'erreur a été signalée. Réessaie ou reviens à l'accueil.",
+      "home": "Accueil"
     }
   },
   "errors": {
@@ -3466,7 +3471,15 @@
       "reactivated": "La salle est de nouveau active.",
       "suspend": "Suspendre",
       "suspended": "La salle est suspendue.",
-      "suspend_hint": "Personne ne pourra utiliser la salle (ni le personnel ni les membres) jusqu’à sa réactivation. Seule la plateforme voit le motif."
+      "suspend_hint": "Personne ne pourra utiliser la salle (ni le personnel ni les membres) jusqu’à sa réactivation. Seule la plateforme voit le motif.",
+      "errors": "Erreurs",
+      "errors_empty": "Aucune erreur ces 30 derniers jours.",
+      "errors_hint": "Erreurs rencontrées dans l'app et l'admin (30 derniers jours). Envoyées sans données personnelles.",
+      "errors_details": "Détails",
+      "errors_app": {
+        "member": "App",
+        "admin": "Admin"
+      }
     },
     "busy": {
       "title": "Affluence de la salle",
