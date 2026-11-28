@@ -42,7 +42,12 @@ export const leaderboardDto = z.object({
   visible: z.boolean(),
   me: z.object({ days: z.number().int(), rank: z.number().int().nullable() }),
   top: z.array(
-    z.object({ rank: z.number().int(), name: z.string(), days: z.number().int(), isMe: z.boolean() }),
+    z.object({
+      rank: z.number().int(),
+      name: z.string(),
+      days: z.number().int(),
+      isMe: z.boolean(),
+    }),
   ),
 });
 export type LeaderboardDto = z.infer<typeof leaderboardDto>;

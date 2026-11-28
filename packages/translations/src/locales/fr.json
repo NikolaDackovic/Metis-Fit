@@ -1404,6 +1404,16 @@
       "enable": "Activer les notifications",
       "disable": "Désactiver sur ce téléphone",
       "failed": "Échec. Réessaie."
+    },
+    "tab": {
+      "title": "Prêts et ardoise",
+      "row_hint": "Ce que j'ai emprunté et pas payé",
+      "have": "Tu as",
+      "unpaid": "Impayé au café",
+      "total": "Total",
+      "empty": "Rien d'emprunté ni d'impayé.",
+      "since": "Emprunté le {{date}}",
+      "hint": "Rends les objets à l'accueil. Règle l'impayé au bar ou à l'accueil."
     }
   },
   "errors": {
@@ -1762,6 +1772,9 @@
     "progress_photo": {
       "not_found": "Photo introuvable.",
       "limit_reached": "Tu as le maximum de photos (120). Supprime les plus anciennes."
+    },
+    "loan": {
+      "not_found": "Prêt introuvable ou déjà rendu."
     }
   },
   "validation": {

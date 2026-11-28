@@ -1379,6 +1379,16 @@
       "enable": "Mitteilungen aktivieren",
       "disable": "Auf diesem Handy ausschalten",
       "failed": "Hat nicht geklappt. Versuche es erneut."
+    },
+    "tab": {
+      "title": "Ausgeliehen und offen",
+      "row_hint": "Was ich ausgeliehen und nicht bezahlt habe",
+      "have": "Bei dir",
+      "unpaid": "Offen im Café",
+      "total": "Gesamt",
+      "empty": "Nichts ausgeliehen, nichts offen.",
+      "since": "Ausgeliehen {{date}}",
+      "hint": "Gib Sachen an der Rezeption zurück. Offenes zahlst du an der Bar oder Rezeption."
     }
   },
   "errors": {
@@ -1737,6 +1747,9 @@
     "progress_photo": {
       "not_found": "Foto nicht gefunden.",
       "limit_reached": "Du hast die Höchstzahl an Fotos (120). Lösche ältere."
+    },
+    "loan": {
+      "not_found": "Ausleihe nicht gefunden oder bereits zurückgegeben."
     }
   },
   "validation": {

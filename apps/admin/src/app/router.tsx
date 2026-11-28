@@ -39,6 +39,7 @@ import { MaintenancePage } from '@/features/facility/MaintenancePage';
 import { MemberDetailPage } from '@/features/members/MemberDetailPage';
 import { MembersPage } from '@/features/members/MembersPage';
 import { PaymentsPage } from '@/features/payments/PaymentsPage';
+import { LoansPage } from '@/features/loans/LoansPage';
 import { PlansPage } from '@/features/plans/PlansPage';
 import { AppLayout } from '@/layouts/AppLayout';
 import { AuthGate } from '@/layouts/AuthGate';
@@ -126,6 +127,14 @@ const router = createBrowserRouter([
             element: (
               <RequirePermission permission="payments.read">
                 <PaymentsPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'loans',
+            element: (
+              <RequirePermission permission="loans.manage">
+                <LoansPage />
               </RequirePermission>
             ),
           },

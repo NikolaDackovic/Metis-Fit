@@ -385,6 +385,9 @@
     "progress_photo": {
       "not_found": "Fotografija nije pronađena.",
       "limit_reached": "Imaš najveći broj fotografija (120). Obriši neke starije."
+    },
+    "loan": {
+      "not_found": "Zaduženje nije pronađeno ili je već vraćeno."
     }
   },
   "validation": {
@@ -491,7 +494,8 @@
       "ratings": "Ocene",
       "reception": "Recepcija",
       "templates": "Šabloni programa",
-      "more": "Više"
+      "more": "Više",
+      "loans": "Zaduženja"
     },
     "roles": {
       "owner": "Vlasnik",
@@ -1765,7 +1769,8 @@
         "shifts_manage": "Pravi nedeljni raspored, izostanke i neradne dane",
         "shifts_view": "Vidi ceo raspored smena",
         "shifts_own": "Vidi svoje smene i prijavljuje početak i kraj rada",
-        "payroll_read": "Vidi sate, satnice i isplatu, ispravlja radno vreme"
+        "payroll_read": "Vidi sate, satnice i isplatu, ispravlja radno vreme",
+        "loans_manage": "Pozajmljuje stvari članovima, označava vraćeno i vidi neplaćene porudžbine"
       }
     },
     "errors": {
@@ -2317,6 +2322,39 @@
       "assigned": "Program dodeljen: {{n}}",
       "no_clients": "Nema klijenata za izbor.",
       "delete_confirm": "Obrisati šablon \"{{title}}\"? Već dodeljeni planovi ostaju."
+    },
+    "loans": {
+      "title": "Zaduženja",
+      "owes": "Duguje {{amount}}",
+      "nothing": "Nema zaduženja ni neplaćenih porudžbina.",
+      "returned": "Vraćeno",
+      "pay_cash": "Gotovina",
+      "pay_card": "Kartica",
+      "paid": "Porudžbina je naplaćena.",
+      "lent": "Zaduženo.",
+      "lend": "Pozajmi",
+      "lend_button": "Zaduži",
+      "other": "Nešto drugo (npr. traka za trčanje)",
+      "quick": {
+        "towel": "Peškir",
+        "lock": "Katanac",
+        "key": "Ključ ormarića",
+        "gloves": "Rukavice",
+        "belt": "Pojas"
+      },
+      "page_title": "Zaduženja",
+      "page_subtitle": "Ko trenutno ima nešto od teretane i ko duguje za kafić.",
+      "out_now_one": "Kod članova sada ({{count}})",
+      "out_now_few": "Kod članova sada ({{count}})",
+      "out_now_other": "Kod članova sada ({{count}})",
+      "none_out": "Trenutno ništa nije pozajmljeno.",
+      "debts_one": "Neplaćeno u kafiću ({{count}})",
+      "debts_few": "Neplaćeno u kafiću ({{count}})",
+      "debts_other": "Neplaćeno u kafiću ({{count}})",
+      "none_owed": "Niko ne duguje.",
+      "orders_one": "{{count}} porudžbina",
+      "orders_few": "{{count}} porudžbine",
+      "orders_other": "{{count}} porudžbina"
     }
   },
   "app": {
@@ -3729,6 +3767,16 @@
       "enable": "Uključi obaveštenja",
       "disable": "Isključi na ovom telefonu",
       "failed": "Nije uspelo. Pokušaj ponovo."
+    },
+    "tab": {
+      "title": "Moja zaduženja",
+      "row_hint": "Šta sam pozajmio i šta nisam platio",
+      "have": "Kod tebe je",
+      "unpaid": "Neplaćeno u kafiću",
+      "total": "Ukupno",
+      "empty": "Nemaš ništa pozajmljeno ni neplaćeno.",
+      "since": "Pozajmljeno {{date}}",
+      "hint": "Vrati na recepciji kad završiš. Neplaćeno možeš platiti na šanku ili recepciji."
     }
   },
   "equipment": {

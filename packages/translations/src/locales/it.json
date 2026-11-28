@@ -1379,6 +1379,16 @@
       "enable": "Attiva notifiche",
       "disable": "Disattiva su questo telefono",
       "failed": "Non è riuscito. Riprova."
+    },
+    "tab": {
+      "title": "Prestiti e conto",
+      "row_hint": "Cosa ho in prestito e non ho pagato",
+      "have": "Hai",
+      "unpaid": "Non pagato al bar",
+      "total": "Totale",
+      "empty": "Niente in prestito né da pagare.",
+      "since": "Prestato il {{date}}",
+      "hint": "Restituisci alla reception. Paga il conto al bar o alla reception."
     }
   },
   "errors": {
@@ -1737,6 +1747,9 @@
     "progress_photo": {
       "not_found": "Foto non trovata.",
       "limit_reached": "Hai il numero massimo di foto (120). Eliminane alcune vecchie."
+    },
+    "loan": {
+      "not_found": "Prestito non trovato o già restituito."
     }
   },
   "validation": {

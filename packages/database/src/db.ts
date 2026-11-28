@@ -1312,6 +1312,18 @@ export interface ClientErrors {
   user_agent: string | null;
 }
 
+export interface MemberLoans {
+  club_id: Generated<string>;
+  id: Generated<string>;
+  item: string;
+  lent_at: Generated<Timestamp>;
+  lent_by: string | null;
+  member_id: string;
+  note: string | null;
+  returned_at: Timestamp | null;
+  returned_by: string | null;
+}
+
 export interface MediaObjects {
   content_type: string;
   created_at: Generated<Timestamp>;
@@ -1546,6 +1558,7 @@ export interface DB {
   client_errors: ClientErrors;
   web_push_subscriptions: WebPushSubscriptions;
   media_objects: MediaObjects;
+  member_loans: MemberLoans;
   members: Members;
   membership_overview: MembershipOverview;
   membership_pauses: MembershipPauses;

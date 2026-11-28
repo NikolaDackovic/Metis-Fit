@@ -1379,6 +1379,16 @@
       "enable": "Activar notificaciones",
       "disable": "Desactivar en este teléfono",
       "failed": "No funcionó. Inténtalo de nuevo."
+    },
+    "tab": {
+      "title": "Préstamos y cuenta",
+      "row_hint": "Lo que tengo prestado y sin pagar",
+      "have": "Tienes",
+      "unpaid": "Pendiente en la cafetería",
+      "total": "Total",
+      "empty": "No tienes nada prestado ni pendiente.",
+      "since": "Prestado {{date}}",
+      "hint": "Devuélvelo en recepción al terminar. Paga lo pendiente en la barra o recepción."
     }
   },
   "errors": {
@@ -1737,6 +1747,9 @@
     "progress_photo": {
       "not_found": "Foto no encontrada.",
       "limit_reached": "Tienes el máximo de fotos (120). Borra algunas antiguas."
+    },
+    "loan": {
+      "not_found": "Préstamo no encontrado o ya devuelto."
     }
   },
   "validation": {

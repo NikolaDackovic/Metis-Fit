@@ -1,4 +1,6 @@
 import { PLATFORM_NAME } from '@grit/design-tokens';
+import type { MemberTabDto } from '@grit/validation';
+import { useQuery } from '@tanstack/react-query';
 import Constants from 'expo-constants';
 import { router, type Href } from 'expo-router';
 import {
@@ -11,6 +13,7 @@ import {
   FileText,
   Flame,
   IdCard,
+  PackageCheck,
   LogOut,
   Mail,
   MessageCircle,
@@ -25,6 +28,7 @@ import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useConversations } from '@/components/ConversationList';
 import { LanguagePicker } from '@/components/LanguagePicker';
 import { Button, Card, Screen, SectionTitle } from '@/components/ui';
+import { api } from '@/lib/api';
 import { useAppMode } from '@/lib/app-mode';
 import { AUTH_MODE, signOut } from '@/lib/auth';
 import { themePref } from '@/lib/brand-boot';
@@ -94,6 +98,12 @@ export default function MoreScreen() {
   const unread = useNotifications().data?.unread ?? 0;
   const conversations = useConversations('/me/conversations', linked);
   const unreadMessages = (conversations.data ?? []).reduce((s, c) => s + c.unread, 0);
+  const tab = useQuery({
+    queryKey: ['me', 'tab'],
+    queryFn: () => api.get<MemberTabDto | null>('/me/tab'),
+    enabled: linked,
+  });
+  const openTab = (tab.data?.loans.length ?? 0) + (tab.data?.unpaidOrders.length ?? 0);
   const email = typeof club.data?.info.email === 'string' ? club.data.info.email : null;
   const phone = typeof club.data?.info.phone === 'string' ? club.data.info.phone : null;
   const gymName = member
@@ -150,6 +160,16 @@ export default function MoreScreen() {
           to="/gyms"
         />
         {member && <Item icon={IdCard} label={t('app.hub.membership')} to="/membership" divider />}
+        {member && (
+          <Item
+            icon={PackageCheck}
+            label={t('app.tab.title')}
+            hint={t('app.tab.row_hint')}
+            badge={openTab}
+            to="/tab"
+            divider
+          />
+        )}
         {appMode.isTrainer && (
           <Item
             icon={BriefcaseBusiness}

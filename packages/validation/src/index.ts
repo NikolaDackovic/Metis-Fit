@@ -57,6 +57,7 @@ export * from './occupancy';
 export * from './pauses';
 export * from './referrals';
 export * from './challenges';
+export * from './loans';
 export * from './ratings';
 export * from './messages';
 export * from './availability';

@@ -1354,6 +1354,16 @@
       "enable": "开启通知",
       "disable": "在此手机上关闭",
       "failed": "未成功，请重试。"
+    },
+    "tab": {
+      "title": "借用与账单",
+      "row_hint": "我借的东西和未付款项",
+      "have": "你借了",
+      "unpaid": "咖啡吧未付款",
+      "total": "合计",
+      "empty": "没有借用或未付款项。",
+      "since": "借于 {{date}}",
+      "hint": "用完请还到前台。未付款可在吧台或前台支付。"
     }
   },
   "errors": {
@@ -1712,6 +1722,9 @@
     "progress_photo": {
       "not_found": "未找到照片。",
       "limit_reached": "照片已达上限（120）。请删除一些旧照片。"
+    },
+    "loan": {
+      "not_found": "未找到借用记录或已归还。"
     }
   },
   "validation": {

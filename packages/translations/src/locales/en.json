@@ -385,6 +385,9 @@
     "progress_photo": {
       "not_found": "Photo not found.",
       "limit_reached": "You have the maximum number of photos (120). Delete some older ones."
+    },
+    "loan": {
+      "not_found": "Loan not found or already returned."
     }
   },
   "validation": {
@@ -491,7 +494,8 @@
       "ratings": "Ratings",
       "reception": "Reception",
       "templates": "Program templates",
-      "more": "More"
+      "more": "More",
+      "loans": "Loans and tabs"
     },
     "roles": {
       "owner": "Owner",
@@ -1747,7 +1751,8 @@
         "shifts_manage": "Plans the weekly schedule, absences and closed days",
         "shifts_view": "Sees the whole shift schedule",
         "shifts_own": "Sees own shifts and clocks in and out",
-        "payroll_read": "Sees hours, hourly rates and payout, corrects work time"
+        "payroll_read": "Sees hours, hourly rates and payout, corrects work time",
+        "loans_manage": "Lend items to members, mark them returned and see unpaid orders"
       }
     },
     "errors": {
@@ -2293,6 +2298,36 @@
       "assigned": "Program given: {{n}}",
       "no_clients": "No clients to choose from.",
       "delete_confirm": "Delete template \"{{title}}\"? Plans already given stay."
+    },
+    "loans": {
+      "title": "Loans and tab",
+      "owes": "Owes {{amount}}",
+      "nothing": "Nothing borrowed and no unpaid orders.",
+      "returned": "Returned",
+      "pay_cash": "Cash",
+      "pay_card": "Card",
+      "paid": "Order paid.",
+      "lent": "Lent.",
+      "lend": "Lend",
+      "lend_button": "Lend",
+      "other": "Something else (e.g. resistance band)",
+      "quick": {
+        "towel": "Towel",
+        "lock": "Lock",
+        "key": "Locker key",
+        "gloves": "Gloves",
+        "belt": "Belt"
+      },
+      "page_title": "Loans and tabs",
+      "page_subtitle": "Who has something from the gym right now and who owes for the café.",
+      "out_now_one": "With members now ({{count}})",
+      "out_now_other": "With members now ({{count}})",
+      "none_out": "Nothing is lent out right now.",
+      "debts_one": "Unpaid at the café ({{count}})",
+      "debts_other": "Unpaid at the café ({{count}})",
+      "none_owed": "Nobody owes anything.",
+      "orders_one": "{{count}} order",
+      "orders_other": "{{count}} orders"
     }
   },
   "app": {
@@ -3680,6 +3715,16 @@
       "enable": "Turn on notifications",
       "disable": "Turn off on this phone",
       "failed": "That did not work. Try again."
+    },
+    "tab": {
+      "title": "My loans and tab",
+      "row_hint": "What I borrowed and have not paid",
+      "have": "You have",
+      "unpaid": "Unpaid at the café",
+      "total": "Total",
+      "empty": "You have nothing borrowed or unpaid.",
+      "since": "Borrowed {{date}}",
+      "hint": "Return items at the desk when you are done. Pay unpaid orders at the bar or the desk."
     }
   },
   "equipment": {

@@ -41,6 +41,7 @@ import {
   Users,
   type LucideIcon,
   Star,
+  PackageCheck,
 } from 'lucide-react';
 import type { AlertsDto } from '@grit/validation';
 import { useQuery } from '@tanstack/react-query';
@@ -120,6 +121,13 @@ const NAV: Array<{
     label: 'admin.nav.payments',
     icon: CreditCard,
     permission: 'payments.read',
+  },
+  {
+    to: '/loans',
+    group: 'front',
+    label: 'admin.nav.loans',
+    icon: PackageCheck,
+    permission: 'loans.manage',
   },
   {
     to: '/attendance',

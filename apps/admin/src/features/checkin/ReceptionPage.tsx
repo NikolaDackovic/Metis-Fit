@@ -39,6 +39,7 @@ import { useCan } from '@/lib/me';
 import { RecordPaymentModal } from '../payments/PaymentActions';
 import { AssignMembershipModal } from '../members/AssignMembershipModal';
 import { MemberFormModal } from '../members/MemberFormModal';
+import { MemberTabCard } from '../loans/MemberTabCard';
 import { CameraScanner, cameraScanSupported } from './CameraScanner';
 import { EntryFlash, flashFromResult, useSelfScanFlashes, type Flash } from './EntryFlash';
 import { RecentAttempts, ResultPanel } from './CheckinPage';
@@ -383,6 +384,8 @@ export function ReceptionPage() {
               }
             />
           )}
+
+          {memberId && can('loans.manage') && <MemberTabCard memberId={memberId} />}
 
           {!memberId && !scan && !scanError && (
             <Card className="flex flex-col items-center gap-2 px-6 py-12 text-center">
