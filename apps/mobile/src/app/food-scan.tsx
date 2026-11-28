@@ -5,9 +5,10 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Camera, PackageSearch, X } from 'lucide-react-native';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, Vibration, View } from 'react-native';
 import { Button, ErrorNote, Field, Screen } from '@/components/ui';
 import { api, ApiError } from '@/lib/api';
+import { validBarcode } from '@/lib/barcode';
 import { color, displayFont, fonts, radius, type } from '@/theme';
 
 const CODE = /^[0-9]{6,14}$/;
@@ -32,9 +33,12 @@ export default function FoodScanScreen() {
       busy.current = false;
     },
   });
-  const onCode = (code: string) => {
+  const onCode = (code: string, fromCamera = false) => {
     if (busy.current || lookup.isPending || lookup.isError || !CODE.test(code)) return;
+    // A misread digit fails the check digit: wait for a clean read instead of a wrong product.
+    if (fromCamera && !validBarcode(code)) return;
     busy.current = true;
+    if (fromCamera) Vibration.vibrate(40);
     lookup.mutate(code);
   };
   const notFound =
@@ -80,7 +84,7 @@ export default function FoodScanScreen() {
                 style={StyleSheet.absoluteFill}
                 facing="back"
                 barcodeScannerSettings={{ barcodeTypes: ['ean13', 'ean8', 'upc_a', 'upc_e'] }}
-                onBarcodeScanned={({ data }) => onCode(data)}
+                onBarcodeScanned={({ data }) => onCode(data, true)}
               />
               <View style={styles.line} />
             </View>

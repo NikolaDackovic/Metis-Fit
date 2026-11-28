@@ -8,6 +8,7 @@ import {
   Droplets,
   Minus,
   Plus,
+  ScanBarcode,
   Target,
   X,
 } from 'lucide-react-native';
@@ -278,6 +279,16 @@ export default function FoodLogScreen() {
                   <Plus size={16} color={color.accent[400]} />
                   <Text style={styles.actionText}>{t('app.food.add')}</Text>
                 </Pressable>
+                {/* Straight to the barcode camera, one tap less. */}
+                <Pressable
+                  onPress={() => router.push({ pathname: '/food-scan', params: { meal: m, day } })}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('app.food_scan.title')}
+                  style={styles.scanBtn}
+                  hitSlop={6}
+                >
+                  <ScanBarcode size={18} color={color.accent[400]} />
+                </Pressable>
                 {canCopy && (
                   <Pressable
                     onPress={() => copy.mutate(m)}
@@ -394,8 +405,22 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   icon: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
-  mealActions: { flexDirection: 'row', alignItems: 'center', gap: 18, minHeight: 46 },
+  mealActions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: 14,
+    minHeight: 46,
+  },
   action: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40 },
+  scanBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: color.accent.tint,
+  },
   actionText: { fontFamily: fonts.semibold, fontSize: 14, color: color.accent[400] },
   water: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   round: {
