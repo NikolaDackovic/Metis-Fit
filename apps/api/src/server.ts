@@ -6,7 +6,7 @@ import { createTokenVerifier } from './middleware/auth';
 import { createWebhookSender, deliverFiscal } from './modules/cafe/pos';
 import { createAuthAdmin } from './modules/staff/auth-admin';
 import { startNotificationScheduler } from './modules/notifications/jobs';
-import { createExpoPushSender } from './modules/notifications/push';
+import { createExpoPushSender, deliverPending, setPushNow } from './modules/notifications/push';
 import {
   combineSenders,
   createWebPushSender,
@@ -88,6 +88,10 @@ const expoPush =
 const push = webPushKeys
   ? combineSenders(createWebPushSender(db, webPushKeys, logger), expoPush)
   : expoPush;
+// Chat messages and similar: deliver right away instead of at the next 5-minute run.
+setPushNow(() => {
+  void deliverPending(db, push).catch((err: unknown) => logger.warn({ err }, 'push now failed'));
+});
 const stopJobs = env.NOTIFICATION_JOBS ? startNotificationScheduler(db, push, logger) : () => {};
 // Café: retry POS hand-overs that failed (the POS may have been offline).
 const fiscalTimer = setInterval(() => {

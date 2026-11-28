@@ -3403,7 +3403,8 @@
       "send": "Send",
       "closed": "The coaching has ended; the conversation stays readable.",
       "unread_one": "{{count}} unread",
-      "unread_other": "{{count}} unread"
+      "unread_other": "{{count}} unread",
+      "sending": "Sending..."
     },
     "availability": {
       "open": "My personal training hours",

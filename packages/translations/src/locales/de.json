@@ -1141,7 +1141,8 @@
       "send": "Senden",
       "closed": "Die Betreuung ist beendet; die Unterhaltung bleibt lesbar.",
       "unread_one": "{{count}} ungelesen",
-      "unread_other": "{{count}} ungelesen"
+      "unread_other": "{{count}} ungelesen",
+      "sending": "Wird gesendet..."
     },
     "availability": {
       "open": "Meine Personal-Training-Zeiten",

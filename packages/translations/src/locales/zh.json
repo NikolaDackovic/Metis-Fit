@@ -1118,7 +1118,8 @@
       "placeholder": "输入消息...",
       "send": "发送",
       "closed": "合作已结束；对话仍可查看。",
-      "unread_other": "{{count}} 条未读"
+      "unread_other": "{{count}} 条未读",
+      "sending": "发送中..."
     },
     "availability": {
       "open": "我的私教时间",

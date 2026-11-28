@@ -1141,7 +1141,8 @@
       "send": "Enviar",
       "closed": "El entrenamiento ha terminado; la conversación se puede leer.",
       "unread_one": "{{count}} sin leer",
-      "unread_other": "{{count}} sin leer"
+      "unread_other": "{{count}} sin leer",
+      "sending": "Enviando..."
     },
     "availability": {
       "open": "Mis horas de entrenamiento personal",

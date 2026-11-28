@@ -3450,7 +3450,8 @@
       "closed": "Saradnja je završena; prepiska ostaje za čitanje.",
       "unread_one": "{{count}} nepročitana",
       "unread_few": "{{count}} nepročitane",
-      "unread_other": "{{count}} nepročitanih"
+      "unread_other": "{{count}} nepročitanih",
+      "sending": "Šalje se..."
     },
     "availability": {
       "open": "Moji termini za personalne",

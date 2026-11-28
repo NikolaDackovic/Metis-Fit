@@ -1141,7 +1141,8 @@
       "send": "Invia",
       "closed": "La collaborazione è terminata; la conversazione resta leggibile.",
       "unread_one": "{{count}} non letto",
-      "unread_other": "{{count}} non letti"
+      "unread_other": "{{count}} non letti",
+      "sending": "Invio..."
     },
     "availability": {
       "open": "I miei orari per il personal",

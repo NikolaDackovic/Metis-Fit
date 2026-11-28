@@ -36,6 +36,7 @@ export function Screen({
   scroll = true,
   edges = ['top'],
   transparent,
+  nav = true,
 }: {
   children: ReactNode;
   refreshing?: boolean;
@@ -43,6 +44,8 @@ export function Screen({
   scroll?: boolean;
   edges?: Array<'top' | 'bottom'>;
   transparent?: boolean;
+  /** The bottom menu under a back arrow (off in a chat, where typing needs the room). */
+  nav?: boolean;
 }) {
   // A back arrow/header as the first child stays fixed at the top (with the bottom bar below):
   // it is a screen opened from a tab, so moving around must stay one tap away while scrolling.
@@ -59,7 +62,7 @@ export function Screen({
   return (
     <SafeAreaView
       style={[styles.screen, transparent && { backgroundColor: 'transparent' }]}
-      edges={sticky ? edges.filter((e) => e !== 'bottom') : edges}
+      edges={sticky && nav ? edges.filter((e) => e !== 'bottom') : edges}
     >
       {sticky && <View style={styles.top}>{first}</View>}
       {scroll ? (
@@ -81,7 +84,7 @@ export function Screen({
       ) : (
         inner
       )}
-      {sticky && <SubNav />}
+      {sticky && nav && <SubNav />}
     </SafeAreaView>
   );
 }

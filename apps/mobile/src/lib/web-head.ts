@@ -25,7 +25,10 @@ export function applyWebHead() {
   if (!document.getElementById('metis-web-css')) {
     const css = document.createElement('style');
     css.id = 'metis-web-css';
-    css.textContent = 'input:focus,textarea:focus{outline:none}';
+    // iPhone zooms the page into any field with text under 16px; on touch screens they get 16px.
+    css.textContent =
+      'input:focus,textarea:focus{outline:none}' +
+      '@media (pointer:coarse){input,textarea,select{font-size:16px!important}}';
     document.head.appendChild(css);
   }
 }

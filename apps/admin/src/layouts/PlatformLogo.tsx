@@ -1,13 +1,23 @@
 import { PLATFORM_COLOR, PLATFORM_MARK, PLATFORM_NAME } from '@grit/design-tokens';
 import { useId } from 'react';
 import { cn } from '@/components/ui/cn';
+import { PlatformWordmark } from './PlatformWordmark';
 
-/** The platform mark ("M" with barbell plates) and, unless `markOnly`, the name at the same slant. */
+/**
+ * The platform logo: the full wordmark "|||Metis Fit|||" everywhere; markOnly gives just the "M"
+ * with barbell plates (icon size places, e.g. the collapsed phone header).
+ */
 export function PlatformLogo({ className, markOnly }: { className?: string; markOnly?: boolean }) {
+  if (!markOnly) return <PlatformWordmark className={cn('h-8 w-auto', className)} />;
+  return <PlatformMarkIcon className={className} />;
+}
+
+/** The "M" with barbell plates. */
+function PlatformMarkIcon({ className }: { className?: string }) {
   const mask = `metis-cut-${useId().replace(/:/g, '')}`;
   return (
     <span
-      className={cn('inline-flex h-8 items-center gap-[0.3em] leading-none', className)}
+      className={cn('inline-flex h-8 items-center leading-none', className)}
       role="img"
       aria-label={PLATFORM_NAME}
     >
@@ -30,22 +40,6 @@ export function PlatformLogo({ className, markOnly }: { className?: string; mark
           <path d={PLATFORM_MARK.path} />
         </g>
       </svg>
-      {!markOnly && (
-        <span
-          aria-hidden
-          style={{
-            color: PLATFORM_COLOR,
-            fontFamily: "'Montserrat Variable', 'Montserrat', sans-serif",
-            fontWeight: 800,
-            fontSize: '0.95em',
-            letterSpacing: '0.04em',
-            transform: `skewX(${PLATFORM_MARK.skewX}deg)`,
-            display: 'inline-block',
-          }}
-        >
-          {PLATFORM_NAME}
-        </span>
-      )}
     </span>
   );
 }

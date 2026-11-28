@@ -7,6 +7,7 @@ import { AppError, notFound } from '../../shared/errors';
 import type { MediaStore } from '../../shared/media';
 import { memberIdFor } from '../classes/bookings.service';
 import { notify } from '../notifications/notify';
+import { pushNow } from '../notifications/push';
 
 /**
  * F14-3 member-trainer messages. Writing needs an active trainer-client link; reading the
@@ -185,10 +186,11 @@ export function createMessageService(db: Kysely<DB>, media: MediaStore) {
         return list(tx, 'member', trainerId, memberId, before);
       }),
 
+    // A chat message reaches the other phone at once (after the save is committed).
     memberSend: (actor: Actor, trainerId: string, body: string) =>
       withStaffTx(db, async (tx) =>
         send(tx, 'member', trainerId, await memberIdFor(tx, actor), body),
-      ),
+      ).finally(pushNow),
 
     // ── Trainer ───────────────────────────────────────────────────────────────
     trainerConversations: (actor: Actor): Promise<ConversationDto[]> =>
@@ -243,6 +245,6 @@ export function createMessageService(db: Kysely<DB>, media: MediaStore) {
     trainerSend: (actor: Actor, memberId: string, body: string) =>
       withStaffTx(db, async (tx) =>
         send(tx, 'trainer', await trainerIdFor(tx, actor), memberId, body),
-      ),
+      ).finally(pushNow),
   };
 }

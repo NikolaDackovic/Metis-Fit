@@ -1650,7 +1650,8 @@
       "unread_two": "غير مقروءة: {{count}}",
       "unread_few": "غير مقروءة: {{count}}",
       "unread_many": "غير مقروءة: {{count}}",
-      "unread_other": "غير مقروءة: {{count}}"
+      "unread_other": "غير مقروءة: {{count}}",
+      "sending": "جارٍ الإرسال..."
     },
     "availability": {
       "open": "أوقاتي للتدريب الشخصي",

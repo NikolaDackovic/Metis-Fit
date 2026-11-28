@@ -3497,7 +3497,8 @@
       "unread_one": "{{count}} непрочитанное",
       "unread_few": "{{count}} непрочитанных",
       "unread_many": "{{count}} непрочитанных",
-      "unread_other": "{{count}} непрочитанных"
+      "unread_other": "{{count}} непрочитанных",
+      "sending": "Отправка..."
     },
     "availability": {
       "open": "Мои часы для персональных",

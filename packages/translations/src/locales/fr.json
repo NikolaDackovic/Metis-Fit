@@ -1164,7 +1164,8 @@
       "closed": "Le suivi est terminé ; la conversation reste lisible.",
       "unread_one": "{{count}} non lu",
       "unread_many": "{{count}} non lus",
-      "unread_other": "{{count}} non lus"
+      "unread_other": "{{count}} non lus",
+      "sending": "Envoi..."
     },
     "availability": {
       "open": "Mes horaires de coaching",

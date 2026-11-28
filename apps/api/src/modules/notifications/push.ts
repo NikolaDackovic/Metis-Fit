@@ -101,8 +101,42 @@ export function createExpoPushSender(opts: { accessToken?: string; logger: Logge
   };
 }
 
-/** Sends pending pushes (max 500 per run). Returns how many notifications were pushed. */
-export async function deliverPending(db: Kysely<DB>, sender: PushSender | null): Promise<number> {
+/**
+ * Sends pending pushes. Runs one at a time in this process (the 5-minute job and "send now" after
+ * a chat message never send the same notification twice); a call made while a run is busy
+ * starts one more run right after it.
+ */
+let running: Promise<number> | null = null;
+let again = false;
+export function deliverPending(db: Kysely<DB>, sender: PushSender | null): Promise<number> {
+  if (running) {
+    again = true;
+    return running;
+  }
+  running = (async () => {
+    let total = 0;
+    do {
+      again = false;
+      total += await deliverOnce(db, sender);
+    } while (again);
+    return total;
+  })().finally(() => {
+    running = null;
+  });
+  return running;
+}
+
+/** Set by the server: deliver pending pushes now (e.g. right after a chat message). */
+let kick: (() => void) | null = null;
+export function setPushNow(fn: (() => void) | null) {
+  kick = fn;
+}
+export function pushNow() {
+  kick?.();
+}
+
+/** One pass (max 500). Returns how many notifications were pushed. */
+async function deliverOnce(db: Kysely<DB>, sender: PushSender | null): Promise<number> {
   if (!sender) {
     await sql`update public.notifications set push_status = 'skipped' where push_status = 'pending'`.execute(
       db,
