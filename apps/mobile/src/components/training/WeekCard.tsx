@@ -21,12 +21,32 @@ export function WeekCard({ shortcuts = true }: { shortcuts?: boolean }) {
     queryFn: () => api.get<WeekSummaryDto>('/me/week'),
   });
   const w = q.data;
+  // Last week, for the small +/- next to the numbers that matter most.
+  const lastMonday = w
+    ? new Date(Date.parse(`${w.from}T00:00:00Z`) - 7 * 86_400_000).toISOString().slice(0, 10)
+    : null;
+  const prev = useQuery({
+    queryKey: ['me', 'week', lastMonday],
+    queryFn: () => api.get<WeekSummaryDto>('/me/week', { date: lastMonday! }),
+    enabled: Boolean(lastMonday),
+    staleTime: 10 * 60_000,
+  }).data;
   if (!w) return null;
+  const delta = (now: number, before: number | undefined) =>
+    before === undefined ? undefined : now - before;
   const days = t('app.week.days').split(',');
-  const stats: Array<[string, string]> = [
-    [t('app.week.workouts'), String(w.workouts + w.classesAttended)],
-    [t('app.week.activities'), w.activityMinutes ? `${w.activityMinutes} min` : '0'],
-    [t('app.week.visits'), String(w.visits)],
+  const stats: Array<[string, string, number?]> = [
+    [
+      t('app.week.workouts'),
+      String(w.workouts + w.classesAttended),
+      delta(w.workouts + w.classesAttended, prev && prev.workouts + prev.classesAttended),
+    ],
+    [
+      t('app.week.activities'),
+      w.activityMinutes ? `${w.activityMinutes} min` : '0',
+      delta(w.activityMinutes, prev?.activityMinutes),
+    ],
+    [t('app.week.visits'), String(w.visits), delta(w.visits, prev?.visits)],
     [t('app.week.sleep'), w.avgSleepH != null ? `${w.avgSleepH} h` : '-'],
     [t('app.week.steps'), w.avgSteps != null ? f.number(w.avgSteps) : '-'],
     [t('app.week.water'), t('app.week.days_count', { n: w.waterGoalDays })],
@@ -58,17 +78,31 @@ export function WeekCard({ shortcuts = true }: { shortcuts?: boolean }) {
           })}
         </View>
         <View style={styles.grid}>
-          {stats.map(([label, value]) => (
+          {stats.map(([label, value, d]) => (
             <View key={label} style={styles.stat}>
-              <Text style={styles.value} numberOfLines={1}>
-                {value}
-              </Text>
+              <View style={styles.valueRow}>
+                <Text style={styles.value} numberOfLines={1}>
+                  {value}
+                </Text>
+                {d !== undefined && d !== 0 && (
+                  <Text
+                    style={[
+                      styles.delta,
+                      { color: d > 0 ? color.status.success : color.text.muted },
+                    ]}
+                    accessibilityLabel={t('app.week.vs_last', { n: d > 0 ? `+${d}` : String(d) })}
+                  >
+                    {d > 0 ? `+${d}` : d}
+                  </Text>
+                )}
+              </View>
               <Text style={type.bodySm} numberOfLines={2}>
                 {label}
               </Text>
             </View>
           ))}
         </View>
+        {prev && <Text style={[type.bodySm, { marginTop: -8 }]}>{t('app.week.vs_last_hint')}</Text>}
       </Card>
       {shortcuts && (
         <View style={styles.links}>
@@ -132,6 +166,8 @@ const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 12 },
   // Three per row so labels like 'Steps (average)' fit on a phone in every language.
   stat: { width: '33.33%', gap: 2, paddingEnd: 8, marginBottom: 8 },
+  valueRow: { flexDirection: 'row', alignItems: 'baseline', gap: 6 },
+  delta: { fontFamily: fonts.semibold, fontSize: 12, fontVariant: ['tabular-nums'] },
   value: {
     fontFamily: fonts.bold,
     fontSize: 17,

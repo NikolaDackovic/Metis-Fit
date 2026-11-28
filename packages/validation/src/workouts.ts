@@ -356,3 +356,18 @@ export type ProgressPhotoDto = z.infer<typeof progressPhotoDto>;
 export const progressPhotoFullDto = progressPhotoDto.extend({ image: z.string() });
 export type ProgressPhotoFullDto = z.infer<typeof progressPhotoFullDto>;
 export const memberPhotoParams = z.object({ id: z.string().uuid(), photoId: z.string().uuid() });
+
+/** Badge ladders: each kind has levels; a level is earned once `value` reaches it. */
+export const BADGE_KINDS = ['workouts', 'streak', 'visits', 'classes'] as const;
+export const BADGE_LEVELS: Record<(typeof BADGE_KINDS)[number], number[]> = {
+  workouts: [1, 10, 50, 100],
+  /** Best run of consecutive weeks with at least one workout. */
+  streak: [2, 4, 8, 12],
+  /** Days with an entry to the gym (all time, this gym). */
+  visits: [10, 50, 100, 250],
+  classes: [1, 10, 25, 50],
+};
+export const badgesDto = z.array(
+  z.object({ kind: z.enum(BADGE_KINDS), value: z.number().int(), levels: z.array(z.number()) }),
+);
+export type BadgesDto = z.infer<typeof badgesDto>;

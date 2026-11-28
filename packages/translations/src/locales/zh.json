@@ -779,7 +779,9 @@
       "water": "饮水（目标）",
       "days_count": "{{n}}/7 天",
       "food": "千卡（平均）",
-      "weight": "体重"
+      "weight": "体重",
+      "vs_last": "与上周相比 {{n}}",
+      "vs_last_hint": "小数字表示与上周相比的变化。"
     },
     "today": {
       "title": "今天",
@@ -1312,6 +1314,17 @@
       "empty": "还没有人上榜，做第一个吧。",
       "you": "你",
       "days_other": "{{count}} 天"
+    },
+    "badges": {
+      "title": "徽章（{{earned}}/{{total}}）",
+      "next": "当前 {{value}}，下一个徽章在 {{next}}。",
+      "all_done": "已获得全部徽章，太棒了！",
+      "kind": {
+        "workouts": "已记录的训练",
+        "streak": "连续训练周数",
+        "visits": "到馆天数",
+        "classes": "团体课"
+      }
     }
   },
   "errors": {

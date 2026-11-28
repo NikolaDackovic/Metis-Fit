@@ -3006,7 +3006,9 @@
       "water": "Water (goal)",
       "days_count": "{{n}}/7 days",
       "food": "kcal (avg)",
-      "weight": "Weight"
+      "weight": "Weight",
+      "vs_last": "{{n}} compared to last week",
+      "vs_last_hint": "The small number shows the change from last week."
     },
     "today": {
       "title": "Today",
@@ -3631,6 +3633,17 @@
       "you": "you",
       "days_one": "{{count}} day",
       "days_other": "{{count}} days"
+    },
+    "badges": {
+      "title": "Badges ({{earned}}/{{total}})",
+      "next": "You have {{value}}, next badge at {{next}}.",
+      "all_done": "All badges earned. Well done!",
+      "kind": {
+        "workouts": "Workouts logged",
+        "streak": "Weeks in a row with a workout",
+        "visits": "Days at the gym",
+        "classes": "Group classes"
+      }
     }
   },
   "equipment": {

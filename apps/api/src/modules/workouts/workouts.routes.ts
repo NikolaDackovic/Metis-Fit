@@ -21,6 +21,7 @@ import {
   muscleGroupDto,
   normalizeLocaleParam,
   progressDto,
+  badgesDto,
   sharingDto,
   syncResultDto,
   syncWorkoutsBody,
@@ -36,6 +37,7 @@ import { access, defineRoute } from '../../shared/route';
 import { createExerciseService } from './exercises.service';
 import { createWorkoutService } from './workouts.service';
 import { createProgressPhotoService } from './progress-photos.service';
+import { myBadges } from './badges.service';
 
 /** Sync is called on app start, after each workout and on reconnect; generous but bounded. */
 export const syncLimiter = createAttemptLimiter({ max: 120, windowMs: 60 * 60_000 });
@@ -144,6 +146,15 @@ export const workoutsRoutes = [
     handler: async ({ actor, query, deps }) => ({
       data: await createWorkoutService(deps.db).progress(actor!, query.locale),
     }),
+  }),
+  defineRoute({
+    method: 'get',
+    path: '/me/badges',
+    access: access.self,
+    summary: 'My badges: workouts, weeks in a row, gym entry days, classes (levels reached)',
+    tags: TAG,
+    response: badgesDto,
+    handler: async ({ actor, deps }) => ({ data: await myBadges(deps.db, actor!) }),
   }),
   defineRoute({
     method: 'get',

@@ -7,6 +7,7 @@ import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Toggle } from '@/components/Toggle';
+import { BadgesCard } from '@/components/training/BadgesCard';
 import { BarChart } from '@/components/training/BarChart';
 import { MeasurementTrend } from '@/components/training/MeasurementTrend';
 import {
@@ -72,6 +73,8 @@ export function ProgressView({ header }: { header: ReactNode }) {
               }))}
             />
           </Card>
+
+          <BadgesCard />
 
           <Pressable
             onPress={() => router.push('/progress-photos')}

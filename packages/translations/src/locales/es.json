@@ -793,7 +793,9 @@
       "water": "Agua (objetivo)",
       "days_count": "{{n}}/7 días",
       "food": "kcal (media)",
-      "weight": "Peso"
+      "weight": "Peso",
+      "vs_last": "{{n}} respecto a la semana pasada",
+      "vs_last_hint": "El número pequeño muestra el cambio respecto a la semana pasada."
     },
     "today": {
       "title": "Hoy",
@@ -1337,6 +1339,17 @@
       "you": "tú",
       "days_one": "{{count}} día",
       "days_other": "{{count}} días"
+    },
+    "badges": {
+      "title": "Insignias ({{earned}}/{{total}})",
+      "next": "Llevas {{value}}, siguiente insignia en {{next}}.",
+      "all_done": "Todas las insignias conseguidas. ¡Bien hecho!",
+      "kind": {
+        "workouts": "Entrenamientos registrados",
+        "streak": "Semanas seguidas entrenando",
+        "visits": "Días en el gimnasio",
+        "classes": "Clases grupales"
+      }
     }
   },
   "errors": {

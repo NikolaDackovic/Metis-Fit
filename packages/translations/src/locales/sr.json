@@ -3042,7 +3042,9 @@
       "water": "Voda (cilj)",
       "days_count": "{{n}}/7 dana",
       "food": "kcal (prosek)",
-      "weight": "Težina"
+      "weight": "Težina",
+      "vs_last": "{{n}} u odnosu na prošlu nedelju",
+      "vs_last_hint": "Broj pored vrednosti: razlika u odnosu na prošlu nedelju."
     },
     "today": {
       "title": "Danas",
@@ -3680,6 +3682,17 @@
       "days_one": "{{count}} dan",
       "days_few": "{{count}} dana",
       "days_other": "{{count}} dana"
+    },
+    "badges": {
+      "title": "Značke ({{earned}}/{{total}})",
+      "next": "Imaš {{value}}, sledeća značka na {{next}}.",
+      "all_done": "Sve značke osvojene. Svaka čast!",
+      "kind": {
+        "workouts": "Upisani treninzi",
+        "streak": "Nedelje zaredom sa treningom",
+        "visits": "Dani u teretani",
+        "classes": "Grupni treninzi"
+      }
     }
   },
   "equipment": {
