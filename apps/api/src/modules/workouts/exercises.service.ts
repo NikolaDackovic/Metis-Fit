@@ -22,6 +22,7 @@ interface Row {
   name: string | null;
   instructions: string | null;
   video_url: string | null;
+  images: string[];
   equipment_category_key: string | null;
   is_active: boolean;
   muscles: Array<{ key: string; name: string; primary: boolean }> | null;
@@ -32,13 +33,15 @@ export async function queryExercises(
   tx: Tx,
   locale: string,
   f: { id?: string; ids?: string[]; q?: string; category?: string; muscle?: string; all?: boolean },
+  /** Turns a picture's media key into its URL (without one, pictures are left out). */
+  mediaUrl?: (key: string) => string,
 ): Promise<ExerciseDto[]> {
   if (f.ids && f.ids.length === 0) return [];
   const term = f.q ? `%${f.q.toLowerCase().replace(/[\\%_]/g, (c) => `\\${c}`)}%` : null;
   const rows = await sql<Row>`
     select e.id, e.key, e.category, e.tracking::text as tracking,
            coalesce(t.name, tsr.name) as name, coalesce(t.instructions, tsr.instructions) as instructions,
-           e.video_url, ec.key as equipment_category_key, e.is_active,
+           e.video_url, e.images, ec.key as equipment_category_key, e.is_active,
            (select json_agg(json_build_object('key', g.key, 'name', coalesce(gt.name, gts.name, g.key),
                                               'primary', m.is_primary)
                             order by m.is_primary desc, g.sort_order)
@@ -75,6 +78,7 @@ export async function queryExercises(
     name: r.name ?? r.key,
     instructions: r.instructions,
     videoUrl: r.video_url,
+    images: mediaUrl ? (r.images ?? []).map(mediaUrl) : [],
     equipmentCategoryKey: r.equipment_category_key,
     muscles: r.muscles ?? [],
     isActive: r.is_active,
@@ -164,8 +168,13 @@ async function equipmentCategoryId(tx: Tx, key: string | null | undefined) {
   return c.id;
 }
 
-async function adminDetail(tx: Tx, id: string, locale: string): Promise<ExerciseDetailDto> {
-  const [e] = await queryExercises(tx, locale, { id, all: true });
+async function adminDetail(
+  tx: Tx,
+  id: string,
+  locale: string,
+  mediaUrl?: (key: string) => string,
+): Promise<ExerciseDetailDto> {
+  const [e] = await queryExercises(tx, locale, { id, all: true }, mediaUrl);
   if (!e) throw notFound('exercise');
   const tr = await tx
     .selectFrom('exercise_translations')
@@ -187,14 +196,15 @@ async function adminDetail(tx: Tx, id: string, locale: string): Promise<Exercise
   };
 }
 
-export function createExerciseService(db: Kysely<DB>) {
+export function createExerciseService(db: Kysely<DB>, media?: { url(key: string): string }) {
+  const mediaUrl = media ? (k: string) => media.url(k) : undefined;
   return {
     list: (locale: string, f: { q?: string; category?: string; muscle?: string }) =>
-      withAnonTx(db, (tx) => queryExercises(tx, locale, f)),
+      withAnonTx(db, (tx) => queryExercises(tx, locale, f, mediaUrl)),
 
     get: (locale: string, id: string): Promise<ExerciseDetailDto> =>
       withAnonTx(db, async (tx) => {
-        const [e] = await queryExercises(tx, locale, { id });
+        const [e] = await queryExercises(tx, locale, { id }, mediaUrl);
         if (!e) throw notFound('exercise');
         return { ...e, machines: await machines(tx, id, locale) };
       }),
@@ -211,8 +221,9 @@ export function createExerciseService(db: Kysely<DB>) {
       ),
 
     adminList: (locale: string) =>
-      withStaffTx(db, (tx) => queryExercises(tx, locale, { all: true })),
-    adminGet: (locale: string, id: string) => withStaffTx(db, (tx) => adminDetail(tx, id, locale)),
+      withStaffTx(db, (tx) => queryExercises(tx, locale, { all: true }, mediaUrl)),
+    adminGet: (locale: string, id: string) =>
+      withStaffTx(db, (tx) => adminDetail(tx, id, locale, mediaUrl)),
 
     create: (actor: Actor, req: Request, b: CreateExerciseBody, locale: string) =>
       withStaffTx(db, async (tx) => {
@@ -235,7 +246,7 @@ export function createExerciseService(db: Kysely<DB>) {
           entityId: row.id,
           diff: { after: { key: b.key, category: b.category } },
         });
-        return adminDetail(tx, row.id, locale);
+        return adminDetail(tx, row.id, locale, mediaUrl);
       }),
 
     update: (actor: Actor, req: Request, id: string, b: UpdateExerciseBody, locale: string) =>
@@ -265,7 +276,7 @@ export function createExerciseService(db: Kysely<DB>) {
           entityId: id,
           diff: changedFields(before as unknown as Record<string, unknown>, set),
         });
-        return adminDetail(tx, id, locale);
+        return adminDetail(tx, id, locale, mediaUrl);
       }),
   };
 }

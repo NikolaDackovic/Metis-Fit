@@ -58,7 +58,7 @@ export const workoutsRoutes = [
     response: z.array(exerciseDto),
     handler: async ({ query, deps, res }) => {
       res.setHeader('cache-control', 'public, max-age=300');
-      return { data: await createExerciseService(deps.db).list(query.locale, query) };
+      return { data: await createExerciseService(deps.db, deps.media).list(query.locale, query) };
     },
   }),
   defineRoute({
@@ -71,7 +71,7 @@ export const workoutsRoutes = [
     query: localeQuery,
     response: exerciseDetailDto,
     handler: async ({ params, query, deps }) => ({
-      data: await createExerciseService(deps.db).get(query.locale, params.id),
+      data: await createExerciseService(deps.db, deps.media).get(query.locale, params.id),
     }),
   }),
   defineRoute({
@@ -83,7 +83,7 @@ export const workoutsRoutes = [
     query: localeQuery,
     response: z.array(muscleGroupDto),
     handler: async ({ query, deps }) => ({
-      data: await createExerciseService(deps.db).muscleGroups(query.locale),
+      data: await createExerciseService(deps.db, deps.media).muscleGroups(query.locale),
     }),
   }),
 
@@ -284,7 +284,7 @@ export const workoutsRoutes = [
     tags: TAG,
     response: z.array(exerciseDto),
     handler: async ({ req, deps }) => ({
-      data: await createExerciseService(deps.db).adminList(
+      data: await createExerciseService(deps.db, deps.media).adminList(
         headerLocale(req.get('accept-language')),
       ),
     }),
@@ -298,7 +298,7 @@ export const workoutsRoutes = [
     params: idParams,
     response: exerciseDetailDto,
     handler: async ({ req, params, deps }) => ({
-      data: await createExerciseService(deps.db).adminGet(
+      data: await createExerciseService(deps.db, deps.media).adminGet(
         headerLocale(req.get('accept-language')),
         params.id,
       ),
@@ -314,7 +314,7 @@ export const workoutsRoutes = [
     response: exerciseDetailDto,
     handler: async ({ actor, req, body, deps }) => ({
       status: 201,
-      data: await createExerciseService(deps.db).create(
+      data: await createExerciseService(deps.db, deps.media).create(
         actor!,
         req,
         body,
@@ -332,7 +332,7 @@ export const workoutsRoutes = [
     body: updateExerciseBody,
     response: exerciseDetailDto,
     handler: async ({ actor, req, params, body, deps }) => ({
-      data: await createExerciseService(deps.db).update(
+      data: await createExerciseService(deps.db, deps.media).update(
         actor!,
         req,
         params.id,

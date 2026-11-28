@@ -2683,7 +2683,11 @@
         "cardio": "Кардио",
         "boxing": "Бокс",
         "mobility": "Мобильность и кор"
-      }
+      },
+      "demo_start": "Начало",
+      "demo_end": "Конец",
+      "demo_pause": "Пауза",
+      "demo_play": "Воспроизвести"
     },
     "progress": {
       "total": "Всего",

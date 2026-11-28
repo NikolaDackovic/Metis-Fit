@@ -2649,7 +2649,11 @@
         "cardio": "Kardio",
         "boxing": "Boks",
         "mobility": "Mobilnost i core"
-      }
+      },
+      "demo_start": "Početak",
+      "demo_end": "Kraj",
+      "demo_pause": "Pauziraj",
+      "demo_play": "Pusti"
     },
     "progress": {
       "total": "Ukupno",

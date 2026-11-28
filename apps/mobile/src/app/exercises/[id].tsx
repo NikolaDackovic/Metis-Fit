@@ -5,6 +5,7 @@ import { MapPin, PlayCircle, Plus } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { BarChart } from '@/components/training/BarChart';
+import { ExerciseDemo } from '@/components/training/ExerciseDemo';
 import { BackButton } from '@/components/BackHeader';
 import { Button, Card, ErrorNote, Screen, SectionTitle, Skeleton } from '@/components/ui';
 import { api, ApiError } from '@/lib/api';
@@ -50,6 +51,7 @@ export default function ExerciseScreen() {
         <>
           <Text style={type.label}>{t(`app.exercises.categories.${e.category}`)}</Text>
           <Text style={type.h1}>{e.name}</Text>
+          <ExerciseDemo images={e.images ?? []} name={e.name} />
           <View style={styles.chips}>
             {e.muscles.map((m) => (
               <View key={m.key} style={[styles.muscle, m.primary && styles.primary]}>

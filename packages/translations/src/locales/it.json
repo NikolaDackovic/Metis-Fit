@@ -431,7 +431,11 @@
         "cardio": "Cardio",
         "boxing": "Boxe",
         "mobility": "Mobilità e core"
-      }
+      },
+      "demo_start": "Inizio",
+      "demo_end": "Fine",
+      "demo_pause": "Pausa",
+      "demo_play": "Riproduci"
     },
     "progress": {
       "total": "Totale",

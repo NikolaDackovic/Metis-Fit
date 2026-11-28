@@ -498,6 +498,7 @@ export interface Exercises {
   created_at: Generated<Timestamp>;
   equipment_category_id: string | null;
   id: Generated<string>;
+  images: Generated<string[]>;
   is_active: Generated<boolean>;
   key: string;
   tracking: Generated<ExerciseTracking>;

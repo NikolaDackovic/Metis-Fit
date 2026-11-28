@@ -40,6 +40,8 @@ export const exerciseDto = z.object({
   name: z.string(),
   instructions: z.string().nullable(),
   videoUrl: z.string().nullable(),
+  /** Pictures of how it is done (start and end position); may be empty. */
+  images: z.array(z.string()),
   equipmentCategoryKey: z.string().nullable(),
   muscles: z.array(z.object({ key: z.string(), name: z.string(), primary: z.boolean() })),
   isActive: z.boolean(),

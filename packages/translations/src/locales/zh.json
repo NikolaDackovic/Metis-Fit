@@ -418,7 +418,11 @@
         "cardio": "有氧",
         "boxing": "拳击",
         "mobility": "灵活性与核心"
-      }
+      },
+      "demo_start": "开始",
+      "demo_end": "结束",
+      "demo_pause": "暂停",
+      "demo_play": "播放"
     },
     "progress": {
       "total": "总计",

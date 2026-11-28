@@ -803,7 +803,11 @@
         "cardio": "كارديو",
         "boxing": "الملاكمة",
         "mobility": "المرونة وعضلات الجذع"
-      }
+      },
+      "demo_start": "البداية",
+      "demo_end": "النهاية",
+      "demo_pause": "إيقاف مؤقت",
+      "demo_play": "تشغيل"
     },
     "progress": {
       "total": "الإجمالي",
