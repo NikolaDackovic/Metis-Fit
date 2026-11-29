@@ -93,6 +93,7 @@ function Schedule() {
     refetchInterval: 60_000,
   });
   const status = useMutation({
+    meta: { toastError: true },
     mutationFn: ({ id, value }: { id: string; value: 'done' | 'no_show' }) =>
       api.post(`/admin/appointments/${id}/status`, { status: value }),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ['coach', 'agenda'] }),

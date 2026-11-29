@@ -40,6 +40,7 @@ export default function PtRequestScreen() {
     onSuccess: () => void qc.invalidateQueries({ queryKey: ['me', 'pt-requests'] }),
   });
   const withdraw = useMutation({
+    meta: { toastError: true },
     mutationFn: (id: string) => api.post(`/me/pt-requests/${id}/cancel`),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ['me', 'pt-requests'] }),
   });

@@ -35,6 +35,7 @@ export default function LockerScreen() {
     onError: () => void map.refetch(),
   });
   const release = useMutation({
+    meta: { toastError: true },
     mutationFn: () => api.del('/me/visit/locker'),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['me'] });

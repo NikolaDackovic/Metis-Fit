@@ -34,6 +34,7 @@ export function PauseCard() {
   const qc = useQueryClient();
   const q = useMyPauses();
   const withdraw = useMutation({
+    meta: { toastError: true },
     mutationFn: (id: string) => api.post(`/me/pauses/${id}/cancel?locale=${i18n.language}`, {}),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ['me', 'pauses'] }),
   });

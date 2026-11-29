@@ -45,7 +45,10 @@ export default function TodayScreen() {
     onMutate: (b) => {
       const prev = qc.getQueryData<CheckinDayDto>(key);
       if (prev) qc.setQueryData(key, { ...prev, checkin: { ...prev.checkin, ...b } });
+      return { prev };
     },
+    // Not saved (e.g. no internet): back to what the server has; the error below says so.
+    onError: (_e, _b, ctx) => ctx?.prev && qc.setQueryData(key, ctx.prev),
     onSuccess: (d) => {
       qc.setQueryData(key, d);
       void qc.invalidateQueries({ queryKey: ['me', 'week'] });

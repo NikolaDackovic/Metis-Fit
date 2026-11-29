@@ -134,7 +134,10 @@ export default function FoodLogScreen() {
     onMutate: (b) => {
       const prev = qc.getQueryData<CheckinDayDto>(wKey);
       if (prev) qc.setQueryData(wKey, { ...prev, checkin: { ...prev.checkin, ...b } });
+      return { prev };
     },
+    // Not saved (e.g. no internet): back to what the server has; the error below says so.
+    onError: (_e, _b, ctx) => ctx?.prev && qc.setQueryData(wKey, ctx.prev),
     onSuccess: (d) => qc.setQueryData(wKey, d),
   });
   const wc = water.data?.checkin;
@@ -148,7 +151,7 @@ export default function FoodLogScreen() {
   const goal = data?.targets?.kcal ?? null;
   const add = (meal: Meal) => router.push({ pathname: '/food-add', params: { meal, day } });
   const amount = (e: FoodEntryDto) => (e.grams ? `${Math.round(e.grams)} g` : null);
-  const error = remove.error ?? copy.error;
+  const error = remove.error ?? copy.error ?? saveWater.error;
 
   return (
     <Screen>

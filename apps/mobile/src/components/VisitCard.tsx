@@ -28,6 +28,7 @@ export function VisitCard() {
   const visit = useMyVisit();
   const [confirm, setConfirm] = useState(false);
   const checkout = useMutation({
+    meta: { toastError: true },
     mutationFn: () => api.post('/me/visit/checkout'),
     onSuccess: () => {
       setConfirm(false);

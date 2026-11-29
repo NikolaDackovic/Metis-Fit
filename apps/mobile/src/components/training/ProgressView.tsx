@@ -178,6 +178,7 @@ function Goals() {
     },
   });
   const done = useMutation({
+    meta: { toastError: true },
     mutationFn: (v: { id: string; status: GoalDto['status'] }) =>
       api.patch<GoalDto[]>(`/me/goals/${v.id}?locale=${i18n.language}`, { status: v.status }),
     onSuccess: (d) => qc.setQueryData(['me', 'goals', i18n.language], d),
@@ -453,6 +454,7 @@ function Sharing() {
     queryFn: () => api.get<SharingDto>('/me/sharing'),
   });
   const set = useMutation({
+    meta: { toastError: true },
     mutationFn: (share: boolean) => api.put<SharingDto>('/me/sharing', { shareWithTrainer: share }),
     onSuccess: (d) => qc.setQueryData(['me', 'sharing'], d),
   });

@@ -329,10 +329,12 @@ function PhotoView({ id, onClose }: { id: string; onClose: () => void }) {
   const q = useFullPhoto(id);
   const refresh = () => void qc.invalidateQueries({ queryKey: ['me', 'progress-photos'] });
   const share = useMutation({
+    meta: { toastError: true },
     mutationFn: (v: boolean) => api.patch(`/me/progress-photos/${id}`, { shared: v }),
     onSuccess: refresh,
   });
   const remove = useMutation({
+    meta: { toastError: true },
     mutationFn: () => api.del(`/me/progress-photos/${id}`),
     onSuccess: () => {
       refresh();

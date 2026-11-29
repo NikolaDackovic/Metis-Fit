@@ -86,6 +86,7 @@ export default function FoodAddScreen() {
   }, [preset.data]);
 
   const removeFood = useMutation({
+    meta: { toastError: true },
     mutationFn: (id: string) => api.del(`/me/foods/${id}`),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ['me', 'foods'] }),
   });

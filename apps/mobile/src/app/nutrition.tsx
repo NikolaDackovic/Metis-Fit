@@ -480,6 +480,7 @@ function Meals({ data }: { data: MyNutritionDto }) {
   const eaten = (meal: FoodMeal, name: string) =>
     day.data?.entries.find((e) => e.meal === meal && e.name === name) ?? null;
   const toggle = useMutation({
+    meta: { toastError: true },
     mutationFn: async (x: {
       meal: FoodMeal;
       o: { title: string; kcal: number; proteinG: number };

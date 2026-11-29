@@ -7,7 +7,7 @@ import {
   Montserrat_800ExtraBold,
 } from '@expo-google-fonts/montserrat';
 import { Syncopate_700Bold } from '@expo-google-fonts/syncopate';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MutationCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -29,6 +29,8 @@ import { useWorkout } from '@/lib/workout-store';
 import { setClubName } from '@grit/translations/core';
 import { useTranslation } from 'react-i18next';
 import { OfflineBanner } from '@/components/OfflineBanner';
+import { ErrorToast } from '@/components/ErrorToast';
+import { showErrorToast } from '@/lib/error-toast';
 import { watchGlobalErrors } from '@/lib/crash-report';
 import { color } from '@/theme';
 import { loadSelectedClub, onClubChange } from '@/lib/club-select';
@@ -40,6 +42,13 @@ watchGlobalErrors();
 export { CrashScreen as ErrorBoundary } from '@/components/CrashScreen';
 
 const queryClient = new QueryClient({
+  // Actions with no error text of their own (meta.toastError) say at the bottom that they failed.
+  mutationCache: new MutationCache({
+    onError: (error, _v, _c, mutation) => {
+      if (mutation.meta?.toastError)
+        showErrorToast(error instanceof ApiError ? error.message : 'errors.internal');
+    },
+  }),
   defaultOptions: {
     queries: {
       staleTime: 30_000,
@@ -214,6 +223,7 @@ export default function RootLayout() {
           <Stack.Screen name="order/[code]" />
         </Stack>
         <OfflineBanner />
+        <ErrorToast />
       </QueryClientProvider>
     </I18nextProvider>
   );

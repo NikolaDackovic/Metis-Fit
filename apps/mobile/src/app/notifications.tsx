@@ -39,6 +39,7 @@ export default function NotificationsScreen() {
   const q = useNotifications();
   const text = useNotificationText();
   const readAll = useMutation({
+    meta: { toastError: true },
     mutationFn: () => api.post<NotificationListDto>('/me/notifications/read', {}),
     onSuccess: (d) => qc.setQueryData(['me', 'notifications'], d),
   });
