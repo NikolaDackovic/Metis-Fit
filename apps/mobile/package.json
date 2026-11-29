@@ -54,7 +54,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "export:web": "expo export --platform web"
+    "export:web": "expo export --platform web && node scripts/web-viewport.cjs"
   },
   "private": true
 }

@@ -1,4 +1,5 @@
 import { Platform } from 'react-native';
+import { color } from '@/theme';
 
 /**
  * Web only: what phones need for "Add to Home Screen" (the M icon, the name "Metis Fit",
@@ -28,7 +29,11 @@ export function applyWebHead() {
     // iPhone zooms the page into any field with text under 16px; on touch screens they get 16px.
     css.textContent =
       'input:focus,textarea:focus{outline:none}' +
-      '@media (pointer:coarse){input,textarea,select{font-size:16px!important}}';
+      '@media (pointer:coarse){input,textarea,select{font-size:16px!important}}' +
+      // Saved passwords filled in by the browser keep the dark field instead of a light blue one.
+      'input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{' +
+      `-webkit-text-fill-color:${color.text.primary};caret-color:${color.text.primary};` +
+      `-webkit-box-shadow:0 0 0 1000px ${color.bg.surface2} inset;transition:background-color 9999s}`;
     document.head.appendChild(css);
   }
 }

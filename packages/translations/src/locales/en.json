@@ -175,7 +175,8 @@
       "not_found": "Visit not found.",
       "not_inside": "You can choose a locker once you have entered the club.",
       "locker_taken": "Someone just took this locker. Please choose another one.",
-      "locker_out_of_service": "This locker is out of service."
+      "locker_out_of_service": "This locker is out of service.",
+      "locker_wrong_room": "This locker is in the changing room for the other gender. Pick one in yours."
     },
     "locker": {
       "not_found": "Locker not found."
@@ -437,7 +438,8 @@
     "invalid_referral_code": "The code has 6 characters (letters and digits).",
     "time_order": "The end must be after the start.",
     "food_macros": "Protein, carbs and fat together cannot be more than 100 g per 100 g.",
-    "invalid_barcode": "A barcode has 6 to 14 digits."
+    "invalid_barcode": "A barcode has 6 to 14 digits.",
+    "birth_date": "The date of birth is not valid."
   },
   "admin": {
     "nav": {
@@ -2387,7 +2389,9 @@
       "change_password": "Change password",
       "current_password": "Current password",
       "current_password_wrong": "The current password is not correct.",
-      "password_changed": "Your password has been changed."
+      "password_changed": "Your password has been changed.",
+      "show_password": "Show password",
+      "hide_password": "Hide password"
     },
     "home": {
       "greeting": {
@@ -2461,7 +2465,29 @@
       "account": "Account",
       "app": "App",
       "on": "On",
-      "off": "Off"
+      "off": "Off",
+      "details": "My details",
+      "email": "Email",
+      "phone": "Phone",
+      "birth_date": "Date of birth",
+      "gender": "Gender",
+      "genders": {
+        "male": "Male",
+        "female": "Female",
+        "other": "Other"
+      },
+      "level": "Training experience",
+      "levels": {
+        "beginner": "Beginner",
+        "intermediate": "Intermediate",
+        "advanced": "Advanced"
+      },
+      "level_hint": "We use this to suggest exercises and weights that are safe for you.",
+      "email_sent": "We sent a confirmation link to the new address. Your email changes once you open it.",
+      "gender_hint": "Set your gender to see the lockers in your changing room.",
+      "email_failed": "Changing the email did not work. Check the address and try again.",
+      "age_one": "{{count}} year",
+      "age_other": "{{count}} years"
     },
     "qr": {
       "title": "Entry",
@@ -2986,6 +3012,10 @@
       "bedtime_reminder": {
         "title": "Bedtime soon",
         "body": "Planned bedtime {{time}}. Put the phone down and unwind."
+      },
+      "cafe_ready": {
+        "title": "Your order is ready",
+        "body": "Order #{{number}} is waiting for you at the bar."
       }
     },
     "notifications": {

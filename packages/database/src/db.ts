@@ -332,6 +332,7 @@ export interface Challenges {
 
 export interface ChangingRooms {
   club_id: Generated<string>;
+  gender: string | null;
   id: Generated<string>;
   is_active: Generated<boolean>;
   key: string;
@@ -941,12 +942,15 @@ export interface Permissions {
 
 export interface Profiles {
   avatar_path: string | null;
+  birth_date: string | null;
   created_at: Generated<Timestamp>;
   first_name: Generated<string>;
+  gender: string | null;
   id: string;
   last_name: Generated<string>;
   locale: Generated<string>;
   phone: string | null;
+  training_level: string | null;
   updated_at: Generated<Timestamp>;
 }
 

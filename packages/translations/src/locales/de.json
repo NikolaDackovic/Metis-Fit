@@ -98,7 +98,9 @@
       "change_password": "Passwort ändern",
       "current_password": "Aktuelles Passwort",
       "current_password_wrong": "Das aktuelle Passwort ist falsch.",
-      "password_changed": "Dein Passwort wurde geändert."
+      "password_changed": "Dein Passwort wurde geändert.",
+      "show_password": "Passwort anzeigen",
+      "hide_password": "Passwort verbergen"
     },
     "settings": {
       "title": "Einstellungen",
@@ -140,7 +142,29 @@
       "account": "Konto",
       "app": "App",
       "on": "An",
-      "off": "Aus"
+      "off": "Aus",
+      "details": "Meine Daten",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "birth_date": "Geburtsdatum",
+      "gender": "Geschlecht",
+      "genders": {
+        "male": "Männlich",
+        "female": "Weiblich",
+        "other": "Divers"
+      },
+      "level": "Trainingserfahrung",
+      "levels": {
+        "beginner": "Anfänger",
+        "intermediate": "Fortgeschritten",
+        "advanced": "Erfahren"
+      },
+      "level_hint": "Damit schlagen wir Übungen und Gewichte vor, die für dich sicher sind.",
+      "email_sent": "Wir haben einen Bestätigungslink an die neue Adresse gesendet.",
+      "gender_hint": "Gib dein Geschlecht an, um die Spinde deiner Umkleide zu sehen.",
+      "email_failed": "Die E-Mail konnte nicht geändert werden.",
+      "age_one": "{{count}} Jahr",
+      "age_other": "{{count}} Jahre"
     },
     "membership": {
       "valid_until": "Gültig bis",
@@ -742,6 +766,10 @@
       "bedtime_reminder": {
         "title": "Bald Schlafenszeit",
         "body": "Geplante Schlafenszeit {{time}}. Leg das Handy weg und entspann dich."
+      },
+      "cafe_ready": {
+        "title": "Bestellung ist fertig",
+        "body": "Bestellung #{{number}} wartet an der Bar."
       }
     },
     "notifications": {
@@ -1537,7 +1565,8 @@
       "not_found": "Besuch nicht gefunden.",
       "not_inside": "Einen Spind kannst du wählen, sobald du im Club bist.",
       "locker_taken": "Jemand hat diesen Spind gerade genommen. Bitte wähle einen anderen.",
-      "locker_out_of_service": "Dieser Spind ist außer Betrieb."
+      "locker_out_of_service": "Dieser Spind ist außer Betrieb.",
+      "locker_wrong_room": "Dieser Spind ist in der Umkleide für das andere Geschlecht."
     },
     "locker": {
       "not_found": "Spind nicht gefunden."
@@ -1799,7 +1828,8 @@
     "invalid_referral_code": "Der Code hat 6 Zeichen (Buchstaben und Ziffern).",
     "time_order": "Das Ende muss nach dem Beginn liegen.",
     "food_macros": "Eiweiß, Kohlenhydrate und Fett zusammen dürfen nicht mehr als 100 g pro 100 g sein.",
-    "invalid_barcode": "Ein Barcode hat 6 bis 14 Ziffern."
+    "invalid_barcode": "Ein Barcode hat 6 bis 14 Ziffern.",
+    "birth_date": "Das Geburtsdatum ist ungültig."
   },
   "equipment": {
     "status": {

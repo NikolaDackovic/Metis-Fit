@@ -98,7 +98,9 @@
       "change_password": "Cambia password",
       "current_password": "Password attuale",
       "current_password_wrong": "La password attuale non è corretta.",
-      "password_changed": "La password è stata cambiata."
+      "password_changed": "La password è stata cambiata.",
+      "show_password": "Mostra password",
+      "hide_password": "Nascondi password"
     },
     "settings": {
       "title": "Impostazioni",
@@ -140,7 +142,30 @@
       "account": "Account",
       "app": "App",
       "on": "Attivo",
-      "off": "Disattivo"
+      "off": "Disattivo",
+      "details": "I miei dati",
+      "email": "Email",
+      "phone": "Telefono",
+      "birth_date": "Data di nascita",
+      "gender": "Sesso",
+      "genders": {
+        "male": "Uomo",
+        "female": "Donna",
+        "other": "Altro"
+      },
+      "level": "Esperienza",
+      "levels": {
+        "beginner": "Principiante",
+        "intermediate": "Intermedio",
+        "advanced": "Avanzato"
+      },
+      "level_hint": "Lo usiamo per suggerirti esercizi e carichi sicuri.",
+      "email_sent": "Abbiamo inviato un link di conferma al nuovo indirizzo.",
+      "gender_hint": "Indica il sesso per vedere gli armadietti del tuo spogliatoio.",
+      "email_failed": "Cambio email non riuscito.",
+      "age_one": "{{count}} anno",
+      "age_many": "{{count}} anni",
+      "age_other": "{{count}} anni"
     },
     "membership": {
       "valid_until": "Valido fino al",
@@ -742,6 +767,10 @@
       "bedtime_reminder": {
         "title": "Presto a dormire",
         "body": "Ora di dormire prevista {{time}}. Metti giù il telefono e rilassati."
+      },
+      "cafe_ready": {
+        "title": "Il tuo ordine è pronto",
+        "body": "L'ordine #{{number}} ti aspetta al bar."
       }
     },
     "notifications": {
@@ -1537,7 +1566,8 @@
       "not_found": "Ingresso non trovato.",
       "not_inside": "Puoi scegliere un armadietto dopo essere entrato nel club.",
       "locker_taken": "Qualcuno ha appena preso questo armadietto. Scegline un altro.",
-      "locker_out_of_service": "Questo armadietto è fuori servizio."
+      "locker_out_of_service": "Questo armadietto è fuori servizio.",
+      "locker_wrong_room": "Questo armadietto è nello spogliatoio dell'altro sesso."
     },
     "locker": {
       "not_found": "Armadietto non trovato."
@@ -1799,7 +1829,8 @@
     "invalid_referral_code": "Il codice ha 6 caratteri (lettere e cifre).",
     "time_order": "La fine deve essere dopo l’inizio.",
     "food_macros": "Proteine, carboidrati e grassi insieme non possono superare 100 g per 100 g.",
-    "invalid_barcode": "Un codice a barre ha da 6 a 14 cifre."
+    "invalid_barcode": "Un codice a barre ha da 6 a 14 cifre.",
+    "birth_date": "La data di nascita non è valida."
   },
   "equipment": {
     "status": {

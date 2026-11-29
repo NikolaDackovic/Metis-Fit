@@ -21,6 +21,8 @@ import { writeAudit } from '../../shared/audit';
 import { AppError, notFound } from '../../shared/errors';
 import { decodeImage, mediaKey, type MediaStore } from '../../shared/media';
 import { memberIdFor } from '../classes/bookings.service';
+import { notify } from '../notifications/notify';
+import { pushNow } from '../notifications/push';
 
 type Tr = Record<string, { name?: string; description?: string | null }>;
 const tr = (t: unknown, locale: string) => {
@@ -381,7 +383,27 @@ export function createCafeService(db: Kysely<DB>, media: MediaStore, posSecretCo
         if (o.status === 'cancelled' || o.status === 'served')
           throw new AppError('CONFLICT', 'errors.cafe.order_closed');
         await tx.updateTable('cafe_orders').set({ status }).where('id', '=', id).execute();
+        // Ready: the member who ordered from the app gets a push to come and pick it up.
+        if (status === 'ready' && o.status !== 'ready') {
+          const who = await tx
+            .selectFrom('cafe_orders as c')
+            .innerJoin('members as m', 'm.id', 'c.member_id')
+            .select(['m.user_id', 'c.number'])
+            .where('c.id', '=', id)
+            .executeTakeFirst();
+          if (who?.user_id)
+            await notify(tx, {
+              userId: who.user_id,
+              kind: 'cafe_ready',
+              category: 'club',
+              params: { number: who.number },
+              link: '/cafe',
+              dedupeKey: `cafe-ready:${id}`,
+            });
+        }
         return strip((await loadOrders(tx, { ids: [id] }))[0]!);
+      }).finally(() => {
+        if (status === 'ready') pushNow();
       }),
     pay: (actor: Actor, req: Request, id: string, method: string) =>
       withStaffTx(db, async (tx) => {
@@ -705,6 +727,8 @@ async function pay(tx: Tx, actor: Actor, req: Request, id: string, method: strin
     .updateTable('cafe_orders')
     .set({
       payment_status: 'paid',
+      // Ready and now paid: it has been handed over, so it no longer shows as open in the app.
+      ...(o.status === 'ready' ? { status: 'served' } : {}),
       payment_method: method,
       paid_at: new Date(),
       paid_by: actor.userId,

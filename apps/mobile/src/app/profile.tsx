@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { BackHeader } from '@/components/BackHeader';
 import { EditProfile } from '@/components/EditProfile';
+import { ProfileDetails } from '@/components/ProfileDetails';
 import { Button, Card, ErrorNote, Screen, SectionTitle } from '@/components/ui';
 import { exportMyData } from '@/lib/account';
 import { ApiError } from '@/lib/api';
@@ -85,6 +86,7 @@ export default function ProfileScreen() {
           }
         />
       )}
+      {me.data && <ProfileDetails me={me.data} />}
 
       {!member && (
         <>

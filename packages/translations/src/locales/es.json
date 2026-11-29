@@ -98,7 +98,9 @@
       "change_password": "Cambiar contraseña",
       "current_password": "Contraseña actual",
       "current_password_wrong": "La contraseña actual no es correcta.",
-      "password_changed": "Tu contraseña se ha cambiado."
+      "password_changed": "Tu contraseña se ha cambiado.",
+      "show_password": "Mostrar contraseña",
+      "hide_password": "Ocultar contraseña"
     },
     "settings": {
       "title": "Ajustes",
@@ -140,7 +142,30 @@
       "account": "Cuenta",
       "app": "Aplicación",
       "on": "Activado",
-      "off": "Desactivado"
+      "off": "Desactivado",
+      "details": "Mis datos",
+      "email": "Email",
+      "phone": "Teléfono",
+      "birth_date": "Fecha de nacimiento",
+      "gender": "Sexo",
+      "genders": {
+        "male": "Hombre",
+        "female": "Mujer",
+        "other": "Otro"
+      },
+      "level": "Experiencia entrenando",
+      "levels": {
+        "beginner": "Principiante",
+        "intermediate": "Intermedio",
+        "advanced": "Avanzado"
+      },
+      "level_hint": "Lo usamos para sugerirte ejercicios y pesos seguros para ti.",
+      "email_sent": "Enviamos un enlace de confirmación a la nueva dirección.",
+      "gender_hint": "Indica tu sexo para ver las taquillas de tu vestuario.",
+      "email_failed": "No se pudo cambiar el email.",
+      "age_one": "{{count}} año",
+      "age_many": "{{count}} años",
+      "age_other": "{{count}} años"
     },
     "membership": {
       "valid_until": "Válida hasta",
@@ -742,6 +767,10 @@
       "bedtime_reminder": {
         "title": "Pronto a dormir",
         "body": "Hora de dormir prevista {{time}}. Deja el móvil y relájate."
+      },
+      "cafe_ready": {
+        "title": "Tu pedido está listo",
+        "body": "El pedido #{{number}} te espera en la barra."
       }
     },
     "notifications": {
@@ -1537,7 +1566,8 @@
       "not_found": "Visita no encontrada.",
       "not_inside": "Puedes elegir taquilla cuando hayas entrado al club.",
       "locker_taken": "Alguien acaba de coger esta taquilla. Elige otra.",
-      "locker_out_of_service": "Esta taquilla está fuera de servicio."
+      "locker_out_of_service": "Esta taquilla está fuera de servicio.",
+      "locker_wrong_room": "Esta taquilla está en el vestuario del otro sexo."
     },
     "locker": {
       "not_found": "Taquilla no encontrada."
@@ -1799,7 +1829,8 @@
     "invalid_referral_code": "El código tiene 6 caracteres (letras y números).",
     "time_order": "El final debe ser posterior al inicio.",
     "food_macros": "Proteínas, carbohidratos y grasas juntos no pueden superar 100 g por 100 g.",
-    "invalid_barcode": "Un código de barras tiene de 6 a 14 dígitos."
+    "invalid_barcode": "Un código de barras tiene de 6 a 14 dígitos.",
+    "birth_date": "La fecha de nacimiento no es válida."
   },
   "equipment": {
     "status": {

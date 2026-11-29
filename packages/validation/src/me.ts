@@ -1,12 +1,28 @@
 import { z } from 'zod';
 import { locale, personName, phone, uuid } from './common';
 
+export const GENDERS = ['male', 'female', 'other'] as const;
+export const TRAINING_LEVELS = ['beginner', 'intermediate', 'advanced'] as const;
+const tenYearsAgo = () => {
+  const d = new Date();
+  d.setFullYear(d.getFullYear() - 10);
+  return d.toISOString().slice(0, 10);
+};
+
 export const updateMeBody = z
   .object({
     firstName: personName,
     lastName: personName,
     phone: z.preprocess((v) => (v === '' ? null : v), phone.nullable()),
     locale,
+    gender: z.enum(GENDERS).nullable(),
+    /** YYYY-MM-DD; at least 10 years old. */
+    birthDate: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .refine((d) => d >= '1900-01-01' && d <= tenYearsAgo(), { error: 'validation.birth_date' })
+      .nullable(),
+    trainingLevel: z.enum(TRAINING_LEVELS).nullable(),
   })
   .partial()
   .strict()
@@ -18,6 +34,11 @@ export const meDto = z.object({
   firstName: z.string(),
   lastName: z.string(),
   phone: z.string().nullable(),
+  /** Sign-in email (changed through the sign-in service, which confirms it). */
+  email: z.string().nullable(),
+  gender: z.enum(GENDERS).nullable(),
+  birthDate: z.string().nullable(),
+  trainingLevel: z.enum(TRAINING_LEVELS).nullable(),
   /** Profile photo (null = initials). */
   avatarUrl: z.string().nullable(),
   locale,

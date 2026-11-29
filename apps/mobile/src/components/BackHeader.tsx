@@ -36,16 +36,19 @@ const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
 /** Just the back arrow; Screen keeps it fixed at the top while the content scrolls. */
 export function BackButton({ onPress }: { onPress?: () => void }) {
   const { t } = useTranslation();
+  // Same room above and below as the header with a title, so the circle is never cut at the top.
   return (
-    <Pressable
-      onPress={onPress ?? goBack}
-      style={styles.back}
-      accessibilityRole="button"
-      accessibilityLabel={t('app.common.back')}
-      hitSlop={8}
-    >
-      <ArrowLeft style={dirIcon} size={24} color={color.text.primary} />
-    </Pressable>
+    <View style={styles.solo}>
+      <Pressable
+        onPress={onPress ?? goBack}
+        style={styles.back}
+        accessibilityRole="button"
+        accessibilityLabel={t('app.common.back')}
+        hitSlop={8}
+      >
+        <ArrowLeft style={dirIcon} size={24} color={color.text.primary} />
+      </Pressable>
+    </View>
   );
 }
 BackButton.stickyTop = true;
@@ -63,5 +66,6 @@ const styles = StyleSheet.create({
     borderColor: color.border.subtle,
   },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8 },
+  solo: { paddingVertical: 8, alignItems: 'flex-start' },
   title: { flex: 1, fontSize: 24, lineHeight: 30 },
 });

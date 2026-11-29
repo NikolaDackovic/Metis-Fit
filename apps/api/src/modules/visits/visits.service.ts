@@ -57,8 +57,8 @@ async function openVisit(tx: Tx, memberId: string, lock = false) {
 }
 
 async function rooms(tx: Tx, locale: string) {
-  return sql<{ id: string; key: string; name: string }>`
-    select r.id, r.key, coalesce(t.name, ts.name, r.key) as name
+  return sql<{ id: string; key: string; name: string; gender: string | null }>`
+    select r.id, r.key, r.gender, coalesce(t.name, ts.name, r.key) as name
     from public.changing_rooms r
     left join public.changing_room_translations t on t.changing_room_id = r.id and t.locale = ${locale}
     left join public.changing_room_translations ts on ts.changing_room_id = r.id and ts.locale = 'sr'
@@ -67,6 +67,19 @@ async function rooms(tx: Tx, locale: string) {
     .execute(tx)
     .then((r) => r.rows);
 }
+
+/** The member's gender from their profile (null = not set: every room is offered). */
+async function genderOf(tx: Tx, actor: Actor) {
+  const p = await tx
+    .selectFrom('profiles')
+    .select('gender')
+    .where('id', '=', actor.userId)
+    .executeTakeFirst();
+  return p?.gender === 'male' || p?.gender === 'female' ? p.gender : null;
+}
+/** A room is for this member when it is shared (no gender) or matches theirs. */
+const roomFits = (roomGender: string | null, gender: string | null) =>
+  !roomGender || !gender || roomGender === gender;
 
 async function lockerRows(tx: Tx) {
   return sql<{
@@ -116,24 +129,28 @@ export function createVisitService(db: Kysely<DB>) {
         await closeStale(tx);
         const mine = (await openVisit(tx, memberId))?.locker_id ?? null;
         const all = await lockerRows(tx);
-        return (await rooms(tx, locale)).map((r) => ({
-          key: r.key,
-          name: r.name,
-          lockers: all
-            .filter((l) => l.room_id === r.id)
-            .map((l) => ({
-              id: l.id,
-              number: l.number,
-              state:
-                l.id === mine
-                  ? ('mine' as const)
-                  : l.status === 'out_of_service'
-                    ? ('out_of_service' as const)
-                    : l.visit_id
-                      ? ('taken' as const)
-                      : ('free' as const),
-            })),
-        }));
+        const gender = await genderOf(tx, actor);
+        // Only the changing room for my gender, plus shared ones (unisex).
+        return (await rooms(tx, locale))
+          .filter((r) => roomFits(r.gender, gender))
+          .map((r) => ({
+            key: r.key,
+            name: r.name,
+            lockers: all
+              .filter((l) => l.room_id === r.id)
+              .map((l) => ({
+                id: l.id,
+                number: l.number,
+                state:
+                  l.id === mine
+                    ? ('mine' as const)
+                    : l.status === 'out_of_service'
+                      ? ('out_of_service' as const)
+                      : l.visit_id
+                        ? ('taken' as const)
+                        : ('free' as const),
+              })),
+          }));
       }),
 
     /** The guest picks a free locker (only while inside). Switching releases the previous one. */
@@ -146,11 +163,12 @@ export function createVisitService(db: Kysely<DB>) {
         const l = await tx
           .selectFrom('lockers as l')
           .innerJoin('changing_rooms as r', 'r.id', 'l.changing_room_id')
-          .select(['l.status', 'r.is_active'])
+          .select(['l.status', 'r.is_active', 'r.gender'])
           .where('l.id', '=', lockerId)
           .executeTakeFirst();
         if (!l || !l.is_active) throw notFound('locker');
         if (l.status !== 'available') throw rule('locker_out_of_service');
+        if (!roomFits(l.gender, await genderOf(tx, actor))) throw rule('locker_wrong_room');
         try {
           // Savepoint: a unique violation must not abort the whole transaction.
           await sql`savepoint pick_locker`.execute(tx);

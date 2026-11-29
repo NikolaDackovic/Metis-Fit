@@ -98,7 +98,9 @@
       "change_password": "修改密码",
       "current_password": "当前密码",
       "current_password_wrong": "当前密码不正确。",
-      "password_changed": "密码已修改。"
+      "password_changed": "密码已修改。",
+      "show_password": "显示密码",
+      "hide_password": "隐藏密码"
     },
     "settings": {
       "title": "设置",
@@ -138,7 +140,28 @@
       "account": "账户",
       "app": "应用",
       "on": "已开启",
-      "off": "已关闭"
+      "off": "已关闭",
+      "details": "我的资料",
+      "email": "邮箱",
+      "phone": "电话",
+      "birth_date": "出生日期",
+      "gender": "性别",
+      "genders": {
+        "male": "男",
+        "female": "女",
+        "other": "其他"
+      },
+      "level": "训练经验",
+      "levels": {
+        "beginner": "初学者",
+        "intermediate": "中级",
+        "advanced": "高级"
+      },
+      "level_hint": "我们据此为你推荐安全的动作和重量。",
+      "email_sent": "确认链接已发送到新邮箱。",
+      "gender_hint": "设置性别后可看到你所在更衣室的储物柜。",
+      "email_failed": "邮箱修改失败。",
+      "age_other": "{{count}} 岁"
     },
     "membership": {
       "valid_until": "有效期至",
@@ -728,6 +751,10 @@
       "bedtime_reminder": {
         "title": "快到睡觉时间了",
         "body": "计划 {{time}} 睡觉。放下手机，放松一下。"
+      },
+      "cafe_ready": {
+        "title": "订单已准备好",
+        "body": "订单 #{{number}} 已在吧台等你。"
       }
     },
     "notifications": {
@@ -1512,7 +1539,8 @@
       "not_found": "未找到到访记录。",
       "not_inside": "进入俱乐部后才能选择储物柜。",
       "locker_taken": "这个储物柜刚被占用，请选择其他储物柜。",
-      "locker_out_of_service": "这个储物柜已停用。"
+      "locker_out_of_service": "这个储物柜已停用。",
+      "locker_wrong_room": "该储物柜在异性更衣室。"
     },
     "locker": {
       "not_found": "未找到储物柜。"
@@ -1774,7 +1802,8 @@
     "invalid_referral_code": "推荐码为 6 位（字母和数字）。",
     "time_order": "结束时间必须晚于开始时间。",
     "food_macros": "蛋白质、碳水和脂肪合计每 100 克不能超过 100 克。",
-    "invalid_barcode": "条形码为 6 到 14 位数字。"
+    "invalid_barcode": "条形码为 6 到 14 位数字。",
+    "birth_date": "出生日期无效。"
   },
   "equipment": {
     "status": {

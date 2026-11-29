@@ -3,12 +3,14 @@ import {
   CheckCircle2,
   Circle,
   Clock,
+  Eye,
+  EyeOff,
   MinusCircle,
   PauseCircle,
   XCircle,
   type LucideIcon,
 } from 'lucide-react-native';
-import { Children, isValidElement, type ReactNode } from 'react';
+import { Children, isValidElement, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
@@ -149,15 +151,40 @@ export function Field({
   ...input
 }: TextInputProps & { label: string; error?: string | null }) {
   const { t } = useTranslation();
+  // A password field gets an eye to show what was typed.
+  const secret = Boolean(input.secureTextEntry);
+  const [shown, setShown] = useState(false);
   return (
     <View style={{ gap: 6 }}>
       <Text style={type.label}>{label}</Text>
-      <TextInput
-        placeholderTextColor={color.text.muted}
-        style={[styles.input, error ? { borderColor: color.status.danger } : null]}
-        accessibilityLabel={label}
-        {...input}
-      />
+      <View>
+        <TextInput
+          placeholderTextColor={color.text.muted}
+          style={[
+            styles.input,
+            secret && { paddingEnd: 52 },
+            error ? { borderColor: color.status.danger } : null,
+          ]}
+          accessibilityLabel={label}
+          {...input}
+          secureTextEntry={secret && !shown}
+        />
+        {secret && (
+          <Pressable
+            onPress={() => setShown((v) => !v)}
+            accessibilityRole="button"
+            accessibilityLabel={t(shown ? 'app.auth.hide_password' : 'app.auth.show_password')}
+            hitSlop={8}
+            style={styles.eye}
+          >
+            {shown ? (
+              <EyeOff size={20} color={color.text.secondary} />
+            ) : (
+              <Eye size={20} color={color.text.secondary} />
+            )}
+          </Pressable>
+        )}
+      </View>
       {error ? <Text style={styles.error}>{t(error)}</Text> : null}
     </View>
   );
@@ -280,6 +307,15 @@ const styles = StyleSheet.create({
     color: color.text.primary,
     fontFamily: fonts.medium,
     fontSize: 16,
+  },
+  eye: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    end: 0,
+    width: 52,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   error: { color: color.status.danger, fontFamily: fonts.medium, fontSize: 13 },
   badge: {

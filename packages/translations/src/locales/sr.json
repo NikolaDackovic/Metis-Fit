@@ -175,7 +175,8 @@
       "not_found": "Poseta nije pronađena.",
       "not_inside": "Ormarić možeš izabrati tek kada uđeš u klub.",
       "locker_taken": "Neko je upravo zauzeo ovaj ormarić. Izaberi drugi.",
-      "locker_out_of_service": "Ovaj ormarić je trenutno van upotrebe."
+      "locker_out_of_service": "Ovaj ormarić je trenutno van upotrebe.",
+      "locker_wrong_room": "Ovaj ormarić je u svlačionici za drugi pol. Izaberi u svojoj."
     },
     "locker": {
       "not_found": "Ormarić nije pronađen."
@@ -437,7 +438,8 @@
     "invalid_referral_code": "Kod ima 6 znakova (slova i brojevi).",
     "time_order": "Kraj mora biti posle početka.",
     "food_macros": "Proteini, ugljeni hidrati i masti zajedno ne mogu biti više od 100 g na 100 g.",
-    "invalid_barcode": "Bar-kod ima od 6 do 14 cifara."
+    "invalid_barcode": "Bar-kod ima od 6 do 14 cifara.",
+    "birth_date": "Datum rođenja nije ispravan."
   },
   "admin": {
     "nav": {
@@ -2414,7 +2416,9 @@
       "change_password": "Promeni lozinku",
       "current_password": "Trenutna lozinka",
       "current_password_wrong": "Trenutna lozinka nije tačna.",
-      "password_changed": "Lozinka je promenjena."
+      "password_changed": "Lozinka je promenjena.",
+      "show_password": "Prikaži lozinku",
+      "hide_password": "Sakrij lozinku"
     },
     "home": {
       "greeting": {
@@ -2492,7 +2496,30 @@
       "account": "Nalog",
       "app": "Aplikacija",
       "on": "Uključeno",
-      "off": "Isključeno"
+      "off": "Isključeno",
+      "details": "Moji podaci",
+      "email": "Email",
+      "phone": "Telefon",
+      "birth_date": "Datum rođenja",
+      "gender": "Pol",
+      "genders": {
+        "male": "Muški",
+        "female": "Ženski",
+        "other": "Drugo"
+      },
+      "level": "Iskustvo u treningu",
+      "levels": {
+        "beginner": "Početnik",
+        "intermediate": "Srednji nivo",
+        "advanced": "Napredni"
+      },
+      "level_hint": "Na osnovu ovoga predlažemo vežbe i kilaže koje su bezbedne za tebe.",
+      "email_sent": "Poslali smo link za potvrdu na novu adresu. Mejl se menja kad ga otvoriš.",
+      "gender_hint": "Unesi pol da bi videla/video ormariće u svojoj svlačionici.",
+      "email_failed": "Promena mejla nije uspela. Proveri adresu i pokušaj ponovo.",
+      "age_one": "{{count}} godina",
+      "age_few": "{{count}} godine",
+      "age_other": "{{count}} godina"
     },
     "qr": {
       "title": "Ulaz",
@@ -3025,6 +3052,10 @@
       "bedtime_reminder": {
         "title": "Uskoro na spavanje",
         "body": "Planirani odlazak na spavanje u {{time}}. Odloži telefon i opusti se."
+      },
+      "cafe_ready": {
+        "title": "Porudžbina je spremna",
+        "body": "Tvoja porudžbina #{{number}} te čeka na šanku."
       }
     },
     "notifications": {

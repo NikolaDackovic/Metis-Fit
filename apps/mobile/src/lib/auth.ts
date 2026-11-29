@@ -195,6 +195,16 @@ export async function changePassword(current: string, next: string) {
   if (error) throw new ApiError(400, 'BUSINESS_RULE', 'app.auth.password_update_failed');
 }
 
+/**
+ * New sign-in email. The sign-in service sends a confirmation link to the new address; the change
+ * takes effect after it is opened.
+ */
+export async function changeEmail(email: string) {
+  if (AUTH_MODE === 'dev') throw new ApiError(400, 'BUSINESS_RULE', 'app.profile.email_failed');
+  const { error } = await sb().auth.updateUser({ email }, { emailRedirectTo: webOrigin() });
+  if (error) throw new ApiError(400, 'BUSINESS_RULE', 'app.profile.email_failed');
+}
+
 /** Google sign-in (web). Until Google is switched on in Supabase it explains that it is coming. */
 export async function signInWithGoogle() {
   const url = process.env.EXPO_PUBLIC_SUPABASE_URL;

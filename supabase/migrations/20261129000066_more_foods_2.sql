@@ -1,0 +1,48 @@
+-- More dishes people look for and do not know the values of: pizza by the slice and by kind,
+-- fast food, restaurant and home meals. Values per 100 g (typical, rounded).
+insert into public.foods (name, name_en, serving_g, serving_label, kcal_100g, protein_100g, carbs_100g, fat_100g, source)
+select v.*, 'catalog' from (values
+  ('Pica, parče', 'Pizza slice', 120, '1 parče', 266, 11, 33, 10),
+  ('Pica kapričoza', 'Pizza capricciosa', 120, '1 parče', 250, 11, 29, 10),
+  ('Pica sa kulenom', 'Pizza with spicy sausage (kulen)', 120, '1 parče', 285, 12, 28, 14),
+  ('Pica sa šunkom', 'Pizza with ham', 120, '1 parče', 245, 12, 29, 9),
+  ('Pica četiri sira', 'Pizza four cheeses', 120, '1 parče', 290, 13, 28, 14),
+  ('Pica vegetarijana', 'Vegetarian pizza', 120, '1 parče', 220, 9, 30, 7),
+  ('Pica, cela (32 cm)', 'Whole pizza (32 cm)', 800, '1 pica', 260, 11, 31, 10),
+  ('Kalcone', 'Calzone', 300, '1 komad', 255, 11, 30, 10),
+  ('Pomfrit, mala porcija', 'Fries, small portion', 100, '1 porcija', 312, 3.4, 41, 15),
+  ('Čizburger', 'Cheeseburger', 120, '1 komad', 295, 15, 30, 13),
+  ('Pileći nageti', 'Chicken nuggets', 100, '6 komada', 297, 15, 18, 18),
+  ('Pileći tortilja rol', 'Chicken tortilla wrap', 250, '1 komad', 210, 12, 22, 8),
+  ('Kebab tanjir', 'Kebab plate', 400, '1 porcija', 190, 12, 16, 9),
+  ('Giros tanjir', 'Gyros plate', 400, '1 porcija', 200, 11, 17, 10),
+  ('Pljeskavica tanjir sa prilogom', 'Pljeskavica plate with sides', 400, '1 porcija', 210, 12, 15, 11),
+  ('Bečka šnicla', 'Wiener schnitzel', 200, '1 porcija', 280, 18, 13, 17),
+  ('Pečenje (svinjsko)', 'Roast pork', 150, '1 porcija', 290, 24, 0, 21),
+  ('Jagnjetina pečena', 'Roast lamb', 150, '1 porcija', 295, 25, 0, 21),
+  ('Pasulj sa kobasicom', 'Beans with sausage', 300, '1 tanjir', 150, 8, 14, 7),
+  ('Riblja čorba', 'Fish soup', 300, '1 tanjir', 60, 6, 3, 2.5),
+  ('Teleća čorba', 'Veal soup', 300, '1 tanjir', 65, 5, 5, 3),
+  ('Pasta karbonara', 'Pasta carbonara', 300, '1 porcija', 190, 8, 20, 9),
+  ('Pasta sa piletinom i povrćem', 'Pasta with chicken and vegetables', 300, '1 porcija', 145, 9, 18, 4),
+  ('Pirinač sa piletinom', 'Chicken with rice', 350, '1 porcija', 150, 11, 18, 3.5),
+  ('Pileći file na žaru sa povrćem', 'Grilled chicken with vegetables', 350, '1 porcija', 105, 14, 5, 3),
+  ('Riba na žaru sa blitvom', 'Grilled fish with chard', 350, '1 porcija', 120, 14, 4, 5),
+  ('Musaka od tikvica', 'Zucchini moussaka', 300, '1 porcija', 130, 8, 7, 8),
+  ('Đuveč', 'Djuvec (vegetable rice stew)', 300, '1 porcija', 110, 3, 15, 4),
+  ('Kiflice sa sirom', 'Cheese rolls', 40, '1 kiflica', 330, 10, 38, 15),
+  ('Pita sa sirom', 'Cheese pie', 150, '1 parče', 280, 10, 25, 16),
+  ('Pita sa spanaćem', 'Spinach pie', 150, '1 parče', 240, 8, 24, 13),
+  ('Palačinka sa krem namazom', 'Pancake with chocolate spread', 120, '1 komad', 300, 6, 38, 14),
+  ('Vafl', 'Waffle', 75, '1 komad', 290, 8, 33, 14),
+  ('Sushi rolnica', 'Sushi roll', 200, '8 komada', 150, 5, 28, 2.5),
+  ('Cezar sendvič', 'Caesar sandwich', 220, '1 komad', 240, 13, 24, 10),
+  ('Ovsena kaša sa voćem', 'Oatmeal with fruit', 300, '1 činija', 95, 3.5, 16, 2),
+  ('Jogurt sa granolom', 'Yogurt with granola', 250, '1 činija', 140, 6, 18, 5),
+  ('Smuti sa proteinom', 'Protein smoothie', 400, '1 čaša', 70, 7, 9, 1),
+  ('Čokoladno mleko', 'Chocolate milk', 250, '1 čaša', 75, 3.3, 11, 2),
+  ('Ledeni čaj', 'Iced tea', 330, '1 flaša', 30, 0, 7.5, 0)
+) as v(name, name_en, serving_g, serving_label, kcal_100g, protein_100g, carbs_100g, fat_100g)
+where not exists (
+  select 1 from public.foods f where f.owner_id is null and lower(f.name) = lower(v.name)
+);

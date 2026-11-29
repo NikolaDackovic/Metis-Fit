@@ -85,10 +85,75 @@ type OffProduct = {
   product_name?: string;
   product_name_sr?: string;
   product_name_en?: string;
-  brands?: string;
+  brands?: string | string[];
   serving_quantity?: number | string;
   nutriments?: Record<string, number | string | undefined>;
 };
+
+/** An Open Food Facts product as a food row, or null when its data is incomplete or odd. */
+function offRow(p: OffProduct) {
+  const nu = p.nutriments ?? {};
+  const num = (k: string) => {
+    const v = Number(nu[k]);
+    return Number.isFinite(v) && v >= 0 ? v : null;
+  };
+  const kcal = num('energy-kcal_100g') ?? (num('energy_100g') ?? NaN) / 4.184;
+  const name = (p.product_name_sr || p.product_name || p.product_name_en || '').trim();
+  if (!name || !Number.isFinite(kcal) || kcal > 900) return null;
+  const clamp = (v: number | null) => Math.min(100, Math.max(0, n(v ?? 0)));
+  const serving = Number(p.serving_quantity);
+  return {
+    name: name.slice(0, 120),
+    name_en: p.product_name_en?.trim().slice(0, 120) || null,
+    brand:
+      (Array.isArray(p.brands) ? p.brands[0] : p.brands?.split(',')[0])?.trim().slice(0, 80) ||
+      null,
+    serving_g: Number.isFinite(serving) && serving > 0 && serving <= 2000 ? n(serving) : 100,
+    kcal_100g: n(kcal),
+    protein_100g: clamp(num('proteins_100g')),
+    carbs_100g: clamp(num('carbohydrates_100g')),
+    fat_100g: clamp(num('fat_100g')),
+  };
+}
+
+/**
+ * Open Food Facts text search, used when our own catalog has few matches. Only the typed words
+ * leave the server. Found products are saved (with their barcode), so the catalog grows and the
+ * same search is answered locally next time. Kept to a few calls a minute (their fair use).
+ */
+const OFF_PER_MIN = 15;
+let offCalls: number[] = [];
+const offAsked = new Map<string, number>();
+async function openFoodFactsSearch(term: string) {
+  const now = Date.now();
+  offCalls = offCalls.filter((t) => now - t < 60_000);
+  const key = fold(term);
+  // The same words were looked up today: whatever existed is already saved locally.
+  if ((offAsked.get(key) ?? 0) > now - 86_400_000 || offCalls.length >= OFF_PER_MIN) return [];
+  offCalls.push(now);
+  offAsked.set(key, now);
+  if (offAsked.size > 5000) offAsked.clear();
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 4000);
+  try {
+    const fields =
+      'code,product_name,product_name_sr,product_name_en,brands,serving_quantity,nutriments';
+    const res = await fetch(
+      `https://search.openfoodfacts.org/search?q=${encodeURIComponent(term)}&page_size=40&fields=${fields}`,
+      { headers: { 'user-agent': 'MetisFit/1.0 (calorie counter)' }, signal: ctrl.signal },
+    );
+    if (!res.ok) return [];
+    const j = (await res.json()) as { hits?: Array<OffProduct & { code?: string }> };
+    return (j.hits ?? []).flatMap((h) => {
+      const row = offRow(h);
+      return row && h.code && /^[0-9]{6,14}$/.test(h.code) ? [{ ...row, barcode: h.code }] : [];
+    });
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 /**
  * Open Food Facts by barcode. Only the barcode leaves the server (no member data); 5 s timeout;
@@ -106,26 +171,7 @@ async function openFoodFacts(code: string) {
     const j = (await res.json()) as { status?: number; product?: OffProduct };
     const p = j.product;
     if (j.status !== 1 || !p) return null;
-    const nu = p.nutriments ?? {};
-    const num = (k: string) => {
-      const v = Number(nu[k]);
-      return Number.isFinite(v) && v >= 0 ? v : null;
-    };
-    const kcal = num('energy-kcal_100g') ?? (num('energy_100g') ?? NaN) / 4.184;
-    const name = (p.product_name_sr || p.product_name || p.product_name_en || '').trim();
-    if (!name || !Number.isFinite(kcal) || kcal > 900) return null;
-    const clamp = (v: number | null) => Math.min(100, Math.max(0, n(v ?? 0)));
-    const serving = Number(p.serving_quantity);
-    return {
-      name: name.slice(0, 120),
-      name_en: p.product_name_en?.trim().slice(0, 120) || null,
-      brand: p.brands?.split(',')[0]?.trim().slice(0, 80) || null,
-      serving_g: Number.isFinite(serving) && serving > 0 && serving <= 2000 ? n(serving) : 100,
-      kcal_100g: n(kcal),
-      protein_100g: clamp(num('proteins_100g')),
-      carbs_100g: clamp(num('carbohydrates_100g')),
-      fat_100g: clamp(num('fat_100g')),
-    };
+    return offRow(p);
   } catch {
     return null;
   } finally {
@@ -152,12 +198,33 @@ export function createFoodsService(db: Kysely<DB>) {
           .select([...COLS])
           .where((eb) => eb.or([eb('owner_id', 'is', null), eb('owner_id', '=', userId)]));
         for (const w of words) query = query.where('search', 'like', `%${w}%`);
-        const rows = await query
-          .orderBy(sql`owner_id is null`)
-          .orderBy(sql`search like ${`${words[0]}%`}`, 'desc')
-          .orderBy(sql`length(name)`)
-          .limit(30)
-          .execute();
+        const run = () =>
+          query
+            .orderBy(sql`owner_id is null`)
+            .orderBy(sql`source = 'catalog'`, 'desc')
+            .orderBy(sql`search like ${`${words[0]}%`}`, 'desc')
+            .orderBy(sql`length(name)`)
+            .limit(30)
+            .execute();
+        let rows = await run();
+        // Few matches in our catalog: look in Open Food Facts and keep what is found.
+        if (rows.length < 8 && words.join(' ').length >= 3) {
+          const found = await openFoodFactsSearch(words.join(' '));
+          if (found.length) {
+            await tx
+              .insertInto('foods')
+              .values(found.map((f) => ({ ...f, source: 'off' })))
+              .onConflict((oc) =>
+                oc
+                  .column('barcode')
+                  .where('owner_id', 'is', null)
+                  .where('barcode', 'is not', null)
+                  .doNothing(),
+              )
+              .execute();
+            rows = await run();
+          }
+        }
         return rows.map((r) => toDto(r, userId));
       }),
 

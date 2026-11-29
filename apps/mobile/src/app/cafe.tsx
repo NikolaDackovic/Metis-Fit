@@ -35,7 +35,13 @@ export default function CafeScreen() {
       void menu.refetch();
     },
   });
-  const open = (mine.data ?? []).filter((o) => o.status !== 'served' && o.status !== 'cancelled');
+  // Open: not served or cancelled; a paid order is no longer shown after two hours.
+  const open = (mine.data ?? []).filter(
+    (o) =>
+      o.status !== 'served' &&
+      o.status !== 'cancelled' &&
+      !(o.paymentStatus === 'paid' && Date.now() - Date.parse(o.createdAt) > 2 * 3_600_000),
+  );
 
   return (
     <Screen edges={['top', 'bottom']}>

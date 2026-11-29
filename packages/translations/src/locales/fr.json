@@ -98,7 +98,9 @@
       "change_password": "Changer le mot de passe",
       "current_password": "Mot de passe actuel",
       "current_password_wrong": "Le mot de passe actuel est incorrect.",
-      "password_changed": "Ton mot de passe a été modifié."
+      "password_changed": "Ton mot de passe a été modifié.",
+      "show_password": "Afficher le mot de passe",
+      "hide_password": "Masquer le mot de passe"
     },
     "settings": {
       "title": "Réglages",
@@ -142,7 +144,30 @@
       "account": "Compte",
       "app": "Application",
       "on": "Activé",
-      "off": "Désactivé"
+      "off": "Désactivé",
+      "details": "Mes infos",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "birth_date": "Date de naissance",
+      "gender": "Sexe",
+      "genders": {
+        "male": "Homme",
+        "female": "Femme",
+        "other": "Autre"
+      },
+      "level": "Expérience",
+      "levels": {
+        "beginner": "Débutant",
+        "intermediate": "Intermédiaire",
+        "advanced": "Avancé"
+      },
+      "level_hint": "Cela nous sert à proposer des exercices et des charges sûrs pour toi.",
+      "email_sent": "Nous avons envoyé un lien de confirmation à la nouvelle adresse.",
+      "gender_hint": "Indique ton sexe pour voir les casiers de ton vestiaire.",
+      "email_failed": "Le changement d'e-mail a échoué.",
+      "age_one": "{{count}} an",
+      "age_many": "{{count}} ans",
+      "age_other": "{{count}} ans"
     },
     "membership": {
       "valid_until": "Valable jusqu’au",
@@ -756,6 +781,10 @@
       "bedtime_reminder": {
         "title": "Bientôt l'heure de dormir",
         "body": "Coucher prévu à {{time}}. Pose le téléphone et détends-toi."
+      },
+      "cafe_ready": {
+        "title": "Ta commande est prête",
+        "body": "La commande #{{number}} t'attend au bar."
       }
     },
     "notifications": {
@@ -1562,7 +1591,8 @@
       "not_found": "Visite introuvable.",
       "not_inside": "Tu pourras choisir un casier une fois entré au club.",
       "locker_taken": "Quelqu’un vient de prendre ce casier. Choisis-en un autre.",
-      "locker_out_of_service": "Ce casier est hors service."
+      "locker_out_of_service": "Ce casier est hors service.",
+      "locker_wrong_room": "Ce casier est dans le vestiaire de l'autre sexe."
     },
     "locker": {
       "not_found": "Casier introuvable."
@@ -1824,7 +1854,8 @@
     "invalid_referral_code": "Le code comporte 6 caractères (lettres et chiffres).",
     "time_order": "La fin doit être après le début.",
     "food_macros": "Protéines, glucides et lipides ensemble ne peuvent dépasser 100 g pour 100 g.",
-    "invalid_barcode": "Un code-barres a de 6 à 14 chiffres."
+    "invalid_barcode": "Un code-barres a de 6 à 14 chiffres.",
+    "birth_date": "La date de naissance n'est pas valide."
   },
   "equipment": {
     "status": {

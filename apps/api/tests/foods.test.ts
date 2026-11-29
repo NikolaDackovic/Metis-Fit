@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createHarness, type Harness, type TestUser } from './harness';
 
 /** F15-2: calorie counter (food catalog, barcode, own foods, amounts, copy a meal). */
@@ -15,6 +15,8 @@ beforeAll(async () => {
 });
 afterAll(async () => h?.close());
 afterEach(() => vi.unstubAllGlobals());
+// No real network in tests: Open Food Facts is offline unless a test stubs it.
+beforeEach(() => vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline'))));
 
 const search = (u: TestUser, q: string) =>
   h.http
@@ -24,6 +26,39 @@ const search = (u: TestUser, q: string) =>
     .then((r) => r.body.data as Array<{ id: string; name: string; mine: boolean }>);
 
 describe('calorie counter (F15-2)', () => {
+  it('few matches in the catalog: products found in Open Food Facts are saved and listed', async () => {
+    const fetchSpy = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        hits: [
+          {
+            code: '8600000000123',
+            product_name: 'Pizza capricciosa smrznuta',
+            brands: ['Testbrand'],
+            nutriments: {
+              'energy-kcal_100g': 240,
+              proteins_100g: 10,
+              carbohydrates_100g: 30,
+              fat_100g: 9,
+            },
+          },
+          { code: '8600000000124', product_name: 'Pizza bez podataka', nutriments: {} },
+        ],
+      }),
+    });
+    vi.stubGlobal('fetch', fetchSpy);
+    const found = await search(ana, 'capricciosa smrznuta');
+    expect(String(fetchSpy.mock.calls[0]![0])).toContain(
+      'search.openfoodfacts.org/search?q=capricciosa',
+    );
+    expect(found.map((f) => f.name)).toEqual(['Pizza capricciosa smrznuta']);
+    // Saved: the same words are now answered from our own catalog.
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+    expect((await search(bob, 'capricciosa smrznuta')).map((f) => f.name)).toEqual([
+      'Pizza capricciosa smrznuta',
+    ]);
+  });
+
   it('finds catalog foods by any word, without diacritics', async () => {
     const cevapi = await search(ana, 'cevap');
     expect(cevapi[0]!.name).toBe('Ćevapi');

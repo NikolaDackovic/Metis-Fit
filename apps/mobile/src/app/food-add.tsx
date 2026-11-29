@@ -683,6 +683,7 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   previewLabel: { fontFamily: fonts.regular, fontSize: 11, color: color.text.secondary },
-  inputs: { flexDirection: 'row', gap: 8 },
+  // Equal thirds; inputs line up at the bottom even when a label takes two lines.
+  inputs: { flexDirection: 'row', gap: 8, alignItems: 'flex-end' },
   cell: { flex: 1, flexBasis: 0, minWidth: 0 },
 });
