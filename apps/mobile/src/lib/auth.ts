@@ -1,4 +1,8 @@
-import { createClient, isAuthRetryableFetchError, type SupabaseClient } from '@supabase/supabase-js';
+import {
+  createClient,
+  isAuthRetryableFetchError,
+  type SupabaseClient,
+} from '@supabase/supabase-js';
 import { Platform } from 'react-native';
 import { create } from 'zustand';
 import { API_URL, ApiError, configureApi } from './api';

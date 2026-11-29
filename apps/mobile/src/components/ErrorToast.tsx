@@ -21,9 +21,7 @@ export function ErrorToast() {
     >
       <View style={styles.pill}>
         <CircleAlert size={18} color={color.status.danger} />
-        <Text style={styles.text}>
-          {t(toast.message, { defaultValue: t('errors.internal') })}
-        </Text>
+        <Text style={styles.text}>{t(toast.message, { defaultValue: t('errors.internal') })}</Text>
       </View>
     </View>
   );

@@ -43,7 +43,10 @@ export const accessRoutes = [
     tags,
     response: offlineKeyDto,
     handler: async ({ deps }) => ({
-      data: { publicKey: (await passKeys(deps.db)).publicJwk as Record<string, unknown>, clubId: currentClubId() },
+      data: {
+        publicKey: (await passKeys(deps.db)).publicJwk as Record<string, unknown>,
+        clubId: currentClubId(),
+      },
     }),
   }),
   defineRoute({

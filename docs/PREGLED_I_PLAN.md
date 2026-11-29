@@ -2,13 +2,13 @@
 
 ## 1. Stanje danas
 
-| Deo | Stanje |
-| --- | --- |
+| Deo                                | Stanje                                                                                                                         |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | Aplikacija za člana (fit.metis.rs) | 63 ekrana, 9 jezika (svi tekstovi prevedeni), radi bez interneta (otvaranje, sačuvani podaci, rezervni QR, beleženje treninga) |
-| Admin (admin.fit.metis.rs) | 42 stranice, 8 jezika (arapski isključen), obraćanje sa "vi", recepcija radi i kad server ili internet padnu |
-| API (api.fit.metis.rs) | 355 ruta, 859 automatskih testova (svi prolaze), RLS izolacija po teretani |
-| Baza (Supabase, EU) | 72 migracije, 42 MB (od toga 21 MB slike), 121 vežba u biblioteci (117 sa slikama, sve na 9 jezika) |
-| Kvalitet koda | lint i provera tipova prolaze u celom repozitorijumu, u kodu i istoriji nema lozinki ni tokena |
+| Admin (admin.fit.metis.rs)         | 42 stranice, 8 jezika (arapski isključen), obraćanje sa "vi", recepcija radi i kad server ili internet padnu                   |
+| API (api.fit.metis.rs)             | 355 ruta, 859 automatskih testova (svi prolaze), RLS izolacija po teretani                                                     |
+| Baza (Supabase, EU)                | 72 migracije, 42 MB (od toga 21 MB slike), 121 vežba u biblioteci (117 sa slikama, sve na 9 jezika)                            |
+| Kvalitet koda                      | lint i provera tipova prolaze u celom repozitorijumu, u kodu i istoriji nema lozinki ni tokena                                 |
 
 ## 2. Ispravljeno tokom pregleda
 
@@ -52,7 +52,7 @@
 ### 3c. Manje stvari
 
 - Recepcija bez veze radi dok je stranica otvorena. Ponovna prijava traži server, jer je admin sesija vezana za karticu. Upisano je u SECURITY.md §5b.
-- 4 vežbe nemaju sliku: burpee, rundе na vreći, senka boks, wall ball. Fotografija za Palof potisak je drugačijeg stila od ostalih.
+- 4 vežbe nemaju sliku: burpee, runde na vreći, boks u senci, wall ball. Fotografija za Palof potisak je drugačijeg stila od ostalih.
 - Arapski u adminu: preveden je samo deo tekstova, pa je jezik isključen dok se ne završi.
 - Veliki fajlovi koje vredi podeliti kad se budu menjali: `MapEditorPage` (1092 linije), `ShiftsPage` (918), `nutrition.tsx` (859), `DocumentEditor` (844).
 

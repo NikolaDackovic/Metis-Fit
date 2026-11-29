@@ -20,10 +20,7 @@ self.addEventListener('install', (event) => {
       .open(SHELL)
       // One by one: a single missing file must not stop the rest from being saved.
       .then((c) =>
-        Promise.all([
-          savePage(c),
-          ...PRECACHE.map((u) => c.add(u).catch(() => undefined)),
-        ]),
+        Promise.all([savePage(c), ...PRECACHE.map((u) => c.add(u).catch(() => undefined))]),
       )
       .then(() => self.skipWaiting()),
   );
@@ -57,8 +54,7 @@ async function trimMedia() {
  * response: a redirected one (e.g. /index.html -> /) may not be used to answer a page request.
  */
 const PAGE_KEY = '/';
-const plain = async (res) =>
-  new Response(await res.blob(), { status: 200, headers: res.headers });
+const plain = async (res) => new Response(await res.blob(), { status: 200, headers: res.headers });
 
 async function savePage(c) {
   try {

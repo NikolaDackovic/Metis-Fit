@@ -387,8 +387,7 @@ describe('attendance reporting', () => {
 
 describe('spare QR the desk can check without the server (docs/SECURITY.md §5b)', () => {
   const offlinePass = async (m: TestUser) =>
-    (await h.http.post('/v1/me/access-token/offline').set(m.auth).send()).body.data
-      .token as string;
+    (await h.http.post('/v1/me/access-token/offline').set(m.auth).send()).body.data.token as string;
   const sync = (items: { token: string; scannedAt: string }[], who = reception) =>
     h.http
       .post('/v1/admin/access/offline-sync')
@@ -425,7 +424,9 @@ describe('spare QR the desk can check without the server (docs/SECURITY.md §5b)
       );
     expect(await ok(`g2.${body}`)).toBe(true);
     // A changed payload (e.g. another name or date) no longer verifies.
-    const forged = Buffer.from(JSON.stringify({ ...payload, u: '2099-01-01' })).toString('base64url');
+    const forged = Buffer.from(JSON.stringify({ ...payload, u: '2099-01-01' })).toString(
+      'base64url',
+    );
     expect(await ok(`g2.${forged}`)).toBe(false);
 
     // Members cannot read the key endpoint.
@@ -438,9 +439,17 @@ describe('spare QR the desk can check without the server (docs/SECURITY.md §5b)
     const [, body, sig] = token.split('.') as [string, string, string];
     const p = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
     const forged = `g2.${Buffer.from(JSON.stringify({ ...p, n: 'Someone Else' })).toString('base64url')}.${sig}`;
-    expect((await scan(forged)).body.data).toMatchObject({ result: 'denied', reasonCode: 'TOKEN_INVALID' });
-    expect((await scan(token)).body.data).toMatchObject({ result: 'granted', member: { id: m.memberId } });
-    expect((await scan(token, reception2, 'reception-2')).body.data.reasonCode).toBe('TOKEN_REUSED');
+    expect((await scan(forged)).body.data).toMatchObject({
+      result: 'denied',
+      reasonCode: 'TOKEN_INVALID',
+    });
+    expect((await scan(token)).body.data).toMatchObject({
+      result: 'granted',
+      member: { id: m.memberId },
+    });
+    expect((await scan(token, reception2, 'reception-2')).body.data.reasonCode).toBe(
+      'TOKEN_REUSED',
+    );
   });
 
   it('entries let in offline are recorded once, at the time of the scan', async () => {

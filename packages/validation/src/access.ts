@@ -58,7 +58,10 @@ export const validateAccessBody = z
   .strict();
 
 /** Public key for checking spare QR codes without the server (docs/SECURITY.md §5b). */
-export const offlineKeyDto = z.object({ publicKey: z.record(z.string(), z.unknown()), clubId: uuid });
+export const offlineKeyDto = z.object({
+  publicKey: z.record(z.string(), z.unknown()),
+  clubId: uuid,
+});
 export type OfflineKeyDto = z.infer<typeof offlineKeyDto>;
 
 /** Entries the desk let in while offline, sent when it is back online. */

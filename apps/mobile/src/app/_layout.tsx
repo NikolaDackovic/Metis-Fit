@@ -76,7 +76,8 @@ const queryClient = new QueryClient({
 
 /** Query client with the member's data saved on the phone (lib/query-cache) where possible. */
 function CacheProvider({ children }: { children: React.ReactNode }) {
-  if (!queryPersister) return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
+  if (!queryPersister)
+    return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
   return (
     <PersistQueryClientProvider
       client={queryClient}

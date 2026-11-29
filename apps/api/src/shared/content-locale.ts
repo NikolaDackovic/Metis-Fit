@@ -9,7 +9,8 @@ import { clubContext } from './club-context';
  * languages. Platform texts written in every language (exercise and muscle names) use this one,
  * so a German member sees German exercise names inside a plan the gym wrote in Serbian.
  */
-export const appLocale = (fallback: string): string => clubContext.getStore()?.appLocale ?? fallback;
+export const appLocale = (fallback: string): string =>
+  clubContext.getStore()?.appLocale ?? fallback;
 
 /**
  * A gym writes its own texts (plans, classes, services, café...) in the languages it chose.

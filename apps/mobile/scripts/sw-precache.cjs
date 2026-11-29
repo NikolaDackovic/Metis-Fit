@@ -18,7 +18,8 @@ walk(path.join(dist, '_expo'));
 walk(path.join(dist, 'assets'));
 
 // Only the font weights the app loads (the font packages ship every weight).
-const FONTS = /(Montserrat_(400Regular|500Medium|600SemiBold|700Bold|800ExtraBold)|Syncopate_700Bold)\./;
+const FONTS =
+  /(Montserrat_(400Regular|500Medium|600SemiBold|700Bold|800ExtraBold)|Syncopate_700Bold)\./;
 const keep = files.filter((f) => (f.endsWith('.ttf') ? FONTS.test(f) : !f.endsWith('.map')));
 const precache = [
   ...keep,
@@ -43,4 +44,6 @@ src = src
   .replace('const PRECACHE = [];', `const PRECACHE = ${JSON.stringify(precache)};`);
 fs.writeFileSync(sw, src);
 const kb = keep.reduce((n, f) => n + fs.statSync(path.join(dist, f)).size, 0) / 1024;
-console.log(`sw.js: ${precache.length} files to save offline (${Math.round(kb)} KB), version ${version}`);
+console.log(
+  `sw.js: ${precache.length} files to save offline (${Math.round(kb)} KB), version ${version}`,
+);

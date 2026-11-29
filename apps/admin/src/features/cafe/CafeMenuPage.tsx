@@ -27,7 +27,6 @@ import { useCan } from '@/lib/me';
 import { fitImage } from '../classes/resize-image';
 import { useContentLocales } from '@/lib/club';
 
-
 function useMenu() {
   const { i18n } = useTranslation();
   return useQuery({
