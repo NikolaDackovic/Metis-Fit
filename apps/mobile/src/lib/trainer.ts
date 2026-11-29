@@ -22,6 +22,8 @@ export function useTrainerState(): { isTrainer: boolean; ready: boolean } {
   });
   return {
     isTrainer: canSchedule && Boolean(trainer.data?.trainerId),
-    ready: (Boolean(me.data) || me.isError) && (!canSchedule || !trainer.isPending),
+    ready:
+      (Boolean(me.data) || me.isError || me.fetchStatus === 'paused') &&
+      (!canSchedule || !trainer.isPending || trainer.fetchStatus === 'paused'),
   };
 }

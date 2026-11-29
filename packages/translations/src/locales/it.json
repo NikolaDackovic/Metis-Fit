@@ -217,7 +217,10 @@
       "expired": "Il codice è scaduto.",
       "offline": "Per il codice di accesso serve una connessione internet.",
       "ask_reception": "Rivolgiti alla reception, ti aiuteranno.",
-      "offline_pass": "Niente internet: questo è il tuo codice di riserva. Valido una volta, fino alle {{time}}. Numero socio: {{number}}"
+      "offline_pass": "Niente internet: questo è il tuo codice di riserva. Valido una volta, fino alle {{time}}. Numero socio: {{number}}",
+      "spare_chosen": "Codice di riserva per una reception senza connessione. Valido una volta, fino alle {{time}}. Numero socio: {{number}}",
+      "desk_offline": "Reception offline? Mostra il codice di riserva",
+      "live_code": "Torna al codice normale"
     },
     "link": {
       "cta_title": "Collega il tuo abbonamento",
@@ -2246,7 +2249,8 @@
         "manual": "Manuale",
         "override": "Approvazione manuale",
         "backfill": "Registrazione successiva",
-        "self_scan": "App (scansione)"
+        "self_scan": "App (scansione)",
+        "offline": "Offline"
       },
       "reasons": {
         "TOKEN_EXPIRED": "Codice QR scaduto",
@@ -2259,7 +2263,8 @@
         "OK": "Consentito",
         "OVERRIDE": "Approvazione manuale",
         "MEMBER_NOT_LINKED": "Account non collegato",
-        "MEMBERSHIP_PAUSED": "Abbonamento in pausa"
+        "MEMBERSHIP_PAUSED": "Abbonamento in pausa",
+        "OFFLINE_ENTRY": "Ingresso offline (abbonamento non verificabile)"
       },
       "title": "Ingressi",
       "subtitle": "Tutti i tentativi di ingresso, consentiti e negati",
@@ -3735,7 +3740,19 @@
       "next": "Socio successivo",
       "waiting": "Pronto per il prossimo socio",
       "waiting_hint": "Scansiona il QR con il lettore o la fotocamera, o inizia a scrivere nome, telefono o numero.",
-      "member_created": "Socio aggiunto"
+      "member_created": "Socio aggiunto",
+      "offline_valid_until": "Abbonamento valido fino al {{date}}",
+      "offline_flash": "Offline: l'ingresso è salvato su questo computer e inviato appena torna la connessione.",
+      "offline_waiting_one": "{{count}} ingresso offline in attesa di invio.",
+      "offline_waiting_many": "{{count}} ingressi offline in attesa di invio.",
+      "offline_waiting_other": "{{count}} ingressi offline in attesa di invio.",
+      "offline_sent_one": "Inviato {{count}} ingresso offline.",
+      "offline_sent_many": "Inviati {{count}} ingressi offline.",
+      "offline_sent_other": "Inviati {{count}} ingressi offline.",
+      "offline_send": "Invia ora",
+      "offline_live_qr": "Nessuna connessione al server, e questo QR può essere verificato solo dal server. Chiedete al socio di scegliere «Reception offline? Mostra il codice di riserva» nella schermata del QR.",
+      "offline_no_key": "Nessuna connessione al server, e questo computer non ha ancora la chiave per i codici di riserva (viene salvata quando la pagina reception è aperta online).",
+      "token_invalid": "Il codice QR non è valido."
     },
     "templates": {
       "title": "Modelli di programma",

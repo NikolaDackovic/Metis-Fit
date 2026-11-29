@@ -8,6 +8,15 @@ import {
 } from '@expo-google-fonts/montserrat';
 import { Syncopate_700Bold } from '@expo-google-fonts/syncopate';
 import { MutationCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
+import {
+  CACHE_BUSTER,
+  CACHE_MAX_AGE,
+  forgetSavedData,
+  queryPersister,
+  shouldSaveQuery,
+} from '@/lib/query-cache';
+import { registerOfflineApp } from '@/lib/offline-app';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -24,7 +33,9 @@ import { applyWebHead } from '@/lib/web-head';
 applyWebHead();
 import { rememberBrandColors } from '@/lib/brand-boot';
 import { setupI18n } from '@/lib/i18n';
-import { clubShortName, useClub } from '@/lib/queries';
+import { clubShortName, useClub, useMe } from '@/lib/queries';
+import { ensureOfflinePass } from '@/lib/offline-pass';
+import { onlineManager } from '@tanstack/react-query';
 import { useWorkout } from '@/lib/workout-store';
 import { setClubName } from '@grit/translations/core';
 import { useTranslation } from 'react-i18next';
@@ -52,6 +63,8 @@ const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       staleTime: 30_000,
+      // Kept (and saved on the phone) for a week, for use without internet; see lib/query-cache.
+      gcTime: CACHE_MAX_AGE,
       retry: (count, error) =>
         !(error instanceof ApiError && error.status >= 400 && error.status < 500) && count < 2,
     },
@@ -60,6 +73,46 @@ const queryClient = new QueryClient({
     mutations: { networkMode: 'always' },
   },
 });
+
+/** Query client with the member's data saved on the phone (lib/query-cache) where possible. */
+function CacheProvider({ children }: { children: React.ReactNode }) {
+  if (!queryPersister) return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
+  return (
+    <PersistQueryClientProvider
+      client={queryClient}
+      persistOptions={{
+        persister: queryPersister,
+        maxAge: CACHE_MAX_AGE,
+        buster: CACHE_BUSTER,
+        dehydrateOptions: { shouldDehydrateQuery: shouldSaveQuery },
+      }}
+    >
+      {children}
+    </PersistQueryClientProvider>
+  );
+}
+
+/**
+ * The spare entry QR (lib/offline-pass) is fetched whenever the app is open with internet, so it
+ * is already on the phone when the member reaches the gym without a connection.
+ */
+function SparePass() {
+  const userId = useMe().data?.id;
+  useEffect(() => {
+    if (!userId) return;
+    const refresh = () => {
+      if (onlineManager.isOnline()) void ensureOfflinePass(userId);
+    };
+    refresh();
+    const sub = AppState.addEventListener('change', (s) => s === 'active' && refresh());
+    const off = onlineManager.subscribe((online) => online && refresh());
+    return () => {
+      sub.remove();
+      off();
+    };
+  }, [userId]);
+  return null;
+}
 
 /** Keeps {{club}} in every text equal to the club name set in the admin. */
 function ClubName() {
@@ -115,8 +168,13 @@ export default function RootLayout() {
 
   // Signing out wipes every cached member query.
   useEffect(() => {
-    if (status === 'signedOut') queryClient.clear();
+    if (status === 'signedOut') {
+      queryClient.clear();
+      forgetSavedData();
+    }
   }, [status]);
+  // Web: keep the app itself on the phone, so it opens without internet.
+  useEffect(() => registerOfflineApp(), []);
 
   // Upload workouts recorded offline: at sign-in and whenever the app comes back to the foreground.
   useEffect(() => {
@@ -140,8 +198,9 @@ export default function RootLayout() {
 
   return (
     <I18nextProvider i18n={i18n}>
-      <QueryClientProvider client={queryClient}>
+      <CacheProvider>
         <ClubName />
+        {status === 'signedIn' && <SparePass />}
         <StatusBar style={scheme === 'light' ? 'dark' : 'light'} />
         <Stack
           screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.bg.base } }}
@@ -224,7 +283,7 @@ export default function RootLayout() {
         </Stack>
         <OfflineBanner />
         <ErrorToast />
-      </QueryClientProvider>
+      </CacheProvider>
     </I18nextProvider>
   );
 }

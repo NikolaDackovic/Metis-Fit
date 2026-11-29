@@ -746,7 +746,8 @@
         "manual": "Ručno",
         "override": "Ručno odobrenje",
         "backfill": "Naknadni unos",
-        "self_scan": "Aplikacija (skeniranje)"
+        "self_scan": "Aplikacija (skeniranje)",
+        "offline": "Bez veze"
       },
       "reasons": {
         "TOKEN_EXPIRED": "QR kod je istekao",
@@ -759,7 +760,8 @@
         "OK": "Odobreno",
         "OVERRIDE": "Ručno odobrenje",
         "MEMBER_NOT_LINKED": "Nalog nije povezan",
-        "MEMBERSHIP_PAUSED": "Članarina je pauzirana"
+        "MEMBERSHIP_PAUSED": "Članarina je pauzirana",
+        "OFFLINE_ENTRY": "Ulaz bez veze (članarina nije mogla da se proveri)"
       },
       "title": "Dolasci",
       "subtitle": "Svi pokušaji ulaza, odobreni i odbijeni",
@@ -2311,7 +2313,19 @@
       "next": "Sledeći član",
       "waiting": "Spremno za sledećeg člana",
       "waiting_hint": "Skenirajte QR kod čitačem ili kamerom, ili počnite da kucate ime, telefon ili broj člana.",
-      "member_created": "Član je dodat"
+      "member_created": "Član je dodat",
+      "offline_valid_until": "Članarina važi do {{date}}",
+      "offline_flash": "Bez veze: ulaz je zabeležen na ovom računaru i šalje se čim se veza vrati.",
+      "offline_waiting_one": "{{count}} ulaz zabeležen bez veze čeka slanje.",
+      "offline_waiting_few": "{{count}} ulaza zabeležena bez veze čekaju slanje.",
+      "offline_waiting_other": "{{count}} ulaza zabeleženih bez veze čeka slanje.",
+      "offline_sent_one": "Poslat je {{count}} ulaz zabeležen bez veze.",
+      "offline_sent_few": "Poslata su {{count}} ulaza zabeležena bez veze.",
+      "offline_sent_other": "Poslato je {{count}} ulaza zabeleženih bez veze.",
+      "offline_send": "Pošalji sada",
+      "offline_live_qr": "Nema veze sa serverom, a ovaj QR može da se proveri samo preko servera. Neka član na ekranu QR koda izabere „Recepcija nema vezu? Prikaži rezervni kod“.",
+      "offline_no_key": "Nema veze sa serverom, a ovaj računar još nema ključ za proveru rezervnih kodova (preuzima se kad je stranica recepcije otvorena sa vezom).",
+      "token_invalid": "QR kod nije ispravan."
     },
     "templates": {
       "title": "Šabloni programa",
@@ -2534,7 +2548,10 @@
       "expired": "Kod je istekao.",
       "offline": "Potrebna je internet veza za pristupni kod.",
       "ask_reception": "Obrati se recepciji - rado će pomoći.",
-      "offline_pass": "Nema interneta: ovo je rezervni kod. Važi jednom, do {{time}}. Broj člana: {{number}}"
+      "offline_pass": "Nema interneta: ovo je rezervni kod. Važi jednom, do {{time}}. Broj člana: {{number}}",
+      "spare_chosen": "Rezervni kod za recepciju bez veze. Važi jednom, do {{time}}. Broj člana: {{number}}",
+      "desk_offline": "Recepcija nema vezu? Prikaži rezervni kod",
+      "live_code": "Nazad na obični kod"
     },
     "explore": {
       "title": "Istraži {{club}}",

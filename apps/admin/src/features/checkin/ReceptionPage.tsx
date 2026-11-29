@@ -34,7 +34,16 @@ import { Input } from '@/components/ui/Field';
 import { Card } from '@/components/ui/States';
 import { toast } from '@/components/ui/Toast';
 import { api, ApiError } from '@/lib/api';
-import { useFormat } from '@/lib/format';
+import { clubToday, useFormat } from '@/lib/format';
+import {
+  checkOffline,
+  isUnreachable,
+  recordOfflineEntry,
+  refreshDeskKey,
+  syncOfflineEntries,
+  useOfflineQueueSize,
+} from '@/lib/offline-desk';
+import { CloudOff } from 'lucide-react';
 import { useCan } from '@/lib/me';
 import { RecordPaymentModal } from '../payments/PaymentActions';
 import { AssignMembershipModal } from '../members/AssignMembershipModal';
@@ -176,12 +185,62 @@ export function ReceptionPage() {
     beep(false);
     refocus();
   };
+  // Server or internet down: the spare QR is checked on this computer (lib/offline-desk).
+  const offlineEntry = async (token: string) => {
+    const r = await checkOffline(token, clubToday());
+    if (r.ok) recordOfflineEntry(token, r.pass, TERMINAL);
+    const p = r.pass;
+    if (!p) {
+      setScanError(`admin.reception.${r.ok ? 'offline_flash' : r.reason.toLowerCase()}`);
+      beep(false);
+      refocus();
+      return;
+    }
+    const [firstName = '', ...rest] = p.n.split(' ');
+    setFlash({
+      key: `${p.j}-${Date.now()}`,
+      granted: r.ok,
+      memberId: p.i,
+      photoUrl: null,
+      firstName,
+      lastName: rest.join(' '),
+      memberNumber: p.m,
+      planName: p.p,
+      reasonCode: r.ok ? null : r.reason,
+      offline: true,
+      validUntil: p.u,
+    });
+    setScanError(null);
+    beep(r.ok);
+    refocus();
+  };
   const validate = useMutation({
     mutationFn: (token: string) =>
       api.post<AccessResultDto>('/admin/access/validate', { token, terminalId: TERMINAL }),
     onSuccess: afterAccess,
-    onError: accessError,
+    onError: (e, token) => (isUnreachable(e) ? void offlineEntry(token) : accessError(e)),
   });
+
+  // Keep the key for offline checks, and send entries made offline as soon as possible.
+  const waiting = useOfflineQueueSize();
+  const sendWaiting = useCallback(async () => {
+    const r = await syncOfflineEntries();
+    if (r && r.recorded + r.duplicates > 0) {
+      toast.success(t('admin.reception.offline_sent', { count: r.recorded + r.duplicates }));
+      void qc.invalidateQueries({ queryKey: ['checkin', 'recent'] });
+    }
+  }, [qc, t]);
+  useEffect(() => {
+    void refreshDeskKey();
+    void sendWaiting();
+    const online = () => void sendWaiting();
+    window.addEventListener('online', online);
+    const id = setInterval(() => void sendWaiting(), 60_000);
+    return () => {
+      window.removeEventListener('online', online);
+      clearInterval(id);
+    };
+  }, [sendWaiting]);
   const checkin = useMutation({
     mutationFn: (id: string) =>
       api.post<AccessResultDto>('/admin/access/manual', { memberId: id, terminalId: TERMINAL }),
@@ -243,6 +302,21 @@ export function ReceptionPage() {
           </Button>
         </span>
       </div>
+
+      {waiting > 0 && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center gap-3 rounded-xl border border-status-warning/40 bg-status-warning/10 px-4 py-3"
+        >
+          <CloudOff className="size-5 shrink-0 text-status-warning" aria-hidden />
+          <p className="min-w-0 flex-[1_1_14rem] text-sm">
+            {t('admin.reception.offline_waiting', { count: waiting })}
+          </p>
+          <Button variant="secondary" onClick={() => void sendWaiting()}>
+            {t('admin.reception.offline_send')}
+          </Button>
+        </div>
+      )}
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
         <div className="flex min-w-0 flex-col gap-5">

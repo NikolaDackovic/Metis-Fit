@@ -14,6 +14,8 @@ export const ACCESS_REASON_CODES = [
   'MEMBER_NOT_LINKED',
   'MEMBERSHIP_PAUSED',
   'OVERRIDE',
+  /** Let in by the desk without a connection; the membership could not be checked at that time. */
+  'OFFLINE_ENTRY',
 ] as const;
 export type AccessReasonCode = (typeof ACCESS_REASON_CODES)[number];
 
@@ -52,8 +54,36 @@ export const kioskFeedItemDto = z.object({
 export type KioskFeedItemDto = z.infer<typeof kioskFeedItemDto>;
 
 export const validateAccessBody = z
-  .object({ token: z.string().trim().min(1).max(200), terminalId })
+  .object({ token: z.string().trim().min(1).max(1200), terminalId })
   .strict();
+
+/** Public key for checking spare QR codes without the server (docs/SECURITY.md §5b). */
+export const offlineKeyDto = z.object({ publicKey: z.record(z.string(), z.unknown()), clubId: uuid });
+export type OfflineKeyDto = z.infer<typeof offlineKeyDto>;
+
+/** Entries the desk let in while offline, sent when it is back online. */
+export const offlineSyncBody = z
+  .object({
+    items: z
+      .array(
+        z
+          .object({
+            token: z.string().trim().min(1).max(1200),
+            scannedAt: z.iso.datetime(),
+            terminalId,
+          })
+          .strict(),
+      )
+      .min(1)
+      .max(200),
+  })
+  .strict();
+export const offlineSyncDto = z.object({
+  recorded: z.number(),
+  duplicates: z.number(),
+  invalid: z.number(),
+});
+export type OfflineSyncDto = z.infer<typeof offlineSyncDto>;
 
 export const manualCheckinBody = z.object({ memberId: uuid, terminalId }).strict();
 

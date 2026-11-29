@@ -211,7 +211,10 @@
       "expired": "二维码已过期。",
       "offline": "获取入场码需要联网。",
       "ask_reception": "请联系前台，他们会帮助你。",
-      "offline_pass": "没有网络：这是备用码。仅可使用一次，有效期至 {{time}}。会员编号：{{number}}"
+      "offline_pass": "没有网络：这是备用码。仅可使用一次，有效期至 {{time}}。会员编号：{{number}}",
+      "spare_chosen": "前台断网时使用的备用码。仅可使用一次，有效至 {{time}}。会员号：{{number}}",
+      "desk_offline": "前台断网？显示备用码",
+      "live_code": "返回普通码"
     },
     "link": {
       "cta_title": "关联你的会员",
@@ -2216,7 +2219,8 @@
         "manual": "手动",
         "override": "手动放行",
         "backfill": "补录",
-        "self_scan": "应用（扫码）"
+        "self_scan": "应用（扫码）",
+        "offline": "离线"
       },
       "reasons": {
         "TOKEN_EXPIRED": "二维码已过期",
@@ -2229,7 +2233,8 @@
         "OK": "允许",
         "OVERRIDE": "手动放行",
         "MEMBER_NOT_LINKED": "账号未关联",
-        "MEMBERSHIP_PAUSED": "会员卡已暂停"
+        "MEMBERSHIP_PAUSED": "会员卡已暂停",
+        "OFFLINE_ENTRY": "离线入场（无法核验会籍）"
       },
       "title": "到访",
       "subtitle": "所有入场尝试，包括允许和拒绝",
@@ -3684,7 +3689,15 @@
       "next": "下一位会员",
       "waiting": "准备接待下一位会员",
       "waiting_hint": "用扫描器或摄像头扫描二维码，或开始输入姓名、电话或会员号。",
-      "member_created": "会员已添加"
+      "member_created": "会员已添加",
+      "offline_valid_until": "会籍有效期至 {{date}}",
+      "offline_flash": "离线：入场已保存在这台电脑上，联网后会立即发送。",
+      "offline_waiting_other": "{{count}} 条离线入场记录等待发送。",
+      "offline_sent_other": "已发送 {{count}} 条离线入场记录。",
+      "offline_send": "立即发送",
+      "offline_live_qr": "无法连接服务器，而此二维码只能由服务器核验。请会员在二维码页面选择“前台断网？显示备用码”。",
+      "offline_no_key": "无法连接服务器，且这台电脑还没有核验备用码的密钥（在联网状态下打开前台页面时会保存）。",
+      "token_invalid": "二维码无效。"
     },
     "templates": {
       "title": "训练计划模板",

@@ -384,3 +384,101 @@ describe('attendance reporting', () => {
     expect(dash.body.data.checkinsToday).toBeGreaterThan(0);
   });
 });
+
+describe('spare QR the desk can check without the server (docs/SECURITY.md §5b)', () => {
+  const offlinePass = async (m: TestUser) =>
+    (await h.http.post('/v1/me/access-token/offline').set(m.auth).send()).body.data
+      .token as string;
+  const sync = (items: { token: string; scannedAt: string }[], who = reception) =>
+    h.http
+      .post('/v1/admin/access/offline-sync')
+      .set(who.auth)
+      .send({ items: items.map((i) => ({ ...i, terminalId: 'reception-1' })) });
+
+  it('is signed, carries what the desk shows, and the browser can verify it with the public key', async () => {
+    const m = await member('monthly');
+    const token = await offlinePass(m);
+    expect(token.startsWith('g2.')).toBe(true);
+    const [, body, sig] = token.split('.') as [string, string, string];
+    const payload = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
+    expect(payload).toMatchObject({ i: m.memberId, p: 'monthly' });
+    expect(payload.n.length).toBeGreaterThan(0);
+
+    const key = await h.http.get('/v1/admin/access/offline-key').set(reception.auth);
+    expect(key.status).toBe(200);
+    expect(key.body.data.publicKey).not.toHaveProperty('d'); // never the private part
+    expect(key.body.data.clubId).toBe(payload.c);
+    // Same check the desk does in the browser (WebCrypto ECDSA P-256).
+    const pub = await crypto.subtle.importKey(
+      'jwk',
+      key.body.data.publicKey,
+      { name: 'ECDSA', namedCurve: 'P-256' },
+      false,
+      ['verify'],
+    );
+    const ok = (data: string) =>
+      crypto.subtle.verify(
+        { name: 'ECDSA', hash: 'SHA-256' },
+        pub,
+        Buffer.from(sig, 'base64url'),
+        new TextEncoder().encode(data),
+      );
+    expect(await ok(`g2.${body}`)).toBe(true);
+    // A changed payload (e.g. another name or date) no longer verifies.
+    const forged = Buffer.from(JSON.stringify({ ...payload, u: '2099-01-01' })).toString('base64url');
+    expect(await ok(`g2.${forged}`)).toBe(false);
+
+    // Members cannot read the key endpoint.
+    expect((await h.http.get('/v1/admin/access/offline-key').set(m.auth)).status).toBe(403);
+  });
+
+  it('online it is a normal single-use QR; a forged one is refused', async () => {
+    const m = await member('monthly');
+    const token = await offlinePass(m);
+    const [, body, sig] = token.split('.') as [string, string, string];
+    const p = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
+    const forged = `g2.${Buffer.from(JSON.stringify({ ...p, n: 'Someone Else' })).toString('base64url')}.${sig}`;
+    expect((await scan(forged)).body.data).toMatchObject({ result: 'denied', reasonCode: 'TOKEN_INVALID' });
+    expect((await scan(token)).body.data).toMatchObject({ result: 'granted', member: { id: m.memberId } });
+    expect((await scan(token, reception2, 'reception-2')).body.data.reasonCode).toBe('TOKEN_REUSED');
+  });
+
+  it('entries let in offline are recorded once, at the time of the scan', async () => {
+    const m = await member('single');
+    const token = await offlinePass(m);
+    const at = new Date(Date.now() - 20 * 60_000).toISOString();
+    const res = await sync([{ token, scannedAt: at }]);
+    expect(res.status).toBe(200);
+    expect(res.body.data).toEqual({ recorded: 1, duplicates: 0, invalid: 0 });
+    // Sent again (another desk, or a retry): counted once.
+    expect((await sync([{ token, scannedAt: at }], reception2)).body.data).toEqual({
+      recorded: 0,
+      duplicates: 1,
+      invalid: 0,
+    });
+    const rows = await h.db
+      .selectFrom('attendance_attempts')
+      .selectAll()
+      .where('member_id', '=', m.memberId!)
+      .execute();
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ source: 'offline', result: 'granted', consumed_visit: true });
+    expect(new Date(rows[0]!.occurred_at).toISOString()).toBe(at);
+    // The single visit was used: the same code cannot be used online afterwards.
+    expect((await scan(token)).body.data.result).toBe('denied');
+  });
+
+  it('refuses forged codes, future or too old scans, and scans after the code expired', async () => {
+    const m = await member('monthly');
+    const token = await offlinePass(m);
+    const [, body] = token.split('.') as [string, string];
+    const exp = JSON.parse(Buffer.from(body, 'base64url').toString('utf8')).e as number;
+    const res = await sync([
+      { token: token.slice(0, -2) + 'AA', scannedAt: new Date().toISOString() },
+      { token, scannedAt: new Date(Date.now() + 3_600_000).toISOString() },
+      { token, scannedAt: new Date(Date.now() - 8 * 86_400_000).toISOString() },
+      { token, scannedAt: new Date(exp * 1000 + 3_600_000).toISOString() },
+    ]);
+    expect(res.body.data).toEqual({ recorded: 0, duplicates: 0, invalid: 4 });
+  });
+});

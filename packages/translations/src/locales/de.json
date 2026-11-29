@@ -216,7 +216,10 @@
       "expired": "Der Code ist abgelaufen.",
       "offline": "Für den Zugangscode ist eine Internetverbindung nötig.",
       "ask_reception": "Bitte wende dich an die Rezeption, dort hilft man dir.",
-      "offline_pass": "Kein Internet: das ist dein Ersatzcode. Gilt einmal, bis {{time}}. Mitgliedsnummer: {{number}}"
+      "offline_pass": "Kein Internet: das ist dein Ersatzcode. Gilt einmal, bis {{time}}. Mitgliedsnummer: {{number}}",
+      "spare_chosen": "Ersatzcode für einen Empfang ohne Verbindung. Einmal gültig, bis {{time}}. Mitgliedsnummer: {{number}}",
+      "desk_offline": "Empfang offline? Ersatzcode zeigen",
+      "live_code": "Zurück zum normalen Code"
     },
     "link": {
       "cta_title": "Mitgliedschaft verknüpfen",
@@ -2245,7 +2248,8 @@
         "manual": "Manuell",
         "override": "Manuelle Freigabe",
         "backfill": "Nachtrag",
-        "self_scan": "App (Scan)"
+        "self_scan": "App (Scan)",
+        "offline": "Offline"
       },
       "reasons": {
         "TOKEN_EXPIRED": "QR-Code abgelaufen",
@@ -2258,7 +2262,8 @@
         "OK": "Erlaubt",
         "OVERRIDE": "Manuelle Freigabe",
         "MEMBER_NOT_LINKED": "Konto nicht verknüpft",
-        "MEMBERSHIP_PAUSED": "Mitgliedschaft pausiert"
+        "MEMBERSHIP_PAUSED": "Mitgliedschaft pausiert",
+        "OFFLINE_ENTRY": "Eintritt ohne Verbindung (Mitgliedschaft konnte nicht geprüft werden)"
       },
       "title": "Besuche",
       "subtitle": "Alle Einlassversuche, erlaubt und verweigert",
@@ -3734,7 +3739,17 @@
       "next": "Nächstes Mitglied",
       "waiting": "Bereit für das nächste Mitglied",
       "waiting_hint": "QR-Code mit Scanner oder Kamera scannen oder Name, Telefon oder Nummer eintippen.",
-      "member_created": "Mitglied angelegt"
+      "member_created": "Mitglied angelegt",
+      "offline_valid_until": "Mitgliedschaft gültig bis {{date}}",
+      "offline_flash": "Offline: Der Eintritt ist auf diesem Computer gespeichert und wird gesendet, sobald die Verbindung wieder da ist.",
+      "offline_waiting_one": "{{count}} Eintritt ohne Verbindung wartet auf das Senden.",
+      "offline_waiting_other": "{{count}} Eintritte ohne Verbindung warten auf das Senden.",
+      "offline_sent_one": "{{count}} Eintritt ohne Verbindung wurde gesendet.",
+      "offline_sent_other": "{{count}} Eintritte ohne Verbindung wurden gesendet.",
+      "offline_send": "Jetzt senden",
+      "offline_live_qr": "Keine Verbindung zum Server, und dieser QR kann nur vom Server geprüft werden. Bitten Sie das Mitglied, auf dem QR-Bildschirm „Empfang offline? Ersatzcode zeigen“ zu wählen.",
+      "offline_no_key": "Keine Verbindung zum Server, und dieser Computer hat noch keinen Schlüssel für Ersatzcodes (er wird gespeichert, wenn die Empfangsseite online geöffnet ist).",
+      "token_invalid": "Der QR-Code ist ungültig."
     },
     "templates": {
       "title": "Programmvorlagen",

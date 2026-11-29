@@ -1,4 +1,4 @@
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { createClient, isAuthRetryableFetchError, type SupabaseClient } from '@supabase/supabase-js';
 import { Platform } from 'react-native';
 import { create } from 'zustand';
 import { API_URL, ApiError, configureApi } from './api';
@@ -81,15 +81,36 @@ export async function getAccessToken(): Promise<string | null> {
   return data.session?.access_token ?? null;
 }
 
+/**
+ * Signed in at start-up: a valid session, or a saved one that could not be refreshed only
+ * because there is no internet or the auth server is down (the member must still get in to
+ * train and show the QR code). It is refreshed as soon as the connection is back.
+ */
+async function startSignedIn(): Promise<boolean> {
+  if (AUTH_MODE === 'dev') return Boolean(await secureStorage.getItem(DEV_TOKEN));
+  const { data, error } = await sb().auth.getSession();
+  if (data.session) return true;
+  return Boolean(error && isAuthRetryableFetchError(error) && (await hasSavedSession()));
+}
+
+/** supabase-js keeps the session under sb-<project>-auth-token. */
+async function hasSavedSession(): Promise<boolean> {
+  const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
+  if (!url) return false;
+  const ref = new URL(url).hostname.split('.')[0];
+  return Boolean(await secureStorage.getItem(`sb-${ref}-auth-token`).catch(() => null));
+}
+
 export async function initAuth() {
   configureApi({ getToken: getAccessToken, onUnauthenticated: () => void signOut() });
   if (AUTH_MODE === 'supabase') await consumeAuthRedirect().catch(() => undefined);
-  const token = await getAccessToken();
-  useAuth.getState().set(token ? 'signedIn' : 'signedOut');
+  useAuth.getState().set((await startSignedIn()) ? 'signedIn' : 'signedOut');
   if (AUTH_MODE === 'supabase') {
-    sb().auth.onAuthStateChange((_e, session) =>
-      useAuth.getState().set(session ? 'signedIn' : 'signedOut'),
-    );
+    sb().auth.onAuthStateChange((event, session) => {
+      if (session) useAuth.getState().set('signedIn');
+      // No session at start-up while offline is not a sign-out (see startSignedIn).
+      else if (event === 'SIGNED_OUT') useAuth.getState().set('signedOut');
+    });
   }
 }
 

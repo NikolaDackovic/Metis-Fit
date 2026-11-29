@@ -14,7 +14,11 @@ import {
   normalizeLocaleParam,
   overrideCheckinBody,
   validateAccessBody,
+  offlineKeyDto,
+  offlineSyncBody,
+  offlineSyncDto,
 } from '@grit/validation';
+import { passKeys } from './offline-pass';
 import { withStaffTx } from '../../database/tx';
 import { createAttemptLimiter } from '../../shared/attempt-limiter';
 import { access, defineRoute } from '../../shared/route';
@@ -31,6 +35,33 @@ const tags = ['Access'];
 const localeOf = (header: string | undefined) => normalizeLocaleParam.parse(header?.slice(0, 2));
 
 export const accessRoutes = [
+  defineRoute({
+    method: 'get',
+    path: '/admin/access/offline-key',
+    access: access.can('attendance.checkin'),
+    summary: 'Public key the desk keeps, to check spare QR codes when the server cannot be reached',
+    tags,
+    response: offlineKeyDto,
+    handler: async ({ deps }) => ({
+      data: { publicKey: (await passKeys(deps.db)).publicJwk as Record<string, unknown>, clubId: currentClubId() },
+    }),
+  }),
+  defineRoute({
+    method: 'post',
+    path: '/admin/access/offline-sync',
+    access: access.can('attendance.checkin'),
+    summary: 'Entries the desk let in while offline (spare QR), recorded with the time of the scan',
+    tags,
+    body: offlineSyncBody,
+    response: offlineSyncDto,
+    handler: async ({ body, actor, req, deps }) => ({
+      data: await createAccessService(deps.db, deps.accessTokenSecret).syncOffline(
+        actor!,
+        body.items,
+        localeOf(req.header('accept-language')),
+      ),
+    }),
+  }),
   defineRoute({
     method: 'post',
     path: '/me/access-token',

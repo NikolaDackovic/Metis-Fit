@@ -10,7 +10,9 @@
     "@grit/validation": "workspace:*",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@supabase/supabase-js": "^2.75.0",
+    "@tanstack/query-sync-storage-persister": "5.107.1",
     "@tanstack/react-query": "^5.90.0",
+    "@tanstack/react-query-persist-client": "5.107.1",
     "expo": "~58.0.25",
     "expo-brightness": "~58.0.3",
     "expo-camera": "~58.0.14",
@@ -54,7 +56,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "export:web": "expo export --platform web && node scripts/web-viewport.cjs"
+    "export:web": "expo export --platform web && node scripts/web-viewport.cjs && node scripts/sw-precache.cjs"
   },
   "private": true
 }

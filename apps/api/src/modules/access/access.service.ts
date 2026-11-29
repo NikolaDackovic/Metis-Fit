@@ -10,6 +10,8 @@ import { currentClubId } from '../../shared/club-context';
 import { memberIdFor } from '../classes/bookings.service';
 import { verifyKioskToken } from './kiosk';
 import { issueToken, verifyToken } from './token';
+import { randomUUID } from 'node:crypto';
+import { isPass, passKeys, signPass, verifyPass } from './offline-pass';
 
 /** A repeated scan of the same QR at the same desk within this window returns the first result. */
 const DOUBLE_SCAN_GRACE_MS = 5_000;
@@ -227,7 +229,7 @@ async function recordAttempt(
   input: {
     memberId: string | null;
     jti: string | null;
-    source: 'qr' | 'manual' | 'override' | 'self_scan';
+    source: 'qr' | 'manual' | 'override' | 'self_scan' | 'offline';
     decision: Pick<EntryDecision, 'result' | 'reasonCode' | 'membership' | 'consumedVisit'>;
     terminalId: string;
     actor: Actor;
@@ -274,8 +276,27 @@ export function createAccessService(db: Kysely<DB>, secret: string) {
             [{ reason: decision.reasonCode }],
           );
         }
-        const { token, jti } = issueToken(secret);
         const expiresAt = new Date(Date.now() + ttlSeconds * 1000);
+        // The spare code is signed (g2) so the desk can check it even when the server is down.
+        const { token, jti } =
+          kind === 'offline'
+            ? await (async () => {
+                const id = randomUUID();
+                const m = decision.membership;
+                const token = signPass(await passKeys(db), {
+                  j: id,
+                  i: member.id,
+                  c: currentClubId() ?? '',
+                  m: decision.member.member_number,
+                  n: `${decision.member.first_name} ${decision.member.last_name}`.trim(),
+                  p: m?.plan_name ?? null,
+                  u: m?.end_date ?? null,
+                  r: m?.visits_remaining ?? null,
+                  e: Math.floor(expiresAt.getTime() / 1000),
+                });
+                return { token, jti: id };
+              })()
+            : issueToken(secret);
         // At most one spare offline pass per member: a new one revokes the previous unused one.
         if (kind === 'offline')
           await tx
@@ -310,8 +331,14 @@ export function createAccessService(db: Kysely<DB>, secret: string) {
       terminalId: string,
       locale: string,
     ): Promise<AccessResultDto> {
+      const keys = isPass(token) ? await passKeys(db) : null;
       return withStaffTx(db, async (tx) => {
-        const jti = verifyToken(secret, token);
+        const pass = keys ? verifyPass(keys, token) : null;
+        const jti = keys
+          ? pass && pass.c === currentClubId()
+            ? pass.j
+            : null
+          : verifyToken(secret, token);
         const denyToken = async (reasonCode: AccessReasonCode, memberId: string | null) => {
           const member = memberId
             ? await tx
@@ -399,6 +426,84 @@ export function createAccessService(db: Kysely<DB>, secret: string) {
         });
         return toDto(attempt, decision, decision.member);
       });
+    },
+
+    /**
+     * Entries the desk let in while the system was unreachable (signed spare QR checked on the
+     * desk). Each code counts once; the entry gets the time of the scan. When the membership
+     * still allows it, it is used like a normal entry (visit counted); otherwise it is kept as
+     * OFFLINE_ENTRY so the gym sees who came in.
+     */
+    async syncOffline(
+      actor: Actor,
+      items: { token: string; scannedAt: string; terminalId: string }[],
+      locale: string,
+    ) {
+      const keys = await passKeys(db);
+      const club = currentClubId();
+      let recorded = 0;
+      let duplicates = 0;
+      let invalid = 0;
+      for (const it of items) {
+        const p = verifyPass(keys, it.token);
+        const at = new Date(it.scannedAt);
+        const now = Date.now();
+        // The scan must be before the code expired (5 min of clock difference allowed), not in
+        // the future and not older than a week.
+        if (
+          !p ||
+          p.c !== club ||
+          at.getTime() > p.e * 1000 + 300_000 ||
+          at.getTime() > now + 300_000 ||
+          at.getTime() < now - 7 * 86400_000
+        ) {
+          invalid++;
+          continue;
+        }
+        const ok = await withStaffTx(db, async (tx) => {
+          const used = await tx
+            .selectFrom('attendance_attempts')
+            .select('id')
+            .where('jti', '=', p.j)
+            .where('result', '=', 'granted')
+            .executeTakeFirst();
+          if (used) return false;
+          await tx
+            .updateTable('access_tokens')
+            .set({ consumed_at: at })
+            .where('jti', '=', p.j)
+            .where('consumed_at', 'is', null)
+            .execute();
+          const member = await tx
+            .selectFrom('members')
+            .select('id')
+            .where('id', '=', p.i)
+            .executeTakeFirst();
+          if (!member) return null;
+          const decision = await evaluateEntry(tx, p.i, { locale });
+          const granted = decision.result === 'granted';
+          await tx
+            .insertInto('attendance_attempts')
+            .values({
+              member_id: p.i,
+              jti: p.j,
+              source: 'offline',
+              result: 'granted',
+              reason_code: granted ? decision.reasonCode : 'OFFLINE_ENTRY',
+              membership_id: decision.membership?.id ?? null,
+              consumed_visit: granted && decision.consumedVisit,
+              terminal_id: it.terminalId,
+              performed_by: actor.userId,
+              occurred_at: at,
+            })
+            .execute();
+          return true;
+        });
+        if (ok === null) invalid++;
+        else if (ok) recorded++;
+        else duplicates++;
+      }
+      return { recorded, duplicates, invalid };
     },
 
     /**

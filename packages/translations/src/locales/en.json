@@ -741,7 +741,8 @@
         "manual": "Manual",
         "override": "Manual override",
         "backfill": "Backfill",
-        "self_scan": "App (scan)"
+        "self_scan": "App (scan)",
+        "offline": "Offline"
       },
       "reasons": {
         "TOKEN_EXPIRED": "QR code expired",
@@ -754,7 +755,8 @@
         "OK": "Granted",
         "OVERRIDE": "Manual approval",
         "MEMBER_NOT_LINKED": "Account not linked",
-        "MEMBERSHIP_PAUSED": "Membership is paused"
+        "MEMBERSHIP_PAUSED": "Membership is paused",
+        "OFFLINE_ENTRY": "Entry while offline (membership could not be checked)"
       },
       "title": "Visits",
       "subtitle": "All entry attempts, granted and denied",
@@ -2287,7 +2289,17 @@
       "next": "Next member",
       "waiting": "Ready for the next member",
       "waiting_hint": "Scan the QR code with the reader or camera, or start typing a name, phone or member number.",
-      "member_created": "Member added"
+      "member_created": "Member added",
+      "offline_valid_until": "Membership valid until {{date}}",
+      "offline_flash": "Offline: the entry is saved on this computer and sent as soon as the connection is back.",
+      "offline_waiting_one": "{{count}} entry made offline is waiting to be sent.",
+      "offline_waiting_other": "{{count}} entries made offline are waiting to be sent.",
+      "offline_sent_one": "{{count}} entry made offline was sent.",
+      "offline_sent_other": "{{count}} entries made offline were sent.",
+      "offline_send": "Send now",
+      "offline_live_qr": "No connection to the server, and this QR can only be checked by the server. Ask the member to choose \"Desk offline? Show the spare code\" on the QR screen.",
+      "offline_no_key": "No connection to the server, and this computer does not have the key for spare codes yet (it is saved when the reception page is opened online).",
+      "token_invalid": "The QR code is not valid."
     },
     "templates": {
       "title": "Program templates",
@@ -2502,7 +2514,10 @@
       "expired": "The code has expired.",
       "offline": "An internet connection is required for the access code.",
       "ask_reception": "Please talk to reception - they will help.",
-      "offline_pass": "No internet: this is your spare code. Valid once, until {{time}}. Member number: {{number}}"
+      "offline_pass": "No internet: this is your spare code. Valid once, until {{time}}. Member number: {{number}}",
+      "spare_chosen": "Spare code for a desk without connection. Valid once, until {{time}}. Member number: {{number}}",
+      "desk_offline": "Desk offline? Show the spare code",
+      "live_code": "Back to the regular code"
     },
     "explore": {
       "title": "Explore {{club}}",

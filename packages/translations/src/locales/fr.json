@@ -221,7 +221,10 @@
       "expired": "Le code a expiré.",
       "offline": "Une connexion internet est nécessaire pour le code d’accès.",
       "ask_reception": "Adresse-toi à l’accueil, on t’aidera.",
-      "offline_pass": "Pas d’internet : voici ton code de secours. Valable une fois, jusqu’à {{time}}. Numéro de membre : {{number}}"
+      "offline_pass": "Pas d’internet : voici ton code de secours. Valable une fois, jusqu’à {{time}}. Numéro de membre : {{number}}",
+      "spare_chosen": "Code de secours pour un accueil sans connexion. Valable une fois, jusqu'à {{time}}. Numéro de membre : {{number}}",
+      "desk_offline": "Accueil hors ligne ? Afficher le code de secours",
+      "live_code": "Revenir au code normal"
     },
     "link": {
       "cta_title": "Relie ton abonnement",
@@ -2274,7 +2277,8 @@
         "manual": "Manuelle",
         "override": "Validation manuelle",
         "backfill": "Saisie a posteriori",
-        "self_scan": "Appli (scan)"
+        "self_scan": "Appli (scan)",
+        "offline": "Hors ligne"
       },
       "reasons": {
         "TOKEN_EXPIRED": "QR code expiré",
@@ -2287,7 +2291,8 @@
         "OK": "Autorisée",
         "OVERRIDE": "Validation manuelle",
         "MEMBER_NOT_LINKED": "Compte non relié",
-        "MEMBERSHIP_PAUSED": "Abonnement en pause"
+        "MEMBERSHIP_PAUSED": "Abonnement en pause",
+        "OFFLINE_ENTRY": "Entrée hors ligne (abonnement non vérifiable)"
       },
       "title": "Visites",
       "subtitle": "Toutes les tentatives d’entrée, autorisées et refusées",
@@ -3784,7 +3789,19 @@
       "next": "Membre suivant",
       "waiting": "Prêt pour le membre suivant",
       "waiting_hint": "Scanne le QR avec le lecteur ou la caméra, ou commence à taper un nom, un téléphone ou un numéro.",
-      "member_created": "Membre ajouté"
+      "member_created": "Membre ajouté",
+      "offline_valid_until": "Abonnement valable jusqu'au {{date}}",
+      "offline_flash": "Hors ligne : l'entrée est enregistrée sur cet ordinateur et envoyée dès le retour de la connexion.",
+      "offline_waiting_one": "{{count}} entrée hors ligne attend l'envoi.",
+      "offline_waiting_many": "{{count}} entrées hors ligne attendent l'envoi.",
+      "offline_waiting_other": "{{count}} entrées hors ligne attendent l'envoi.",
+      "offline_sent_one": "{{count}} entrée hors ligne envoyée.",
+      "offline_sent_many": "{{count}} entrées hors ligne envoyées.",
+      "offline_sent_other": "{{count}} entrées hors ligne envoyées.",
+      "offline_send": "Envoyer maintenant",
+      "offline_live_qr": "Pas de connexion au serveur, et ce QR ne peut être vérifié que par le serveur. Demandez au membre de choisir « Accueil hors ligne ? Afficher le code de secours » sur l'écran du QR.",
+      "offline_no_key": "Pas de connexion au serveur, et cet ordinateur n'a pas encore la clé des codes de secours (elle est enregistrée quand la page d'accueil est ouverte en ligne).",
+      "token_invalid": "Le code QR n'est pas valide."
     },
     "templates": {
       "title": "Modèles de programme",

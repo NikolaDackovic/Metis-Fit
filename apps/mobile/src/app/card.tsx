@@ -80,16 +80,19 @@ export default function CardScreen() {
   const expired = Boolean(data) && secondsLeft === 0;
   const qrSize = Math.max(160, Math.min(width - 96, 300));
   const err = token.error instanceof ApiError ? token.error : null;
-  const offline = err?.message === 'errors.network';
+  // No internet, or the system is down (5xx): show the spare code.
+  const offline = err !== null && (err.message === 'errors.network' || err.status >= 500);
   const userId = me.data?.id;
   const [spare, setSpare] = useState<OfflinePass | null>(null);
-  // Online: keep the spare code fresh. Offline: load it to show instead of the live code.
+  // The member chose the spare code although the phone is online (the desk has no connection).
+  const [forced, setForced] = useState(false);
+  // Online: keep the spare code fresh. Offline (or chosen): load it to show instead of the live code.
   useEffect(() => {
     if (!userId) return;
-    if (data) void ensureOfflinePass(userId);
-    if (offline) void showOfflinePass(userId).then(setSpare);
-  }, [userId, Boolean(data), offline]);
-  const showSpare = offline && spare !== null;
+    if (data && !forced) void ensureOfflinePass(userId);
+    if (offline || forced) void showOfflinePass(userId).then(setSpare);
+  }, [userId, Boolean(data), offline, forced]);
+  const showSpare = (offline || forced) && spare !== null;
 
   return (
     <Screen edges={['top', 'bottom']} scroll={false}>
@@ -132,13 +135,13 @@ export default function CardScreen() {
         <View style={[styles.tile, { width: qrSize + 32, minHeight: qrSize + 32 }]}>
           {token.isPending ? (
             <Skeleton height={qrSize} style={{ width: qrSize, backgroundColor: '#E8E8E8' }} />
-          ) : data && !expired ? (
-            <View accessible accessibilityLabel={t('app.qr.a11y')}>
-              <QrCode value={data.token} size={qrSize} />
-            </View>
           ) : showSpare ? (
             <View accessible accessibilityLabel={t('app.qr.a11y')}>
               <QrCode value={spare.token} size={qrSize} />
+            </View>
+          ) : data && !expired ? (
+            <View accessible accessibilityLabel={t('app.qr.a11y')}>
+              <QrCode value={data.token} size={qrSize} />
             </View>
           ) : (
             <View style={[styles.state, { width: qrSize, height: qrSize }]}>
@@ -154,7 +157,7 @@ export default function CardScreen() {
           )}
         </View>
 
-        {data && !expired && (
+        {data && !expired && !showSpare && (
           <View style={styles.timer}>
             <View style={styles.track}>
               <View style={[styles.fill, { width: `${Math.round((secondsLeft / 60) * 100)}%` }]} />
@@ -167,12 +170,22 @@ export default function CardScreen() {
           <View style={styles.spare}>
             <WifiOff size={18} color={color.status.warning} />
             <Text style={[type.bodySm, { flex: 1 }]}>
-              {t('app.qr.offline_pass', {
+              {t(forced && !offline ? 'app.qr.spare_chosen' : 'app.qr.offline_pass', {
                 time: f.time(spare.expiresAt),
                 number: me.data?.member?.memberNumber ?? '',
               })}
             </Text>
           </View>
+        )}
+
+        {/* The desk lost its connection: it can still check the spare code. */}
+        {data && !offline && (
+          <Button
+            label={t(forced ? 'app.qr.live_code' : 'app.qr.desk_offline')}
+            variant="ghost"
+            icon={forced ? RefreshCw : WifiOff}
+            onPress={() => setForced((v) => !v)}
+          />
         )}
 
         {(err || expired) && (

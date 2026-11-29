@@ -68,6 +68,16 @@ kreiranje/izmenu/deaktivaciju člana, dodelu/otkaz/pauzu članarine, svaku uplat
 - Recepcija je na mreži, pa važi isto kao za živi kod: potpis, istek i **atomično jednokratno trošenje**. Novi rezervni kod briše prethodni neiskorišćen, pa član nikad nema više od jednog.
 - Rizik: snimak ekrana rezervnog koda je upotrebljiv jednom, do isteka. Recepcija na skeniranju vidi ime člana; kod koji je prikazan aplikacija zamenjuje čim se vrati internet.
 
+### 5b. Rad bez veze: aplikacija i recepcija (2026-11-29)
+
+- **Aplikacija bez interneta (web, na početnom ekranu telefona):** service worker (`apps/mobile/public/sw.js`) čuva samu aplikaciju (JS, fontovi, ikonice; spisak pravi `scripts/sw-precache.cjs` pri build-u), a slike sa API-ja (`/media/`) čuva kad se jednom prikažu (najviše 200). Podaci koje je član video (članarina, raspored, planovi, vežbe, napredak) čuvaju se na telefonu do 7 dana (`lib/query-cache.ts`, localStorage). Ne čuvaju se živi QR i poruke. Sve se briše pri odjavi i promeni teretane.
+- **Prijava bez veze:** sačuvana sesija važi i kad osvežavanje tokena ne uspe samo zbog mreže ili pada auth servera; odjava je samo prava odjava ili odbijena sesija.
+- **Rezervni QR je potpisan (g2):** `g2.<payload>.<potpis>`. Payload je base64url JSON sa id-jem tokena (jti), članom (id, broj, ime), paketom, datumom važenja članarine, teretanom i istekom. Potpis je ECDSA P-256 / SHA-256 privatnim ključem platforme (`app_secrets.pass_private`, pravi ga server prvi put). Recepcija dobija samo javni ključ (`GET /admin/access/offline-key`, dozvola `attendance.checkin`) i ne može da napravi kod.
+- **Recepcija bez servera:** kad API ne odgovara (nema mreže ili 5xx), stranica Recepcija proverava rezervni kod u pregledaču (WebCrypto): potpis, teretana, istek, datum članarine i da isti kod nije već korišćen na tom računaru. Ulaz se pamti u localStorage tog računara i šalje se čim server odgovori (`POST /admin/access/offline-sync`, svakih 60 s, na povratak mreže ili dugmetom). Na računaru se ne čuva spisak članova.
+- **Upis kasnije:** server ponovo proverava potpis i teretanu; vreme skeniranja mora biti pre isteka koda (5 min tolerancije), ne u budućnosti i ne starije od 7 dana. Svaki kod se upisuje jednom (`source = 'offline'`, vreme skeniranja). Ako članarina i tada dozvoljava ulaz, troši se dolazak kao inače; inače se upisuje kao `OFFLINE_ENTRY`, da vlasnik vidi ko je ušao.
+- **Rizici:** dva računara bez veze ne znaju jedan za drugi, pa isti kod može da prođe na oba (na serveru se upisuje jednom). Snimak ekrana rezervnog koda važi do isteka (12 h, podešavanje `access.offline_pass_hours`); recepcija vidi ime i broj člana. Kod u sebi nosi ime i broj člana (vidi ih ko skenira kod).
+- **Ograničenje:** admin sesija je u sessionStorage, pa stranica recepcije treba da ostane otvorena tokom prekida (ponovno otvaranje traži prijavu, a za nju treba server).
+
 ## 6. Rate limiting
 
 | Ruta                             | Limit                                                    |

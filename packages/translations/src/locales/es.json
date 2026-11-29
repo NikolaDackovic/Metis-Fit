@@ -217,7 +217,10 @@
       "expired": "El código ha caducado.",
       "offline": "Se necesita conexión a internet para el código de acceso.",
       "ask_reception": "Habla con recepción, te ayudarán.",
-      "offline_pass": "Sin internet: este es tu código de reserva. Válido una vez, hasta las {{time}}. Número de socio: {{number}}"
+      "offline_pass": "Sin internet: este es tu código de reserva. Válido una vez, hasta las {{time}}. Número de socio: {{number}}",
+      "spare_chosen": "Código de reserva para una recepción sin conexión. Válido una vez, hasta las {{time}}. Número de socio: {{number}}",
+      "desk_offline": "¿Recepción sin conexión? Mostrar el código de reserva",
+      "live_code": "Volver al código normal"
     },
     "link": {
       "cta_title": "Vincula tu membresía",
@@ -2246,7 +2249,8 @@
         "manual": "Manual",
         "override": "Aprobación manual",
         "backfill": "Registro posterior",
-        "self_scan": "App (escaneo)"
+        "self_scan": "App (escaneo)",
+        "offline": "Sin conexión"
       },
       "reasons": {
         "TOKEN_EXPIRED": "Código QR caducado",
@@ -2259,7 +2263,8 @@
         "OK": "Permitida",
         "OVERRIDE": "Aprobación manual",
         "MEMBER_NOT_LINKED": "Cuenta no vinculada",
-        "MEMBERSHIP_PAUSED": "La membresía está en pausa"
+        "MEMBERSHIP_PAUSED": "La membresía está en pausa",
+        "OFFLINE_ENTRY": "Entrada sin conexión (no se pudo comprobar la membresía)"
       },
       "title": "Visitas",
       "subtitle": "Todos los intentos de entrada, permitidos y denegados",
@@ -3735,7 +3740,19 @@
       "next": "Siguiente socio",
       "waiting": "Listo para el siguiente socio",
       "waiting_hint": "Escanea el QR con el lector o la cámara, o empieza a escribir nombre, teléfono o número.",
-      "member_created": "Socio añadido"
+      "member_created": "Socio añadido",
+      "offline_valid_until": "Membresía válida hasta el {{date}}",
+      "offline_flash": "Sin conexión: la entrada se guarda en este ordenador y se envía en cuanto vuelva la conexión.",
+      "offline_waiting_one": "{{count}} entrada sin conexión espera envío.",
+      "offline_waiting_many": "{{count}} entradas sin conexión esperan envío.",
+      "offline_waiting_other": "{{count}} entradas sin conexión esperan envío.",
+      "offline_sent_one": "Se envió {{count}} entrada sin conexión.",
+      "offline_sent_many": "Se enviaron {{count}} entradas sin conexión.",
+      "offline_sent_other": "Se enviaron {{count}} entradas sin conexión.",
+      "offline_send": "Enviar ahora",
+      "offline_live_qr": "Sin conexión con el servidor, y este QR solo lo puede comprobar el servidor. Pida al socio que elija «¿Recepción sin conexión? Mostrar el código de reserva» en la pantalla del QR.",
+      "offline_no_key": "Sin conexión con el servidor, y este ordenador aún no tiene la clave para los códigos de reserva (se guarda al abrir la página de recepción con conexión).",
+      "token_invalid": "El código QR no es válido."
     },
     "templates": {
       "title": "Plantillas de programa",

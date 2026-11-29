@@ -7,7 +7,7 @@ import type { ColumnType } from 'kysely';
 
 export type AttemptResult = 'denied' | 'granted';
 
-export type AttemptSource = 'backfill' | 'manual' | 'override' | 'qr' | 'self_scan';
+export type AttemptSource = 'backfill' | 'manual' | 'offline' | 'override' | 'qr' | 'self_scan';
 
 export type ConsentType =
   'marketing' | 'photo_use' | 'privacy' | 'progress_share_trainer' | 'terms';

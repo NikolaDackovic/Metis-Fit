@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { MemberAvatar } from '@/components/MemberAvatar';
 import { cn } from '@/components/ui/cn';
 import { api } from '@/lib/api';
-import { clubToday } from '@/lib/format';
+import { clubToday, useFormat } from '@/lib/format';
 
 /** What the big entry screen shows: one scan (desk, camera, or the member's own scan at the door). */
 export interface Flash {
@@ -20,6 +20,9 @@ export interface Flash {
   reasonCode: string | null;
   planName?: string | null;
   selfScan?: boolean;
+  /** Checked on this computer without the server (spare QR); sent when back online. */
+  offline?: boolean;
+  validUntil?: string | null;
 }
 
 const SHOW_MS = 4500;
@@ -84,6 +87,7 @@ export function useSelfScanFlashes(onFlash: (f: Flash) => void) {
  */
 export function EntryFlash({ flash, onClose }: { flash: Flash | null; onClose: () => void }) {
   const { t } = useTranslation();
+  const f = useFormat();
   // A scan from the member's own phone has no photo in it: load it.
   const photo = useQuery({
     queryKey: ['member', flash?.memberId, 'photo'],
@@ -168,6 +172,16 @@ export function EntryFlash({ flash, onClose }: { flash: Flash | null; onClose: (
               {t(`admin.attendance.reasons.${flash.reasonCode}`, {
                 defaultValue: flash.reasonCode,
               })}
+            </p>
+          )}
+          {flash.offline && flash.validUntil && (
+            <p className="text-sm text-text-secondary">
+              {t('admin.reception.offline_valid_until', { date: f.date(flash.validUntil) })}
+            </p>
+          )}
+          {flash.offline && flash.granted && (
+            <p className="rounded-lg bg-status-warning/15 px-3 py-1.5 text-sm font-semibold text-status-warning">
+              {t('admin.reception.offline_flash')}
             </p>
           )}
           {flash.selfScan && (
