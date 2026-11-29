@@ -259,7 +259,8 @@ describe('meal plans: trainer plan > AI > club example', () => {
       .set(m.auth)
       .send(wizard({ goal: 'gain' }));
     const gain = await h.http.get('/v1/me/nutrition').set(m.auth);
-    expect(gain.body.data.meals.summary).toMatch(/mišićne mase/);
+    // Without a plan written by staff, the day comes from the meal library.
+    expect(gain.body.data.meals.summary).toMatch(/Primer dana/);
 
     await h.http
       .post(`/v1/admin/trainers/${trainerId}/clients`)

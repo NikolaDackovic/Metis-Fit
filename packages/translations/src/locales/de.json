@@ -1147,7 +1147,8 @@
       "progress": "Mahlzeiten: {{done}} von {{total}} · {{kcal}} von {{target}} kcal",
       "hint": "Hake ab, was du gegessen hast; die Mahlzeit kommt auch ins Ernährungstagebuch.",
       "ate": "Gegessen",
-      "eaten": "Erledigt"
+      "eaten": "Erledigt",
+      "add_own": "Eigenes Gericht hinzufügen"
     },
     "plan_edit": {
       "title": "Ernährungsplan",
@@ -1267,7 +1268,39 @@
     "legal": {
       "terms": "Nutzungsbedingungen",
       "privacy": "Datenschutzerklärung",
-      "updated": "Zuletzt geändert: {{date}}"
+      "updated": "Zuletzt geändert: {{date}}",
+      "terms_doc": {
+        "intro": "Diese Bedingungen gelten für die Nutzung der App Metis Fit. Mit der Nutzung akzeptierst du sie.",
+        "s1_title": "Was Metis Fit ist",
+        "s1_text": "Die App verbindet Mitglieder mit Studios, die Metis Fit nutzen: Mitgliedschaft, Zutritt, Buchungen, Training, Ernährung und Nachrichten an den Trainer. Die Leistungen des Studios (Mitgliedschaften, Preise, Regeln) erbringt das Studio selbst.",
+        "s2_title": "Dein Konto",
+        "s2_text": "Dein Konto ist persönlich. Schütze dein Passwort und teile deinen Zutritts-QR-Code nicht: Er ändert sich jede Minute und gilt nur für dich. Halte deine Profildaten aktuell.",
+        "s3_title": "Mitgliedschaften und Buchungen",
+        "s3_text": "Preise, Laufzeit, Pausen und Stornoregeln legt das Studio fest; du siehst sie in der App vor dem Kauf oder der Buchung. Nichterscheinen kann Buchungen nach den Regeln des Studios vorübergehend einschränken.",
+        "s4_title": "Gesundheit und Ernährung",
+        "s4_text": "Pläne, Kalorien und Tipps dienen der Information und sind keine ärztliche Beratung. Sprich vor Trainingsbeginn oder einer Ernährungsumstellung, besonders bei Erkrankungen, mit einem Arzt.",
+        "s5_title": "Verhalten",
+        "s5_text": "Missbrauch der App, fremder Konten oder Codes und beleidigende Nachrichten an Trainer und Personal sind nicht erlaubt. Das Studio kann den Zugang bei Regelverstößen einschränken.",
+        "s6_title": "Änderungen und Kontakt",
+        "s6_text": "Wir können diese Bedingungen ändern; größere Änderungen kündigen wir in der App an. Bei Fragen zur Mitgliedschaft wende dich an dein Studio; den Kontakt findest du unter Mehr."
+      },
+      "privacy_doc": {
+        "intro": "Kurz gesagt: Wir speichern nur, was die App zum Funktionieren braucht, verkaufen keine Daten, und du kannst alle deine Daten herunterladen oder löschen.",
+        "s1_title": "Was wir speichern",
+        "s1_text": "Name, E-Mail, Telefon und Profilfoto; Mitgliedschaften, Zahlungen und Besuche; Buchungen und Termine; was du selbst eingibst: Trainings, Ernährung, Messwerte, Gewohnheiten und Nachrichten an den Trainer.",
+        "s2_title": "Wozu",
+        "s2_text": "Damit du ins Studio kommst, Trainings buchst und Fortschritte verfolgst; damit das Studio Mitgliedschaften verwalten kann; und um die Benachrichtigungen zu senden, die du eingeschaltet hast.",
+        "s3_title": "Wer es sieht",
+        "s3_text": "Das Studio sieht, was die Mitgliedschaft braucht (Mitgliedschaft, Besuche, Buchungen). Ein Trainer sieht deinen Fortschritt nur, wenn du es erlaubst. Ernährungstagebuch, Gewohnheiten und Messwerte siehst nur du.",
+        "s4_title": "Wie wir sie schützen",
+        "s4_text": "Die Verbindung zum Server ist verschlüsselt, jedes Studio sieht nur seine eigenen Mitglieder, und Passwörter und geheime Links werden nicht lesbar gespeichert.",
+        "s5_title": "Externe Dienste",
+        "s5_text": "Wenn du einen Barcode scannst oder ein Lebensmittel suchst, das nicht in unserer Liste ist, fragt die App die offene Datenbank Open Food Facts nur nach diesem Barcode oder diesen Wörtern, ohne deine Daten. Push-Benachrichtigungen laufen über Apple- und Google-Dienste.",
+        "s6_title": "Deine Rechte",
+        "s6_text": "Im Profil kannst du alle deine Daten herunterladen und dein Konto löschen. Benachrichtigungen und ihre Kategorien schaltest du selbst ein und aus.",
+        "s7_title": "Wie lange",
+        "s7_text": "Solange du ein Konto hast. Nach dem Löschen werden persönliche Daten gelöscht, außer was das Studio gesetzlich aufbewahren muss (zum Beispiel Rechnungen)."
+      }
     },
     "food_add": {
       "title": "Lebensmittel hinzufügen",

@@ -3,8 +3,9 @@ import { color } from '@/theme';
 
 /**
  * Web only: what phones need for "Add to Home Screen" (the M icon, the name "Metis Fit",
- * full-screen start). The status bar stays opaque ("black"): with "black-translucent" the page
- * would slide under the clock and hide the back arrow. Files live in public/ next to index.html.
+ * full-screen start). The same tags are written into index.html at export (scripts/web-viewport.cjs),
+ * because iPhone reads them only from the page itself; the status bar is translucent over the app's
+ * dark header, and screens keep clear of it with the safe-area padding.
  */
 export function applyWebHead() {
   if (Platform.OS !== 'web' || typeof document === 'undefined') return;
@@ -20,7 +21,7 @@ export function applyWebHead() {
   add('meta', { name: 'apple-mobile-web-app-title', content: 'Metis Fit' });
   add('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' });
   add('meta', { name: 'mobile-web-app-capable', content: 'yes' });
-  add('meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black' });
+  add('meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' });
   add('meta', { name: 'theme-color', content: '#0A0A0A' });
   // Text fields already show their own border; the browser's extra focus ring looked broken.
   if (!document.getElementById('metis-web-css')) {

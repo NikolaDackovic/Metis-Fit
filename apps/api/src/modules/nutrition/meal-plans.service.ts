@@ -17,17 +17,33 @@ import { createNutritionService } from './nutrition.service';
 import type { MealPlanner } from './meal-planner';
 import { assertCanPlan } from './workout-plans.service';
 import { filterMealPlan } from './diet-filter';
+import { buildMealPlan } from './meal-library';
 
 type Goal = NutritionTemplateDto['goal'];
 
-async function template(tx: Tx, goal: Goal, locale: string): Promise<MealPlanContent | null> {
+/**
+ * The club's own example plan for a goal, only when staff have written or edited it (the gym's
+ * choice beats the built-in library). In the member's language, else Serbian.
+ */
+async function editedTemplate(
+  tx: Tx,
+  goal: NutritionTemplateDto['goal'],
+  locale: string,
+): Promise<MealPlanContent | null> {
+  const edited = await tx
+    .selectFrom('nutrition_templates')
+    .select('goal')
+    .where('goal', '=', goal)
+    .where('updated_by', 'is not', null)
+    .executeTakeFirst();
+  if (!edited) return null;
   const rows = await tx
     .selectFrom('nutrition_template_translations')
     .select(['locale', 'content'])
     .where('goal', '=', goal)
     .where('locale', 'in', [locale, 'sr'])
     .execute();
-  const row = rows.find((r) => r.locale === locale) ?? rows.find((r) => r.locale === 'sr');
+  const row = rows.find((x) => x.locale === locale) ?? rows.find((x) => x.locale === 'sr');
   const parsed = row ? mealPlanContent.safeParse(row.content) : null;
   return parsed?.success ? parsed.data : null;
 }
@@ -57,10 +73,27 @@ export function createMealPlanService(db: Kysely<DB>, planner: MealPlanner) {
         const own = await memberPlan(tx, memberId);
         if (own)
           return { latest, meals: own.content, source: 'trainer', trainerName: own.trainerName };
-        if (latest?.meals) return { latest, meals: latest.meals, source: 'ai', trainerName: null };
-        const raw = await template(tx, latest?.input.goal ?? 'maintain', locale);
-        // The club example without options the member does not eat (wizard restrictions).
-        const example = raw ? filterMealPlan(raw, latest?.input.restrictions ?? [], locale) : null;
+        const restrictions = latest?.input.restrictions ?? [];
+        if (latest?.meals)
+          return {
+            latest,
+            meals: filterMealPlan(latest.meals, restrictions, locale),
+            source: 'ai',
+            trainerName: null,
+          };
+        // The gym's own example for this goal (if staff wrote one), else a day built from the meal
+        // library: three options per meal, only what the member eats, portions for their
+        // calories, a new mix each day.
+        const club = await editedTemplate(tx, latest?.input.goal ?? 'maintain', locale);
+        const today = new Date().toISOString().slice(0, 10);
+        const example = club
+          ? filterMealPlan(club, restrictions, locale)
+          : buildMealPlan({
+              kcal: latest?.targets.kcal ?? 2000,
+              restrictions,
+              locale,
+              seed: `${actor.userId}:${today}`,
+            });
         return {
           latest,
           meals: example,

@@ -8,7 +8,15 @@ type FoodMeal = FoodDayDto['entries'][number]['meal'];
 import { ACTIVITY_LEVELS, DIET_RESTRICTIONS, NUTRITION_GOALS } from '@grit/validation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { CircleCheck, Dumbbell, Flame, Scale, Sparkles, TrendingDown } from 'lucide-react-native';
+import {
+  CircleCheck,
+  Dumbbell,
+  Flame,
+  Plus,
+  Scale,
+  Sparkles,
+  TrendingDown,
+} from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, Easing, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -562,6 +570,15 @@ function Meals({ data }: { data: MyNutritionDto }) {
                     </View>
                   );
                 })}
+                {/* Fourth choice: anything else, logged as my own dish for this meal. */}
+                <Pressable
+                  onPress={() => router.push({ pathname: '/food-add', params: { meal: slot } })}
+                  accessibilityRole="button"
+                  style={[styles.addOwn, styles.divider]}
+                >
+                  <Plus size={16} color={color.accent[400]} />
+                  <Text style={styles.addOwnText}>{t('app.plan_day.add_own')}</Text>
+                </Pressable>
               </Card>
             );
           })}
@@ -730,6 +747,8 @@ function Chips<T extends string | number>({
 const styles = StyleSheet.create({
   today: { gap: 4, borderColor: color.accent[500] },
   mealDone: { borderColor: color.status.success },
+  addOwn: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, paddingTop: 10 },
+  addOwnText: { fontFamily: fonts.semibold, fontSize: 14, color: color.accent[400] },
   ate: {
     flexDirection: 'row',
     alignItems: 'center',

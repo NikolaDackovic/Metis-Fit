@@ -144,6 +144,8 @@ export const aiMealPlan = z.object({
   meals: z
     .array(
       z.object({
+        /** Which meal of the day (lets the app add the member's own dish to the right meal). */
+        key: z.enum(['breakfast', 'lunch', 'snack', 'dinner']).optional(),
         name: z.string().max(60),
         time: z.string().max(20),
         options: z

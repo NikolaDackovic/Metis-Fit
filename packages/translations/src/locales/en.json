@@ -3453,7 +3453,8 @@
       "progress": "Meals: {{done}} of {{total}} · {{kcal}} of {{target}} kcal",
       "hint": "Tick what you ate; the meal also goes into your food diary.",
       "ate": "I ate this",
-      "eaten": "Eaten"
+      "eaten": "Eaten",
+      "add_own": "Add my own dish"
     },
     "plan_edit": {
       "title": "Meal plan",
@@ -3600,7 +3601,7 @@
         "s4_title": "How we protect it",
         "s4_text": "The connection to the server is encrypted, each gym sees only its own members, and passwords and secret links are not stored in readable form.",
         "s5_title": "Outside services",
-        "s5_text": "When you scan a food barcode, the app asks the open Open Food Facts database for that barcode only, without your data. Push notifications go through Apple and Google services.",
+        "s5_text": "When you scan a food barcode or search for a food that is not on our list, the app asks the open Open Food Facts database for that barcode or those words only, without your data. Push notifications go through Apple and Google services.",
         "s6_title": "Your rights",
         "s6_text": "In Profile you can download all your data and delete your account. You turn notifications and their categories on and off yourself.",
         "s7_title": "How long",

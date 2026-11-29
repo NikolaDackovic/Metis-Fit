@@ -1170,7 +1170,8 @@
       "progress": "Repas : {{done}} sur {{total}} · {{kcal}} sur {{target}} kcal",
       "hint": "Coche ce que tu as mangé ; le repas va aussi dans ton journal alimentaire.",
       "ate": "J'ai mangé",
-      "eaten": "Mangé"
+      "eaten": "Mangé",
+      "add_own": "Ajouter mon plat"
     },
     "plan_edit": {
       "title": "Plan alimentaire",
@@ -1291,7 +1292,39 @@
     "legal": {
       "terms": "Conditions d’utilisation",
       "privacy": "Politique de confidentialité",
-      "updated": "Dernière mise à jour : {{date}}"
+      "updated": "Dernière mise à jour : {{date}}",
+      "terms_doc": {
+        "intro": "Ces conditions s'appliquent à l'utilisation de l'app Metis Fit. En l'utilisant, tu les acceptes.",
+        "s1_title": "Ce qu'est Metis Fit",
+        "s1_text": "L'app relie les membres aux salles qui utilisent Metis Fit : abonnement, accès, réservations, entraînements, alimentation et messages au coach. Les services de la salle (abonnements, prix, règles) sont fournis par la salle elle-même.",
+        "s2_title": "Ton compte",
+        "s2_text": "Ton compte est personnel. Protège ton mot de passe et ne partage pas ton QR code d'accès : il change chaque minute et n'est valable que pour toi. Garde tes informations de profil à jour.",
+        "s3_title": "Abonnements et réservations",
+        "s3_text": "Les prix, la durée, les pauses et les règles d'annulation sont fixés par la salle ; tu les vois dans l'app avant d'acheter ou de réserver. Les absences peuvent limiter temporairement les réservations selon les règles de la salle.",
+        "s4_title": "Santé et alimentation",
+        "s4_text": "Les plans, calories et conseils sont informatifs et ne constituent pas un avis médical. Avant de commencer l'entraînement ou de changer ton alimentation, surtout en cas de problème de santé, parle à un médecin.",
+        "s5_title": "Comportement",
+        "s5_text": "L'usage abusif de l'app, des comptes ou codes d'autrui et les messages insultants envers les coachs et le personnel sont interdits. La salle peut limiter l'accès en cas d'infraction.",
+        "s6_title": "Modifications et contact",
+        "s6_text": "Nous pouvons modifier ces conditions ; les changements importants sont annoncés dans l'app. Pour toute question sur l'abonnement, contacte ta salle ; le contact est dans Plus."
+      },
+      "privacy_doc": {
+        "intro": "En bref : nous gardons seulement ce dont l'app a besoin pour fonctionner, nous ne vendons pas de données, et tu peux télécharger ou supprimer toutes tes données.",
+        "s1_title": "Ce que nous gardons",
+        "s1_text": "Nom, e-mail, téléphone et photo de profil ; abonnements, paiements et visites ; réservations et séances ; ce que tu saisis toi-même : entraînements, repas, mesures, habitudes et messages au coach.",
+        "s2_title": "Pourquoi",
+        "s2_text": "Pour que tu puisses entrer dans la salle, réserver et suivre tes progrès ; pour que la salle gère les abonnements ; et pour envoyer les notifications que tu as activées.",
+        "s3_title": "Qui le voit",
+        "s3_text": "La salle voit ce dont l'abonnement a besoin (abonnement, visites, réservations). Un coach voit tes progrès seulement si tu l'autorises. Ton journal alimentaire, tes habitudes et tes mesures ne sont visibles que par toi.",
+        "s4_title": "Comment nous les protégeons",
+        "s4_text": "La connexion au serveur est chiffrée, chaque salle ne voit que ses propres membres, et les mots de passe et liens secrets ne sont pas stockés sous forme lisible.",
+        "s5_title": "Services externes",
+        "s5_text": "Quand tu scannes un code-barres ou cherches un aliment absent de notre liste, l'app interroge la base ouverte Open Food Facts uniquement pour ce code ou ces mots, sans tes données. Les notifications passent par les services d'Apple et de Google.",
+        "s6_title": "Tes droits",
+        "s6_text": "Dans Profil, tu peux télécharger toutes tes données et supprimer ton compte. Tu actives et désactives toi-même les notifications et leurs catégories.",
+        "s7_title": "Combien de temps",
+        "s7_text": "Tant que tu as un compte. Après sa suppression, les données personnelles sont effacées, sauf ce que la salle doit conserver par la loi (par exemple les factures)."
+      }
     },
     "food_add": {
       "title": "Ajouter un aliment",

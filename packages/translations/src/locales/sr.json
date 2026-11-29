@@ -3503,7 +3503,8 @@
       "progress": "Obroka: {{done}} od {{total}} · {{kcal}} od {{target}} kcal",
       "hint": "Označi šta si pojeo; obrok se upisuje i u dnevnik ishrane.",
       "ate": "Pojeo/la sam",
-      "eaten": "Pojedeno"
+      "eaten": "Pojedeno",
+      "add_own": "Dodaj svoje jelo"
     },
     "plan_edit": {
       "title": "Plan ishrane",
@@ -3651,7 +3652,7 @@
         "s4_title": "Kako ih štitimo",
         "s4_text": "Veza sa serverom je šifrovana, svaka teretana vidi samo svoje članove, a lozinke i tajni linkovi se ne čuvaju u čitljivom obliku.",
         "s5_title": "Spoljne usluge",
-        "s5_text": "Kada skeniraš bar-kod namirnice, aplikacija pita otvorenu bazu Open Food Facts samo za taj bar-kod, bez tvojih podataka. Push obaveštenja idu preko Apple i Google servisa.",
+        "s5_text": "Kad skeniraš barkod ili tražiš namirnicu koje nema na našem spisku, aplikacija pita otvorenu bazu Open Food Facts samo za taj barkod ili te reči, bez tvojih podataka. Obaveštenja na telefon idu preko Apple i Google servisa.",
         "s6_title": "Tvoja prava",
         "s6_text": "U Profilu možeš da preuzmeš sve svoje podatke i da obrišeš nalog. Obaveštenja i njihove kategorije uključuješ i isključuješ sam/a.",
         "s7_title": "Koliko dugo",

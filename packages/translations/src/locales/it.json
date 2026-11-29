@@ -1148,7 +1148,8 @@
       "progress": "Pasti: {{done}} su {{total}} · {{kcal}} su {{target}} kcal",
       "hint": "Spunta ciò che hai mangiato; il pasto va anche nel diario alimentare.",
       "ate": "L'ho mangiato",
-      "eaten": "Mangiato"
+      "eaten": "Mangiato",
+      "add_own": "Aggiungi un mio piatto"
     },
     "plan_edit": {
       "title": "Piano alimentare",
@@ -1268,7 +1269,39 @@
     "legal": {
       "terms": "Condizioni d’uso",
       "privacy": "Informativa sulla privacy",
-      "updated": "Ultimo aggiornamento: {{date}}"
+      "updated": "Ultimo aggiornamento: {{date}}",
+      "terms_doc": {
+        "intro": "Queste condizioni si applicano all'uso dell'app Metis Fit. Usandola le accetti.",
+        "s1_title": "Cos'è Metis Fit",
+        "s1_text": "L'app collega i soci alle palestre che usano Metis Fit: abbonamento, accesso, prenotazioni, allenamenti, alimentazione e messaggi al trainer. I servizi della palestra (abbonamenti, prezzi, regole) sono forniti dalla palestra stessa.",
+        "s2_title": "Il tuo account",
+        "s2_text": "Il tuo account è personale. Proteggi la password e non condividere il QR di accesso: cambia ogni minuto e vale solo per te. Mantieni aggiornati i dati del profilo.",
+        "s3_title": "Abbonamenti e prenotazioni",
+        "s3_text": "Prezzi, durata, pause e regole di cancellazione sono stabiliti dalla palestra e li vedi nell'app prima di acquistare o prenotare. Le assenze possono limitare temporaneamente le prenotazioni secondo le regole della palestra.",
+        "s4_title": "Salute e alimentazione",
+        "s4_text": "Piani, calorie e consigli sono informativi e non sono un parere medico. Prima di iniziare ad allenarti o cambiare dieta, soprattutto in caso di problemi di salute, parla con un medico.",
+        "s5_title": "Comportamento",
+        "s5_text": "Non è consentito l'uso improprio dell'app, di account o codici altrui, né l'invio di messaggi offensivi a trainer e personale. La palestra può limitare l'accesso in caso di violazioni.",
+        "s6_title": "Modifiche e contatti",
+        "s6_text": "Possiamo modificare queste condizioni; le modifiche importanti sono annunciate nell'app. Per domande sull'abbonamento contatta la tua palestra; il contatto è in Altro."
+      },
+      "privacy_doc": {
+        "intro": "In breve: conserviamo solo ciò che serve all'app per funzionare, non vendiamo dati e puoi scaricare o cancellare tutti i tuoi dati.",
+        "s1_title": "Cosa conserviamo",
+        "s1_text": "Nome, email, telefono e foto profilo; abbonamenti, pagamenti e visite; prenotazioni e sessioni; ciò che inserisci tu: allenamenti, cibo, misure, abitudini e messaggi al trainer.",
+        "s2_title": "Perché",
+        "s2_text": "Per farti entrare in palestra, prenotare gli allenamenti e seguire i progressi; per permettere alla palestra di gestire gli abbonamenti; e per inviarti le notifiche che hai attivato.",
+        "s3_title": "Chi lo vede",
+        "s3_text": "La palestra vede ciò che serve per l'abbonamento (abbonamento, visite, prenotazioni). Un trainer vede i tuoi progressi solo se lo consenti. Diario alimentare, abitudini e misure li vedi solo tu.",
+        "s4_title": "Come li proteggiamo",
+        "s4_text": "La connessione al server è cifrata, ogni palestra vede solo i propri soci e password e link segreti non sono conservati in forma leggibile.",
+        "s5_title": "Servizi esterni",
+        "s5_text": "Quando scansioni un codice a barre o cerchi un alimento che non è nel nostro elenco, l'app interroga il database aperto Open Food Facts solo per quel codice o quelle parole, senza i tuoi dati. Le notifiche passano dai servizi Apple e Google.",
+        "s6_title": "I tuoi diritti",
+        "s6_text": "Nel Profilo puoi scaricare tutti i tuoi dati ed eliminare l'account. Attivi e disattivi tu le notifiche e le loro categorie.",
+        "s7_title": "Per quanto tempo",
+        "s7_text": "Finché hai un account. Dopo l'eliminazione i dati personali vengono cancellati, tranne ciò che la palestra deve conservare per legge (ad esempio le fatture)."
+      }
     },
     "food_add": {
       "title": "Aggiungi alimento",

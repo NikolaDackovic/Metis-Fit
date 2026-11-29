@@ -1148,7 +1148,8 @@
       "progress": "Comidas: {{done}} de {{total}} · {{kcal}} de {{target}} kcal",
       "hint": "Marca lo que comiste; la comida también va a tu diario.",
       "ate": "Lo comí",
-      "eaten": "Comido"
+      "eaten": "Comido",
+      "add_own": "Añadir mi propio plato"
     },
     "plan_edit": {
       "title": "Plan de comidas",
@@ -1268,7 +1269,39 @@
     "legal": {
       "terms": "Condiciones de uso",
       "privacy": "Política de privacidad",
-      "updated": "Última actualización: {{date}}"
+      "updated": "Última actualización: {{date}}",
+      "terms_doc": {
+        "intro": "Estas condiciones se aplican al uso de la app Metis Fit. Al usarla las aceptas.",
+        "s1_title": "Qué es Metis Fit",
+        "s1_text": "La app conecta a los socios con gimnasios que usan Metis Fit: membresía, acceso, reservas, entrenamientos, alimentación y mensajes al entrenador. Los servicios del gimnasio (membresías, precios, normas) los presta el propio gimnasio.",
+        "s2_title": "Tu cuenta",
+        "s2_text": "Tu cuenta es personal. Protege tu contraseña y no compartas tu código QR de acceso: cambia cada minuto y solo es válido para ti. Mantén tus datos de perfil al día.",
+        "s3_title": "Membresías y reservas",
+        "s3_text": "Precios, duración, pausas y normas de cancelación los fija el gimnasio, y los ves en la app antes de comprar o reservar. No presentarse puede limitar temporalmente las reservas según las normas del gimnasio.",
+        "s4_title": "Salud y alimentación",
+        "s4_text": "Los planes, calorías y consejos son informativos y no son consejo médico. Antes de empezar a entrenar o cambiar tu dieta, sobre todo con problemas de salud, consulta a un médico.",
+        "s5_title": "Conducta",
+        "s5_text": "No está permitido el mal uso de la app, de cuentas o códigos ajenos ni los mensajes ofensivos a entrenadores y personal. El gimnasio puede limitar el acceso si se incumplen las normas.",
+        "s6_title": "Cambios y contacto",
+        "s6_text": "Podemos cambiar estas condiciones; los cambios importantes se anuncian en la app. Para dudas sobre la membresía contacta con tu gimnasio; el contacto está en Más."
+      },
+      "privacy_doc": {
+        "intro": "En resumen: guardamos solo lo que la app necesita para funcionar, no vendemos datos y puedes descargar o borrar todos tus datos.",
+        "s1_title": "Qué guardamos",
+        "s1_text": "Nombre, email, teléfono y foto de perfil; membresías, pagos y visitas; reservas y sesiones; lo que introduces tú: entrenamientos, comida, medidas, hábitos y mensajes al entrenador.",
+        "s2_title": "Para qué",
+        "s2_text": "Para que entres al gimnasio, reserves entrenamientos y sigas tu progreso; para que el gimnasio gestione las membresías; y para enviarte las notificaciones que activaste.",
+        "s3_title": "Quién lo ve",
+        "s3_text": "El gimnasio ve lo que necesita la membresía (membresía, visitas, reservas). Un entrenador ve tu progreso solo si lo permites. Tu diario de comidas, hábitos y medidas solo los ves tú.",
+        "s4_title": "Cómo lo protegemos",
+        "s4_text": "La conexión con el servidor está cifrada, cada gimnasio ve solo a sus socios y las contraseñas y enlaces secretos no se guardan de forma legible.",
+        "s5_title": "Servicios externos",
+        "s5_text": "Cuando escaneas un código de barras o buscas un alimento que no está en nuestra lista, la app consulta la base abierta Open Food Facts solo por ese código o esas palabras, sin tus datos. Las notificaciones pasan por los servicios de Apple y Google.",
+        "s6_title": "Tus derechos",
+        "s6_text": "En Perfil puedes descargar todos tus datos y borrar tu cuenta. Tú activas y desactivas las notificaciones y sus categorías.",
+        "s7_title": "Cuánto tiempo",
+        "s7_text": "Mientras tengas cuenta. Al borrarla se eliminan los datos personales, salvo lo que el gimnasio deba conservar por ley (por ejemplo, facturas)."
+      }
     },
     "food_add": {
       "title": "Añadir alimento",

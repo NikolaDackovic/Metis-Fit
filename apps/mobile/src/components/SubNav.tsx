@@ -89,7 +89,7 @@ export function SubNav() {
               accessibilityLabel={t('app.tabs.qr_label')}
               style={({ pressed }) => [styles.qr, pressed && { opacity: 0.85 }]}
             >
-              <QrCode size={26} color={color.onAccent} />
+              <QrCode size={28} color={color.onAccent} />
             </Pressable>
           </View>
         ) : (
@@ -129,15 +129,21 @@ const styles = StyleSheet.create({
   item: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 3 },
   label: { fontFamily: fonts.semibold, fontSize: 10, color: color.text.secondary },
   qrSlot: { flex: 1, alignItems: 'center' },
+  // Same size as the raised QR button of the tab bar, so it never jumps between screens.
   qr: {
-    width: 52,
-    height: 52,
-    marginTop: -18,
-    borderRadius: 26,
+    width: 58,
+    height: 58,
+    marginTop: -20,
+    borderRadius: 29,
     backgroundColor: color.accent[500],
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 4,
     borderColor: color.bg.base,
+    shadowColor: color.accent[500],
+    shadowOpacity: 0.45,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 6,
   },
 });
