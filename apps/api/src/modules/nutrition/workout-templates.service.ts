@@ -1,3 +1,4 @@
+import { appLocale } from '../../shared/content-locale';
 import type { Request } from 'express';
 import { sql, type Kysely } from 'kysely';
 import type { DB } from '@grit/database';
@@ -39,7 +40,7 @@ async function withNames(tx: Tx, days: Days, locale: string): Promise<WorkoutTem
     const rows = await sql<{ id: string; name: string; tracking: string }>`
       select e.id, coalesce(tl.name, ts.name, e.key) as name, e.tracking::text as tracking
       from public.exercises e
-      left join public.exercise_translations tl on tl.exercise_id = e.id and tl.locale = ${locale}
+      left join public.exercise_translations tl on tl.exercise_id = e.id and tl.locale = ${appLocale(locale)}
       left join public.exercise_translations ts on ts.exercise_id = e.id and ts.locale = 'sr'
       where e.id = any(${ids}::uuid[])`
       .execute(tx)

@@ -1,3 +1,4 @@
+import { appLocale } from '../../shared/content-locale';
 import type { Request } from 'express';
 import { sql, type Kysely } from 'kysely';
 import type { DB } from '@grit/database';
@@ -30,7 +31,7 @@ async function plans(tx: Tx, memberId: string, locale: string, onlyActive: boole
                 'restS', i.rest_s, 'note', i.note) order by i.position)
               from public.workout_plan_items i
               join public.exercises e on e.id = i.exercise_id
-              left join public.exercise_translations et on et.exercise_id = e.id and et.locale = ${locale}
+              left join public.exercise_translations et on et.exercise_id = e.id and et.locale = ${appLocale(locale)}
               left join public.exercise_translations ets on ets.exercise_id = e.id and ets.locale = 'sr'
               where i.day_id = d.id), '[]'::json)) order by d.position)
             from public.workout_plan_days d where d.plan_id = p.id) as days

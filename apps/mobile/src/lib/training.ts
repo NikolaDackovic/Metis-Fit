@@ -21,11 +21,15 @@ export function useLibrary() {
   useEffect(() => {
     if (q.data) useWorkout.getState().setLibrary(q.data, i18n.language);
   }, [q.data, i18n.language]);
-  const data = q.data ?? (cached.length ? cached : undefined);
+  // The saved list only in its own language, or (any language) when the server cannot be reached.
+  const useCached =
+    cached.length > 0 &&
+    (cachedLocale === i18n.language || q.isError || q.fetchStatus === 'paused');
+  const data = q.data ?? (useCached ? cached : undefined);
   return {
     data,
     byId: new Map((data ?? []).map((e) => [e.id, e])),
-    isPending: q.isPending && !cached.length,
+    isPending: q.isPending && !useCached,
     offline: !q.data && Boolean(cached.length),
     stale: !q.data && cachedLocale !== i18n.language,
   };

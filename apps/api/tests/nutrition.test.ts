@@ -221,6 +221,15 @@ describe('trainer workout plans', () => {
     const mine = await h.http.get('/v1/me/workout-plans').set(m.auth);
     expect(mine.body.data).toHaveLength(1);
 
+    // Exercise names come in the app's language even when the gym does not write that language
+    // (the plan title stays in the gym's language).
+    const de = (await h.http.get('/v1/public/exercises?locale=de')).body.data as ExerciseDto[];
+    const squatDe = de.find((e) => e.key === 'back_squat')!.name;
+    expect(squatDe).not.toBe(squat.name);
+    const mineDe = await h.http.get('/v1/me/workout-plans?locale=de').set(m.auth);
+    expect(mineDe.body.data[0].days[0].items[0].exerciseName).toBe(squatDe);
+    expect(mineDe.body.data[0].title).toBe(body.title);
+
     const off = await h.http
       .put(`/v1/admin/workout-plans/${p.id}`)
       .set(manager.auth)

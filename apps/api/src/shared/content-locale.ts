@@ -2,6 +2,14 @@ import type { Kysely } from 'kysely';
 import type { DB } from '@grit/database';
 import type { ContentLang } from '@grit/validation';
 import { contentLocalesOf } from '../modules/club/club.service';
+import { clubContext } from './club-context';
+
+/**
+ * The language the app asked for in this request, before it was narrowed to the gym's content
+ * languages. Platform texts written in every language (exercise and muscle names) use this one,
+ * so a German member sees German exercise names inside a plan the gym wrote in Serbian.
+ */
+export const appLocale = (fallback: string): string => clubContext.getStore()?.appLocale ?? fallback;
 
 /**
  * A gym writes its own texts (plans, classes, services, café...) in the languages it chose.

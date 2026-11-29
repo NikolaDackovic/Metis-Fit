@@ -8,7 +8,7 @@ import { AppError } from './errors';
  * (club id or slug), otherwise the default club. Every database transaction copies it into
  * `app.club_id`, which `public.current_club_id()` and the club-isolation policies read.
  */
-export const clubContext = new AsyncLocalStorage<{ clubId: string }>();
+export const clubContext = new AsyncLocalStorage<{ clubId: string; appLocale?: string }>();
 
 export const currentClubId = (): string | null => clubContext.getStore()?.clubId ?? null;
 
