@@ -436,7 +436,9 @@
       "reps_a11y": "Ripetizioni, serie {{n}}",
       "time_a11y": "Tempo, serie {{n}}",
       "distance_a11y": "Distanza in metri, serie {{n}}",
-      "done_a11y": "Serie {{n}} fatta"
+      "done_a11y": "Serie {{n}} fatta",
+      "less_weight": "Meno peso, serie {{n}}",
+      "more_weight": "Più peso, serie {{n}}"
     },
     "exercises": {
       "title": "Esercizi",
@@ -625,10 +627,16 @@
       "focus": {
         "full_body": "Total body",
         "upper": "Parte superiore",
-        "lower": "Gambe",
+        "lower": "Parte inferiore",
         "push": "Spinta (petto, spalle)",
         "pull": "Trazione (schiena, bicipiti)",
-        "conditioning": "Condizionamento"
+        "conditioning": "Condizionamento",
+        "chest": "Petto",
+        "back": "Schiena",
+        "legs": "Gambe",
+        "shoulders": "Spalle",
+        "arms": "Braccia",
+        "core": "Addome e core"
       },
       "level": {
         "beginner": "Principiante",
@@ -636,7 +644,13 @@
         "advanced": "Avanzato"
       },
       "tune": "Personalizza (focus, livello, tempo)",
-      "tune_done": "Fatto"
+      "tune_done": "Fatto",
+      "what": "Cosa alleni oggi?",
+      "how_long": "Quanto tempo hai?",
+      "level_label": "Esperienza",
+      "safety_beginner": "I carichi sono leggeri di proposito. La prima serie fa da riscaldamento. Se a fine serie ti avanzano 3 o più ripetizioni, aggiungi 2,5 kg la prossima volta. Se perdi la tecnica o senti dolore, alleggerisci e chiedi a un trainer.",
+      "safety": "I carichi vengono dai tuoi allenamenti passati. Regolali con + e -.",
+      "complete_profile": "Aggiungi sesso, data di nascita, esperienza e peso per carichi più precisi."
     },
     "food": {
       "title": "Diario alimentare",

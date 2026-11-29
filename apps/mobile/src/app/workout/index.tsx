@@ -1,7 +1,7 @@
 import type { ExerciseDto } from '@grit/validation';
 import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { Check, ChevronDown, Plus, Trash2, X } from 'lucide-react-native';
+import { Check, ChevronDown, Minus, Plus, Trash2, X } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -197,7 +197,7 @@ function ExerciseBlock({
       </View>
       <View style={[styles.row, styles.headRow]}>
         <Text style={[styles.head, { width: 28 }]}>#</Text>
-        {usesWeight(tracking) && <Text style={[styles.head, { flex: 1 }]}>kg</Text>}
+        {usesWeight(tracking) && <Text style={[styles.head, { flex: 1.9 }]}>kg</Text>}
         {usesReps(tracking) && (
           <Text style={[styles.head, { flex: 1 }]}>{t('app.workout.reps')}</Text>
         )}
@@ -243,11 +243,32 @@ function SetRow({
         <Text style={styles.index}>{index + 1}</Text>
       </Pressable>
       {usesWeight(tracking) && (
-        <NumField
-          value={s.weightKg != null ? String(s.weightKg) : ''}
-          label={t('app.workout.weight_a11y', { n: index + 1 })}
-          onChange={(v) => update(s.id, { weightKg: parseDecimal(v) })}
-        />
+        // - and + change the weight by one plate step (2.5 kg; 1 kg under 10 kg).
+        <View style={styles.weightCell}>
+          <Pressable
+            onPress={() => update(s.id, { weightKg: stepWeight(s.weightKg, -1) })}
+            accessibilityRole="button"
+            accessibilityLabel={t('app.workout.less_weight', { n: index + 1 })}
+            hitSlop={4}
+            style={styles.step}
+          >
+            <Minus size={16} color={color.text.secondary} />
+          </Pressable>
+          <NumField
+            value={s.weightKg != null ? String(s.weightKg) : ''}
+            label={t('app.workout.weight_a11y', { n: index + 1 })}
+            onChange={(v) => update(s.id, { weightKg: parseDecimal(v) })}
+          />
+          <Pressable
+            onPress={() => update(s.id, { weightKg: stepWeight(s.weightKg, 1) })}
+            accessibilityRole="button"
+            accessibilityLabel={t('app.workout.more_weight', { n: index + 1 })}
+            hitSlop={4}
+            style={styles.step}
+          >
+            <Plus size={16} color={color.accent[400]} />
+          </Pressable>
+        </View>
       )}
       {usesReps(tracking) && (
         <NumField
@@ -285,6 +306,13 @@ function SetRow({
       </Pressable>
     </View>
   );
+}
+
+/** One step up or down: 2.5 kg plates, 1 kg below 10 kg; never below zero. */
+function stepWeight(kg: number | null | undefined, dir: 1 | -1): number {
+  const now = kg ?? 0;
+  const step = now < 10 || (dir === -1 && now <= 10) ? 1 : 2.5;
+  return Math.max(0, Math.round((now + dir * step) * 10) / 10);
 }
 
 /** Keeps the raw text while typing ("82," or "1:3") and reports it upward. */
@@ -362,6 +390,22 @@ const styles = StyleSheet.create({
   },
   finishText: { fontFamily: fonts.bold, fontSize: 14, color: color.onAccent },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  weightCell: {
+    flex: 1.9,
+    flexBasis: 0,
+    minWidth: 0,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  step: {
+    width: 30,
+    height: 44,
+    borderRadius: radius.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: color.bg.surface2,
+  },
   headRow: { paddingTop: 4 },
   head: {
     fontFamily: fonts.semibold,

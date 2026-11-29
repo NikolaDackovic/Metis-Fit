@@ -2694,7 +2694,9 @@
       "reps_a11y": "Ponavljanja, serija {{n}}",
       "time_a11y": "Vreme, serija {{n}}",
       "distance_a11y": "Distanca u metrima, serija {{n}}",
-      "done_a11y": "Serija {{n}} završena"
+      "done_a11y": "Serija {{n}} završena",
+      "less_weight": "Manje kilograma, serija {{n}}",
+      "more_weight": "Više kilograma, serija {{n}}"
     },
     "exercises": {
       "title": "Vežbe",
@@ -2910,10 +2912,16 @@
       "focus": {
         "full_body": "Celo telo",
         "upper": "Gornji deo",
-        "lower": "Noge",
+        "lower": "Donji deo",
         "push": "Guranje (grudi, ramena)",
         "pull": "Vučenje (leđa, biceps)",
-        "conditioning": "Kondicija"
+        "conditioning": "Kondicija",
+        "chest": "Grudi",
+        "back": "Leđa",
+        "legs": "Noge",
+        "shoulders": "Ramena",
+        "arms": "Ruke",
+        "core": "Stomak i core"
       },
       "level": {
         "beginner": "Početnik",
@@ -2921,7 +2929,13 @@
         "advanced": "Napredni"
       },
       "tune": "Prilagodi (fokus, nivo, vreme)",
-      "tune_done": "Gotovo"
+      "tune_done": "Gotovo",
+      "what": "Šta danas treniraš?",
+      "how_long": "Koliko vremena imaš?",
+      "level_label": "Iskustvo",
+      "safety_beginner": "Kilaže su namerno lakše. Prvu seriju radi kao zagrevanje. Ako na kraju serije možeš još 3 ili više ponavljanja, sledeći put dodaj 2,5 kg. Ako gubiš tehniku ili nešto boli, smanji težinu i pitaj trenera.",
+      "safety": "Kilaže su iz tvojih prošlih treninga. Prilagodi ih sa + i - dok treniraš.",
+      "complete_profile": "Upiši pol, datum rođenja, iskustvo i težinu (Napredak, merenje) za preciznije kilaže."
     },
     "food": {
       "title": "Dnevnik ishrane",

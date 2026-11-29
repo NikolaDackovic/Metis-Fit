@@ -436,7 +436,9 @@
       "reps_a11y": "Repeticiones, serie {{n}}",
       "time_a11y": "Tiempo, serie {{n}}",
       "distance_a11y": "Distancia en metros, serie {{n}}",
-      "done_a11y": "Serie {{n}} hecha"
+      "done_a11y": "Serie {{n}} hecha",
+      "less_weight": "Menos peso, serie {{n}}",
+      "more_weight": "Más peso, serie {{n}}"
     },
     "exercises": {
       "title": "Ejercicios",
@@ -625,10 +627,16 @@
       "focus": {
         "full_body": "Cuerpo completo",
         "upper": "Tren superior",
-        "lower": "Piernas",
+        "lower": "Tren inferior",
         "push": "Empuje (pecho, hombros)",
         "pull": "Tirón (espalda, bíceps)",
-        "conditioning": "Acondicionamiento"
+        "conditioning": "Acondicionamiento",
+        "chest": "Pecho",
+        "back": "Espalda",
+        "legs": "Piernas",
+        "shoulders": "Hombros",
+        "arms": "Brazos",
+        "core": "Abdomen y core"
       },
       "level": {
         "beginner": "Principiante",
@@ -636,7 +644,13 @@
         "advanced": "Avanzado"
       },
       "tune": "Ajustar (enfoque, nivel, tiempo)",
-      "tune_done": "Listo"
+      "tune_done": "Listo",
+      "what": "¿Qué entrenas hoy?",
+      "how_long": "¿Cuánto tiempo tienes?",
+      "level_label": "Experiencia",
+      "safety_beginner": "Los pesos son ligeros a propósito. Usa la primera serie como calentamiento. Si al final te sobran 3 o más repeticiones, sube 2,5 kg la próxima vez. Si pierdes la técnica o algo duele, baja el peso y pregunta a un entrenador.",
+      "safety": "Los pesos salen de tus entrenamientos anteriores. Ajústalos con + y -.",
+      "complete_profile": "Añade sexo, fecha de nacimiento, experiencia y peso para pesos más precisos."
     },
     "food": {
       "title": "Diario de comidas",

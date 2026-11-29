@@ -435,7 +435,9 @@
       "reps_a11y": "Wiederholungen, Satz {{n}}",
       "time_a11y": "Zeit, Satz {{n}}",
       "distance_a11y": "Strecke in Metern, Satz {{n}}",
-      "done_a11y": "Satz {{n}} erledigt"
+      "done_a11y": "Satz {{n}} erledigt",
+      "less_weight": "Weniger Gewicht, Satz {{n}}",
+      "more_weight": "Mehr Gewicht, Satz {{n}}"
     },
     "exercises": {
       "title": "Übungen",
@@ -624,10 +626,16 @@
       "focus": {
         "full_body": "Ganzkörper",
         "upper": "Oberkörper",
-        "lower": "Beine",
+        "lower": "Unterkörper",
         "push": "Drücken (Brust, Schultern)",
         "pull": "Ziehen (Rücken, Bizeps)",
-        "conditioning": "Kondition"
+        "conditioning": "Kondition",
+        "chest": "Brust",
+        "back": "Rücken",
+        "legs": "Beine",
+        "shoulders": "Schultern",
+        "arms": "Arme",
+        "core": "Bauch und Core"
       },
       "level": {
         "beginner": "Anfänger",
@@ -635,7 +643,13 @@
         "advanced": "Profi"
       },
       "tune": "Anpassen (Fokus, Niveau, Zeit)",
-      "tune_done": "Fertig"
+      "tune_done": "Fertig",
+      "what": "Was trainierst du heute?",
+      "how_long": "Wie viel Zeit hast du?",
+      "level_label": "Erfahrung",
+      "safety_beginner": "Die Gewichte sind bewusst leicht. Nutze den ersten Satz zum Aufwärmen. Schaffst du am Ende 3 oder mehr Wiederholungen extra, nimm nächstes Mal 2,5 kg mehr. Leidet die Technik oder tut etwas weh, nimm weniger und frag einen Trainer.",
+      "safety": "Die Gewichte stammen aus deinen letzten Trainings. Passe sie mit + und - an.",
+      "complete_profile": "Gib Geschlecht, Geburtsdatum, Erfahrung und Gewicht an, damit die Gewichte genauer werden."
     },
     "food": {
       "title": "Ernährungstagebuch",

@@ -421,7 +421,9 @@
       "reps_a11y": "次数，第 {{n}} 组",
       "time_a11y": "时间，第 {{n}} 组",
       "distance_a11y": "距离（米），第 {{n}} 组",
-      "done_a11y": "第 {{n}} 组已完成"
+      "done_a11y": "第 {{n}} 组已完成",
+      "less_weight": "减重，第 {{n}} 组",
+      "more_weight": "加重，第 {{n}} 组"
     },
     "exercises": {
       "title": "动作",
@@ -609,10 +611,16 @@
       "focus": {
         "full_body": "全身",
         "upper": "上肢",
-        "lower": "腿部",
+        "lower": "下肢",
         "push": "推（胸、肩）",
         "pull": "拉（背、二头肌）",
-        "conditioning": "体能"
+        "conditioning": "体能",
+        "chest": "胸部",
+        "back": "背部",
+        "legs": "腿部",
+        "shoulders": "肩部",
+        "arms": "手臂",
+        "core": "腹部与核心"
       },
       "level": {
         "beginner": "初级",
@@ -620,7 +628,13 @@
         "advanced": "高级"
       },
       "tune": "调整（重点、水平、时长）",
-      "tune_done": "完成"
+      "tune_done": "完成",
+      "what": "今天练什么？",
+      "how_long": "你有多少时间？",
+      "level_label": "经验",
+      "safety_beginner": "重量特意偏轻。第一组当作热身。如果一组结束时还能多做 3 次以上，下次加 2.5 公斤。动作变形或疼痛时请减重并咨询教练。",
+      "safety": "重量来自你以往的训练，可用 + 和 - 调整。",
+      "complete_profile": "填写性别、出生日期、经验和体重，重量会更准确。"
     },
     "food": {
       "title": "饮食日记",

@@ -449,7 +449,9 @@
       "reps_a11y": "Répétitions, série {{n}}",
       "time_a11y": "Temps, série {{n}}",
       "distance_a11y": "Distance en mètres, série {{n}}",
-      "done_a11y": "Série {{n}} terminée"
+      "done_a11y": "Série {{n}} terminée",
+      "less_weight": "Moins de charge, série {{n}}",
+      "more_weight": "Plus de charge, série {{n}}"
     },
     "exercises": {
       "title": "Exercices",
@@ -639,10 +641,16 @@
       "focus": {
         "full_body": "Corps entier",
         "upper": "Haut du corps",
-        "lower": "Jambes",
+        "lower": "Bas du corps",
         "push": "Poussée (pectoraux, épaules)",
         "pull": "Tirage (dos, biceps)",
-        "conditioning": "Conditionnement"
+        "conditioning": "Conditionnement",
+        "chest": "Pectoraux",
+        "back": "Dos",
+        "legs": "Jambes",
+        "shoulders": "Épaules",
+        "arms": "Bras",
+        "core": "Abdos et gainage"
       },
       "level": {
         "beginner": "Débutant",
@@ -650,7 +658,13 @@
         "advanced": "Avancé"
       },
       "tune": "Ajuster (objectif, niveau, durée)",
-      "tune_done": "Terminé"
+      "tune_done": "Terminé",
+      "what": "Que travailles-tu aujourd'hui ?",
+      "how_long": "Combien de temps as-tu ?",
+      "level_label": "Expérience",
+      "safety_beginner": "Les charges sont volontairement légères. Fais la première série en échauffement. S'il te reste 3 répétitions ou plus en fin de série, ajoute 2,5 kg la prochaine fois. Si la technique se dégrade ou si tu as mal, allège et demande à un coach.",
+      "safety": "Les charges viennent de tes séances passées. Ajuste-les avec + et -.",
+      "complete_profile": "Ajoute sexe, date de naissance, expérience et poids pour des charges plus précises."
     },
     "food": {
       "title": "Journal alimentaire",

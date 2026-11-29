@@ -20,7 +20,15 @@ interface WorkoutState {
 
   start(): void;
   /** Starts (or extends) the workout with a plan day: its exercises and the planned number of sets. */
-  startFromPlan(items: Array<{ exerciseId: string; sets: number | null }>): void;
+  startFromPlan(
+    items: Array<{
+      exerciseId: string;
+      sets: number | null;
+      /** Filled into every set (suggested start; the member changes it). */
+      weightKg?: number | null;
+      reps?: number | null;
+    }>,
+  ): void;
   addExercise(exerciseId: string): void;
   removeExercise(exerciseId: string): void;
   addSet(exerciseId: string): void;
@@ -51,6 +59,15 @@ export const useWorkout = create<WorkoutState>()(
         for (const it of items) {
           if (get().active?.exerciseIds.includes(it.exerciseId)) continue;
           get().addExercise(it.exerciseId);
+          // The first set carries the suggestion; addSet copies it into the following sets.
+          if (it.weightKg != null || it.reps != null) {
+            const first = get().active?.sets.find((x) => x.exerciseId === it.exerciseId);
+            if (first)
+              get().updateSet(first.id, {
+                ...(it.weightKg != null && { weightKg: it.weightKg }),
+                ...(it.reps != null && { reps: it.reps }),
+              });
+          }
           for (let i = 1; i < Math.min(it.sets ?? 1, 10); i += 1) get().addSet(it.exerciseId);
         }
       },
