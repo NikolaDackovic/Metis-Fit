@@ -42,6 +42,7 @@ import { PaymentsPage } from '@/features/payments/PaymentsPage';
 import { LoansPage } from '@/features/loans/LoansPage';
 import { PlansPage } from '@/features/plans/PlansPage';
 import { AppLayout } from '@/layouts/AppLayout';
+import { PlatformLayout } from '@/layouts/PlatformLayout';
 import { AuthGate } from '@/layouts/AuthGate';
 import { RequirePermission } from '@/layouts/RequirePermission';
 import { HomeRedirect } from './HomeRedirect';
@@ -67,6 +68,11 @@ const router = createBrowserRouter([
             <KioskPage />
           </RequirePermission>
         ),
+      },
+      // Metis Fit platform: a separate screen, not inside any gym's admin.
+      {
+        element: <PlatformLayout />,
+        children: [{ path: 'platform', element: <PlatformPage /> }],
       },
       {
         element: <AppLayout />,
@@ -275,7 +281,6 @@ const router = createBrowserRouter([
             ),
           },
           { path: 'open-gym', element: <OpenGymPage /> },
-          { path: 'platform', element: <PlatformPage /> },
           {
             path: 'shifts',
             element: (

@@ -2142,7 +2142,10 @@
         "member": "App",
         "admin": "Admin"
       },
-      "only_you": "Only you see this, as the Metis Fit platform owner. Gym owners and staff (GRIT too) never see this page and cannot suspend any gym."
+      "only_you": "Only you see this, as the Metis Fit platform owner. Gym owners and staff (GRIT too) never see this page and cannot suspend any gym.",
+      "open": "Metis Fit platform",
+      "back": "Back to the gym admin",
+      "back_short": "Back"
     },
     "busy": {
       "title": "Gym occupancy",

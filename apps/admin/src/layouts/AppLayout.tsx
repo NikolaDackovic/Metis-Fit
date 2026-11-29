@@ -335,14 +335,6 @@ const NAV: Array<{
     icon: ShieldCheck,
     permission: 'staff.manage',
   },
-  // Metis Fit itself (all gyms): only the platform owner sees this group; gyms never do.
-  {
-    to: '/platform',
-    group: 'platform',
-    label: 'admin.nav.platform',
-    icon: Globe,
-    permission: 'platform',
-  },
 ];
 
 /**
@@ -599,7 +591,7 @@ function PhoneMenu({
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
         <div className="-mx-3">
-          <ClubSwitcher />
+          <ClubSwitcher inMenu />
         </div>
         {items.map(({ to, group, label, icon: Icon }, i) => (
           <Fragment key={to}>

@@ -1958,7 +1958,7 @@
         "cafe": "Café",
         "business": "Negocio",
         "team": "Equipo",
-        "platform": "Metis Fit platform"
+        "platform": "Plataforma Metis Fit"
       },
       "alerts": "Alertas",
       "announcements": "Anuncios",
@@ -1983,7 +1983,8 @@
       "ratings": "Valoraciones",
       "reception": "Recepción",
       "templates": "Plantillas de programa",
-      "more": "Más"
+      "more": "Más",
+      "loans": "Préstamos y pendientes"
     },
     "payments": {
       "fiscal_notice": "Registro interno: no es un recibo fiscal. El recibo fiscal se emite en caja.",
@@ -2227,8 +2228,8 @@
       "manual_hint": "Para socios sin teléfono o internet. Se aplican las mismas reglas que con QR.",
       "recent": "Hoy en la puerta",
       "no_recent": "Aún no hay intentos de entrada hoy.",
-      "self_scan": "Scanned at the door with their phone",
-      "tap_close": "Tap anywhere or press Esc to close"
+      "self_scan": "Escaneó en la entrada con su teléfono",
+      "tap_close": "Toca en cualquier sitio o pulsa Esc para cerrar"
     },
     "attendance": {
       "empty": "Aún no hay visitas registradas.",
@@ -3405,7 +3406,8 @@
         "shifts_manage": "Planifica el horario semanal, ausencias y días cerrados",
         "shifts_view": "Ve todo el horario de turnos",
         "shifts_own": "Ve sus turnos y ficha la entrada y salida",
-        "payroll_read": "Ve horas, tarifas y pagos, corrige fichajes"
+        "payroll_read": "Ve horas, tarifas y pagos, corrige fichajes",
+        "loans_manage": "Presta artículos a socios, marca devoluciones y ve pedidos sin pagar"
       }
     },
     "audit": {
@@ -3588,7 +3590,10 @@
         "member": "App",
         "admin": "Admin"
       },
-      "only_you": "Only you see this, as the Metis Fit platform owner. Gym owners and staff (GRIT too) never see this page and cannot suspend any gym."
+      "only_you": "Solo tú ves esto, como propietario de la plataforma Metis Fit. Los dueños y el personal de los gimnasios (también GRIT) no ven esta página ni pueden suspender ningún gimnasio.",
+      "open": "Plataforma Metis Fit",
+      "back": "Volver al admin del gimnasio",
+      "back_short": "Volver"
     },
     "busy": {
       "title": "Afluencia del gimnasio",
@@ -3597,9 +3602,9 @@
       "capacity": "Capacidad (personas)",
       "capacity_hint": "Para mostrar un porcentaje. Vacío: se compara con la hora de más afluencia.",
       "capacity_invalid": "Introduce un número entero de 1 a 10000.",
-      "auto_close": "Visit and locker end after (hours)",
-      "auto_close_hint": "If a member does not check out, the visit closes and the locker frees up after this many hours.",
-      "auto_close_invalid": "A whole number from 1 to 12."
+      "auto_close": "La visita y la taquilla terminan tras (horas)",
+      "auto_close_hint": "Si un socio no registra la salida, la visita se cierra y la taquilla se libera tras estas horas.",
+      "auto_close_invalid": "Un número entero de 1 a 12."
     },
     "pauses": {
       "title": "Pausas: {{plan}}",
@@ -3746,6 +3751,39 @@
       "assigned": "Programa asignado: {{n}}",
       "no_clients": "No hay clientes para elegir.",
       "delete_confirm": "¿Eliminar la plantilla \"{{title}}\"? Los planes asignados se mantienen."
+    },
+    "loans": {
+      "title": "Préstamos y pendientes",
+      "owes": "Debe {{amount}}",
+      "nothing": "Nada prestado ni pedidos sin pagar.",
+      "returned": "Devuelto",
+      "pay_cash": "Efectivo",
+      "pay_card": "Tarjeta",
+      "paid": "Pedido cobrado.",
+      "lent": "Prestado.",
+      "lend": "Prestar",
+      "lend_button": "Prestar",
+      "other": "Otra cosa (p. ej. banda elástica)",
+      "quick": {
+        "towel": "Toalla",
+        "lock": "Candado",
+        "key": "Llave de taquilla",
+        "gloves": "Guantes",
+        "belt": "Cinturón"
+      },
+      "page_title": "Préstamos y pendientes",
+      "page_subtitle": "Quién tiene ahora algo del gimnasio y quién debe en la cafetería.",
+      "out_now_one": "Con socios ahora ({{count}})",
+      "out_now_many": "Con socios ahora ({{count}})",
+      "out_now_other": "Con socios ahora ({{count}})",
+      "none_out": "Ahora no hay nada prestado.",
+      "debts_one": "Sin pagar en cafetería ({{count}})",
+      "debts_many": "Sin pagar en cafetería ({{count}})",
+      "debts_other": "Sin pagar en cafetería ({{count}})",
+      "none_owed": "Nadie debe nada.",
+      "orders_one": "{{count}} pedido",
+      "orders_many": "{{count}} pedidos",
+      "orders_other": "{{count}} pedidos"
     }
   }
 }

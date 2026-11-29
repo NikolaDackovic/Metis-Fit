@@ -1957,7 +1957,7 @@
         "cafe": "Café",
         "business": "Geschäft",
         "team": "Team",
-        "platform": "Metis Fit platform"
+        "platform": "Metis-Fit-Plattform"
       },
       "alerts": "Hinweise",
       "announcements": "Mitteilungen",
@@ -1982,7 +1982,8 @@
       "ratings": "Bewertungen",
       "reception": "Empfang",
       "templates": "Programmvorlagen",
-      "more": "Mehr"
+      "more": "Mehr",
+      "loans": "Ausleihen und Offenes"
     },
     "payments": {
       "fiscal_notice": "Interne Erfassung, kein steuerlicher Beleg. Der steuerliche Beleg wird an der Kasse ausgestellt.",
@@ -2226,8 +2227,8 @@
       "manual_hint": "Für Mitglieder ohne Handy oder Internet. Es gelten dieselben Regeln wie beim QR-Code.",
       "recent": "Heute am Eingang",
       "no_recent": "Heute noch keine Einlassversuche.",
-      "self_scan": "Scanned at the door with their phone",
-      "tap_close": "Tap anywhere or press Esc to close"
+      "self_scan": "Am Eingang mit dem eigenen Handy gescannt",
+      "tap_close": "Irgendwo tippen oder Esc drücken zum Schließen"
     },
     "attendance": {
       "empty": "Noch keine Besuche erfasst.",
@@ -3404,7 +3405,8 @@
         "shifts_manage": "Plant den Wochenplan, Abwesenheiten und Schließtage",
         "shifts_view": "Sieht den ganzen Schichtplan",
         "shifts_own": "Sieht eigene Schichten und stempelt ein und aus",
-        "payroll_read": "Sieht Stunden, Stundensätze und Auszahlung, korrigiert Arbeitszeiten"
+        "payroll_read": "Sieht Stunden, Stundensätze und Auszahlung, korrigiert Arbeitszeiten",
+        "loans_manage": "Verleiht Sachen an Mitglieder, markiert Rückgaben und sieht unbezahlte Bestellungen"
       }
     },
     "audit": {
@@ -3587,7 +3589,10 @@
         "member": "App",
         "admin": "Admin"
       },
-      "only_you": "Only you see this, as the Metis Fit platform owner. Gym owners and staff (GRIT too) never see this page and cannot suspend any gym."
+      "only_you": "Nur du siehst dies als Inhaber der Metis-Fit-Plattform. Studioinhaber und Personal (auch GRIT) sehen diese Seite nie und können kein Studio sperren.",
+      "open": "Metis-Fit-Plattform",
+      "back": "Zurück zum Studio-Admin",
+      "back_short": "Zurück"
     },
     "busy": {
       "title": "Auslastung des Studios",
@@ -3596,9 +3601,9 @@
       "capacity": "Kapazität (Personen)",
       "capacity_hint": "Für eine Prozentanzeige. Leer: Vergleich mit der vollsten Stunde.",
       "capacity_invalid": "Gib eine ganze Zahl von 1 bis 10000 ein.",
-      "auto_close": "Visit and locker end after (hours)",
-      "auto_close_hint": "If a member does not check out, the visit closes and the locker frees up after this many hours.",
-      "auto_close_invalid": "A whole number from 1 to 12."
+      "auto_close": "Besuch und Spind enden nach (Stunden)",
+      "auto_close_hint": "Checkt ein Mitglied nicht aus, endet der Besuch und der Spind wird nach so vielen Stunden frei.",
+      "auto_close_invalid": "Ganze Zahl von 1 bis 12."
     },
     "pauses": {
       "title": "Pausen: {{plan}}",
@@ -3745,6 +3750,36 @@
       "assigned": "Programm zugewiesen: {{n}}",
       "no_clients": "Keine Kunden zur Auswahl.",
       "delete_confirm": "Vorlage „{{title}}“ löschen? Zugewiesene Pläne bleiben."
+    },
+    "loans": {
+      "title": "Ausleihen und Offenes",
+      "owes": "Schuldet {{amount}}",
+      "nothing": "Nichts ausgeliehen, keine offenen Bestellungen.",
+      "returned": "Zurück",
+      "pay_cash": "Bar",
+      "pay_card": "Karte",
+      "paid": "Bestellung bezahlt.",
+      "lent": "Ausgeliehen.",
+      "lend": "Ausleihen",
+      "lend_button": "Ausleihen",
+      "other": "Etwas anderes (z. B. Fitnessband)",
+      "quick": {
+        "towel": "Handtuch",
+        "lock": "Schloss",
+        "key": "Spindschlüssel",
+        "gloves": "Handschuhe",
+        "belt": "Gürtel"
+      },
+      "page_title": "Ausleihen und Offenes",
+      "page_subtitle": "Wer gerade etwas vom Studio hat und wer im Café etwas schuldet.",
+      "out_now_one": "Gerade bei Mitgliedern ({{count}})",
+      "out_now_other": "Gerade bei Mitgliedern ({{count}})",
+      "none_out": "Gerade ist nichts ausgeliehen.",
+      "debts_one": "Offen im Café ({{count}})",
+      "debts_other": "Offen im Café ({{count}})",
+      "none_owed": "Niemand schuldet etwas.",
+      "orders_one": "{{count}} Bestellung",
+      "orders_other": "{{count}} Bestellungen"
     }
   }
 }

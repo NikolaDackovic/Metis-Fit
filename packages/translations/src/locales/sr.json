@@ -2164,7 +2164,10 @@
         "member": "Aplikacija",
         "admin": "Admin"
       },
-      "only_you": "Ovo vidiš samo ti, kao vlasnik Metis Fit platforme. Vlasnici i osoblje teretana (i GRIT-a) ovu stranicu ne vide i ne mogu da suspenduju nijednu teretanu."
+      "only_you": "Ovo vidiš samo ti, kao vlasnik Metis Fit platforme. Vlasnici i osoblje teretana (i GRIT-a) ovu stranicu ne vide i ne mogu da suspenduju nijednu teretanu.",
+      "open": "Metis Fit platforma",
+      "back": "Nazad u admin teretane",
+      "back_short": "Nazad"
     },
     "busy": {
       "title": "Gužva u teretani",

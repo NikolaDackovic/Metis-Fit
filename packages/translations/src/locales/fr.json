@@ -1983,7 +1983,7 @@
         "cafe": "Café",
         "business": "Gestion",
         "team": "Équipe",
-        "platform": "Metis Fit platform"
+        "platform": "Plateforme Metis Fit"
       },
       "alerts": "Alertes",
       "announcements": "Annonces",
@@ -2008,7 +2008,8 @@
       "ratings": "Avis",
       "reception": "Accueil",
       "templates": "Modèles de programme",
-      "more": "Plus"
+      "more": "Plus",
+      "loans": "Prêts et impayés"
     },
     "payments": {
       "fiscal_notice": "Enregistrement interne, pas un reçu fiscal. Le reçu fiscal est émis à la caisse.",
@@ -2255,8 +2256,8 @@
       "manual_hint": "Pour les membres sans téléphone ou sans internet. Les mêmes règles que pour le QR s’appliquent.",
       "recent": "Aujourd’hui à l’entrée",
       "no_recent": "Aucune tentative d’entrée aujourd’hui.",
-      "self_scan": "Scanned at the door with their phone",
-      "tap_close": "Tap anywhere or press Esc to close"
+      "self_scan": "Scanné à l'entrée avec son téléphone",
+      "tap_close": "Touche n'importe où ou appuie sur Échap pour fermer"
     },
     "attendance": {
       "empty": "Aucune visite enregistrée.",
@@ -3452,7 +3453,8 @@
         "shifts_manage": "Planifie la semaine, les absences et les fermetures",
         "shifts_view": "Voit tout le planning des équipes",
         "shifts_own": "Voit ses équipes et pointe son arrivée et son départ",
-        "payroll_read": "Voit heures, taux et paiement, corrige les pointages"
+        "payroll_read": "Voit heures, taux et paiement, corrige les pointages",
+        "loans_manage": "Prête des objets aux membres, marque les retours et voit les commandes impayées"
       }
     },
     "audit": {
@@ -3635,7 +3637,10 @@
         "member": "App",
         "admin": "Admin"
       },
-      "only_you": "Only you see this, as the Metis Fit platform owner. Gym owners and staff (GRIT too) never see this page and cannot suspend any gym."
+      "only_you": "Toi seul vois ceci, en tant que propriétaire de la plateforme Metis Fit. Les gérants et le personnel des salles (GRIT aussi) ne voient jamais cette page et ne peuvent suspendre aucune salle.",
+      "open": "Plateforme Metis Fit",
+      "back": "Retour à l'admin de la salle",
+      "back_short": "Retour"
     },
     "busy": {
       "title": "Affluence de la salle",
@@ -3644,9 +3649,9 @@
       "capacity": "Capacité (personnes)",
       "capacity_hint": "Pour un pourcentage. Vide : comparaison avec l'heure la plus chargée.",
       "capacity_invalid": "Saisis un nombre entier de 1 à 10000.",
-      "auto_close": "Visit and locker end after (hours)",
-      "auto_close_hint": "If a member does not check out, the visit closes and the locker frees up after this many hours.",
-      "auto_close_invalid": "A whole number from 1 to 12."
+      "auto_close": "La visite et le casier se terminent après (heures)",
+      "auto_close_hint": "Si un membre ne pointe pas sa sortie, la visite se ferme et le casier se libère après ce nombre d'heures.",
+      "auto_close_invalid": "Un nombre entier de 1 à 12."
     },
     "pauses": {
       "title": "Pauses : {{plan}}",
@@ -3795,6 +3800,39 @@
       "assigned": "Programme attribué : {{n}}",
       "no_clients": "Aucun client à choisir.",
       "delete_confirm": "Supprimer le modèle « {{title}} » ? Les plans déjà attribués restent."
+    },
+    "loans": {
+      "title": "Prêts et impayés",
+      "owes": "Doit {{amount}}",
+      "nothing": "Rien d'emprunté, aucune commande impayée.",
+      "returned": "Rendu",
+      "pay_cash": "Espèces",
+      "pay_card": "Carte",
+      "paid": "Commande encaissée.",
+      "lent": "Prêté.",
+      "lend": "Prêter",
+      "lend_button": "Prêter",
+      "other": "Autre chose (ex. élastique)",
+      "quick": {
+        "towel": "Serviette",
+        "lock": "Cadenas",
+        "key": "Clé de casier",
+        "gloves": "Gants",
+        "belt": "Ceinture"
+      },
+      "page_title": "Prêts et impayés",
+      "page_subtitle": "Qui a quelque chose de la salle en ce moment et qui doit au café.",
+      "out_now_one": "Chez les membres ({{count}})",
+      "out_now_many": "Chez les membres ({{count}})",
+      "out_now_other": "Chez les membres ({{count}})",
+      "none_out": "Rien n'est prêté en ce moment.",
+      "debts_one": "Impayé au café ({{count}})",
+      "debts_many": "Impayés au café ({{count}})",
+      "debts_other": "Impayés au café ({{count}})",
+      "none_owed": "Personne ne doit rien.",
+      "orders_one": "{{count}} commande",
+      "orders_many": "{{count}} commandes",
+      "orders_other": "{{count}} commandes"
     }
   }
 }

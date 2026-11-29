@@ -1958,7 +1958,7 @@
         "cafe": "Bar",
         "business": "Gestione",
         "team": "Squadra",
-        "platform": "Metis Fit platform"
+        "platform": "Piattaforma Metis Fit"
       },
       "alerts": "Avvisi",
       "announcements": "Comunicazioni",
@@ -1983,7 +1983,8 @@
       "ratings": "Valutazioni",
       "reception": "Reception",
       "templates": "Modelli di programma",
-      "more": "Altro"
+      "more": "Altro",
+      "loans": "Prestiti e sospesi"
     },
     "payments": {
       "fiscal_notice": "Registrazione interna, non è uno scontrino fiscale. Lo scontrino fiscale viene emesso alla cassa.",
@@ -2227,8 +2228,8 @@
       "manual_hint": "Per soci senza telefono o internet. Valgono le stesse regole del QR.",
       "recent": "Oggi all’ingresso",
       "no_recent": "Ancora nessun tentativo di ingresso oggi.",
-      "self_scan": "Scanned at the door with their phone",
-      "tap_close": "Tap anywhere or press Esc to close"
+      "self_scan": "Ha scansionato all'ingresso col proprio telefono",
+      "tap_close": "Tocca ovunque o premi Esc per chiudere"
     },
     "attendance": {
       "empty": "Ancora nessun ingresso registrato.",
@@ -3405,7 +3406,8 @@
         "shifts_manage": "Pianifica l’orario settimanale, assenze e chiusure",
         "shifts_view": "Vede tutto l’orario dei turni",
         "shifts_own": "Vede i propri turni e timbra entrata e uscita",
-        "payroll_read": "Vede ore, tariffe e compensi, corregge le timbrature"
+        "payroll_read": "Vede ore, tariffe e compensi, corregge le timbrature",
+        "loans_manage": "Presta oggetti ai soci, segna le restituzioni e vede gli ordini non pagati"
       }
     },
     "audit": {
@@ -3588,7 +3590,10 @@
         "member": "App",
         "admin": "Admin"
       },
-      "only_you": "Only you see this, as the Metis Fit platform owner. Gym owners and staff (GRIT too) never see this page and cannot suspend any gym."
+      "only_you": "Lo vedi solo tu, come proprietario della piattaforma Metis Fit. Titolari e staff delle palestre (anche GRIT) non vedono questa pagina e non possono sospendere nessuna palestra.",
+      "open": "Piattaforma Metis Fit",
+      "back": "Torna all'admin della palestra",
+      "back_short": "Indietro"
     },
     "busy": {
       "title": "Affluenza in palestra",
@@ -3597,9 +3602,9 @@
       "capacity": "Capienza (persone)",
       "capacity_hint": "Per mostrare una percentuale. Vuoto: confronto con l'ora più affollata.",
       "capacity_invalid": "Inserisci un numero intero da 1 a 10000.",
-      "auto_close": "Visit and locker end after (hours)",
-      "auto_close_hint": "If a member does not check out, the visit closes and the locker frees up after this many hours.",
-      "auto_close_invalid": "A whole number from 1 to 12."
+      "auto_close": "Visita e armadietto terminano dopo (ore)",
+      "auto_close_hint": "Se un socio non registra l'uscita, la visita si chiude e l'armadietto si libera dopo queste ore.",
+      "auto_close_invalid": "Un numero intero da 1 a 12."
     },
     "pauses": {
       "title": "Pause: {{plan}}",
@@ -3746,6 +3751,39 @@
       "assigned": "Programma assegnato: {{n}}",
       "no_clients": "Nessun cliente da scegliere.",
       "delete_confirm": "Eliminare il modello \"{{title}}\"? I piani già assegnati restano."
+    },
+    "loans": {
+      "title": "Prestiti e sospesi",
+      "owes": "Deve {{amount}}",
+      "nothing": "Niente in prestito né ordini da pagare.",
+      "returned": "Restituito",
+      "pay_cash": "Contanti",
+      "pay_card": "Carta",
+      "paid": "Ordine incassato.",
+      "lent": "Prestato.",
+      "lend": "Presta",
+      "lend_button": "Presta",
+      "other": "Altro (es. elastico)",
+      "quick": {
+        "towel": "Asciugamano",
+        "lock": "Lucchetto",
+        "key": "Chiave armadietto",
+        "gloves": "Guanti",
+        "belt": "Cintura"
+      },
+      "page_title": "Prestiti e sospesi",
+      "page_subtitle": "Chi ha ora qualcosa della palestra e chi deve al bar.",
+      "out_now_one": "Dai soci ora ({{count}})",
+      "out_now_many": "Dai soci ora ({{count}})",
+      "out_now_other": "Dai soci ora ({{count}})",
+      "none_out": "Al momento non c'è nulla in prestito.",
+      "debts_one": "Da pagare al bar ({{count}})",
+      "debts_many": "Da pagare al bar ({{count}})",
+      "debts_other": "Da pagare al bar ({{count}})",
+      "none_owed": "Nessuno deve nulla.",
+      "orders_one": "{{count}} ordine",
+      "orders_many": "{{count}} ordini",
+      "orders_other": "{{count}} ordini"
     }
   }
 }
