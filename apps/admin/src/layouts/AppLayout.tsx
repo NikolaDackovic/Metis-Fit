@@ -22,7 +22,6 @@ import {
   UtensilsCrossed,
   Building2,
   Gift,
-  Globe,
   TicketPercent,
   HeartPulse,
   Megaphone,
