@@ -81,14 +81,11 @@ export const LOCALE_INFO: Record<SupportedLocale, { name: string; flag: FlagShap
  * Club content (plans, exercises, descriptions) is written by the club in these languages;
  * other interface languages show the English version of that content.
  */
-export const CONTENT_LOCALES = ['sr', 'en', 'ru', 'ar'] as const;
+/** Languages a gym can write its content in: all app languages (each gym picks its own). */
+export const CONTENT_LOCALES = ['sr', 'en', 'ru', 'de', 'es', 'fr', 'it', 'ar', 'zh'] as const;
 export type ContentLocale = (typeof CONTENT_LOCALES)[number];
 export const toContentLocale = (l: string): ContentLocale =>
-  (CONTENT_LOCALES as readonly string[]).includes(l)
-    ? (l as ContentLocale)
-    : (SUPPORTED_LOCALES as readonly string[]).includes(l)
-      ? 'en'
-      : 'sr';
+  (CONTENT_LOCALES as readonly string[]).includes(l) ? (l as ContentLocale) : 'sr';
 
 /** Intl locale tags used for dates, numbers and currency. */
 export const INTL_LOCALE: Record<SupportedLocale, string> = {

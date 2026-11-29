@@ -12,8 +12,10 @@ import { Card, EmptyState, ErrorState, TableSkeleton } from '@/components/ui/Sta
 import { toast } from '@/components/ui/Toast';
 import { api, ApiError } from '@/lib/api';
 import { useClassTypes } from './classes-utils';
+import { CONTENT_LOCALES } from '@grit/translations';
+import { useContentLocales } from '@/lib/club';
 
-const LOCALES = ['sr', 'en', 'ru'] as const;
+const LOCALES = CONTENT_LOCALES;
 
 export function ClassTypesTab() {
   const { t } = useTranslation();
@@ -65,6 +67,7 @@ export function ClassTypesTab() {
 }
 
 function TypeModal({ existing, onClose }: { existing: ClassTypeDto | null; onClose: () => void }) {
+  const shownLocales = useContentLocales();
   const { t } = useTranslation();
   const qc = useQueryClient();
   const [key, setKey] = useState(existing?.key ?? '');
@@ -132,7 +135,7 @@ function TypeModal({ existing, onClose }: { existing: ClassTypeDto | null; onClo
       }
     >
       <div className="grid gap-4 sm:grid-cols-2">
-        {LOCALES.map((l) => (
+        {shownLocales.map((l) => (
           <Field
             key={l}
             label={`${t('admin.classes.type_name')} (${l.toUpperCase()})`}

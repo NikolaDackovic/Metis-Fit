@@ -19,8 +19,10 @@ import { toast } from '@/components/ui/Toast';
 import { api, ApiError } from '@/lib/api';
 import { ChallengesCard } from './ChallengesCard';
 import { ReferralCard } from './ReferralCard';
+import { CONTENT_LOCALES } from '@grit/translations';
+import { useContentLocales } from '@/lib/club';
 
-const LOCALES = ['sr', 'en', 'ru'] as const;
+const LOCALES = CONTENT_LOCALES;
 
 /** Loyalty program: rewards members can get for their points, and how points are earned. */
 export function LoyaltyPage() {
@@ -104,6 +106,7 @@ export function LoyaltyPage() {
 }
 
 function RewardModal({ reward, onClose }: { reward?: LoyaltyRewardDto; onClose: () => void }) {
+  const shownLocales = useContentLocales();
   const { t, i18n } = useTranslation();
   const qc = useQueryClient();
   const [cost, setCost] = useState(String(reward?.costPoints ?? ''));
@@ -184,7 +187,7 @@ function RewardModal({ reward, onClose }: { reward?: LoyaltyRewardDto; onClose: 
             )}
           </Field>
         </div>
-        {LOCALES.map((l) => (
+        {shownLocales.map((l) => (
           <div key={l} className="grid gap-2 sm:grid-cols-2">
             <Field
               label={`${t('admin.loyalty.reward_name')} (${l.toUpperCase()})`}

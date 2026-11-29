@@ -3288,7 +3288,9 @@
       "background_color": "Hintergrundfarbe",
       "default_color": "Standard",
       "preview_button": "Schaltfläche",
-      "preview_text": "So sieht Text auf dem Hintergrund aus."
+      "preview_text": "So sieht Text auf dem Hintergrund aus.",
+      "content_locales": "Sprachen Ihrer Inhalte",
+      "content_locales_hint": "Wählen Sie, in welchen Sprachen Sie die Inhalte Ihres Studios schreiben (Kurse, Leistungen, Café, Pläne). Mitglieder sehen sie in ihrer Sprache; fehlt sie, sehen sie Englisch, und fehlt auch das, Serbisch. Serbisch ist immer aktiv."
     },
     "staff": {
       "title": "Personal und Rechte",

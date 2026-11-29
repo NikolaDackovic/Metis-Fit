@@ -19,7 +19,7 @@ import {
   measurementDto,
   measurementInput,
   muscleGroupDto,
-  normalizeLocaleParam,
+  appLocaleParam,
   progressDto,
   badgesDto,
   sharingDto,
@@ -42,8 +42,8 @@ import { myBadges } from './badges.service';
 /** Sync is called on app start, after each workout and on reconnect; generous but bounded. */
 export const syncLimiter = createAttemptLimiter({ max: 120, windowMs: 60 * 60_000 });
 
-const localeQuery = z.object({ locale: normalizeLocaleParam });
-const headerLocale = (h: string | undefined) => normalizeLocaleParam.parse(h?.slice(0, 2));
+const localeQuery = z.object({ locale: appLocaleParam });
+const headerLocale = (h: string | undefined) => appLocaleParam.parse(h?.slice(0, 2));
 const TAG = ['Workouts'];
 
 export const workoutsRoutes = [

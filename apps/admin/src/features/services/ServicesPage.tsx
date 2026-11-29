@@ -32,10 +32,12 @@ import { usePublicClub } from '@/lib/club';
 import { parseMoneyInput, useFormat } from '@/lib/format';
 import { useCan } from '@/lib/me';
 import { printReceipt } from '@/lib/receipt';
+import { CONTENT_LOCALES } from '@grit/translations';
+import { useContentLocales } from '@/lib/club';
 
 type Tab = 'sell' | 'catalog' | 'rates';
 type Method = (typeof SERVICE_PAYMENT_METHODS)[number];
-const LOCALES = ['sr', 'en', 'ru', 'ar'] as const;
+const LOCALES = CONTENT_LOCALES;
 const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Belgrade' });
 
 function useServices() {
@@ -360,6 +362,7 @@ function CatalogTab() {
 }
 
 function ServiceModal({ service, onClose }: { service?: ServiceDto; onClose: () => void }) {
+  const shownLocales = useContentLocales();
   const { t, i18n } = useTranslation();
   const qc = useQueryClient();
   const [tr, setTr] = useState<Record<string, { name: string; description: string }>>(
@@ -440,7 +443,7 @@ function ServiceModal({ service, onClose }: { service?: ServiceDto; onClose: () 
       }
     >
       <div className="flex flex-col gap-4">
-        {LOCALES.map((l) => (
+        {shownLocales.map((l) => (
           <div key={l} className="grid gap-2 sm:grid-cols-2">
             <Field label={`${t('admin.cafe.name')} (${l.toUpperCase()})`} required={l === 'sr'}>
               {(p) => (

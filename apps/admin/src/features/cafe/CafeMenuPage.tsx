@@ -25,8 +25,8 @@ import { api, ApiError } from '@/lib/api';
 import { parseMoneyInput, useFormat } from '@/lib/format';
 import { useCan } from '@/lib/me';
 import { fitImage } from '../classes/resize-image';
+import { useContentLocales } from '@/lib/club';
 
-const LOCALES = ['sr', 'en', 'ru', 'ar'] as const;
 
 function useMenu() {
   const { i18n } = useTranslation();
@@ -195,10 +195,11 @@ function LangFields({
   onChange: (v: Record<string, { name: string; description?: string }>) => void;
   withDescription?: boolean;
 }) {
+  const shownLocales = useContentLocales();
   const { t } = useTranslation();
   return (
     <div className="flex flex-col gap-2">
-      {LOCALES.map((l) => (
+      {shownLocales.map((l) => (
         <div key={l} className={`grid gap-2 ${withDescription ? 'sm:grid-cols-2' : ''}`}>
           <Field label={`${t('admin.cafe.name')} (${l.toUpperCase()})`} required={l === 'sr'}>
             {(p) => (

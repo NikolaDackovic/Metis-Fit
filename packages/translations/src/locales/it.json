@@ -3289,7 +3289,9 @@
       "background_color": "Colore di sfondo",
       "default_color": "predefinito",
       "preview_button": "Pulsante",
-      "preview_text": "Ecco come appare il testo sullo sfondo."
+      "preview_text": "Ecco come appare il testo sullo sfondo.",
+      "content_locales": "Lingue dei vostri contenuti",
+      "content_locales_hint": "Scegliete in quali lingue scrivete i contenuti della palestra (corsi, servizi, bar, piani). I soci li vedono nella loro lingua; se manca, vedono l'inglese, e se manca anche quello, il serbo. Il serbo è sempre attivo."
     },
     "staff": {
       "title": "Personale e permessi",

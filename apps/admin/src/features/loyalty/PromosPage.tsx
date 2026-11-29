@@ -13,6 +13,8 @@ import { toast } from '@/components/ui/Toast';
 import { api, ApiError } from '@/lib/api';
 import { parseMoneyInput, useFormat } from '@/lib/format';
 import { planName } from '../plans/plan-utils';
+import { CONTENT_LOCALES } from '@grit/translations';
+import { useContentLocales } from '@/lib/club';
 
 type Form = {
   code: string;
@@ -28,7 +30,7 @@ type Form = {
   title: Record<string, string>;
   description: Record<string, string>;
 };
-const LOCALES = ['sr', 'en', 'ru'] as const;
+const LOCALES = CONTENT_LOCALES;
 
 const toForm = (p?: PromoDto): Form => ({
   code: p?.code ?? '',
@@ -186,6 +188,7 @@ function PromoModal({
   locale: string;
   onClose: () => void;
 }) {
+  const shownLocales = useContentLocales();
   const { t } = useTranslation();
   const qc = useQueryClient();
   const [form, setForm] = useState<Form>(toForm(promo));
@@ -350,7 +353,7 @@ function PromoModal({
         {form.isPublic && (
           <div className="flex flex-col gap-3 rounded-sm border border-border-subtle p-3 sm:col-span-2">
             <div className="flex gap-1" role="tablist">
-              {LOCALES.map((l) => (
+              {shownLocales.map((l) => (
                 <button
                   key={l}
                   type="button"

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { uuid } from './common';
+import { uuid, contentLocale } from './common';
 
 /** F8-2: promo codes (applied when a membership is sold) and loyalty points. */
 
@@ -31,7 +31,7 @@ export const promoBody = z
     maxUsesPerMember: z.number().int().min(1).max(100).default(1),
     isActive: z.boolean().default(true),
     isPublic: z.boolean().default(false),
-    translations: z.partialRecord(z.enum(['sr', 'en', 'ru', 'ar']), promoTranslation).default({}),
+    translations: z.partialRecord(contentLocale, promoTranslation).default({}),
   })
   .refine((b) => b.kind !== 'percent' || b.value <= 100, {
     path: ['value'],
@@ -101,7 +101,7 @@ export const loyaltyRewardBody = z.object({
   sortOrder: z.number().int().min(0).max(10_000).default(0),
   translations: z
     .partialRecord(
-      z.enum(['sr', 'en', 'ru', 'ar']),
+      contentLocale,
       z.object({
         name: text(80).min(1, { error: 'validation.required' }),
         description: optText(300),

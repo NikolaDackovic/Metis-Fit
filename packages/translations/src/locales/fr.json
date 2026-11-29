@@ -3336,7 +3336,9 @@
       "background_color": "Couleur de fond",
       "default_color": "par défaut",
       "preview_button": "Bouton",
-      "preview_text": "Voici le rendu du texte sur le fond."
+      "preview_text": "Voici le rendu du texte sur le fond.",
+      "content_locales": "Langues de votre contenu",
+      "content_locales_hint": "Choisissez les langues dans lesquelles vous rédigez le contenu de votre salle (cours, services, café, plans). Les membres le voient dans leur langue ; sinon en anglais, et à défaut en serbe. Le serbe est toujours activé."
     },
     "staff": {
       "title": "Personnel et droits",

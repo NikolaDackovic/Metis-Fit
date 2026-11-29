@@ -1,9 +1,9 @@
 import { z } from 'zod';
-import { uuid } from './common';
+import { uuid, contentLocale } from './common';
 
 /** F9b: single services, their sales and trainer earnings. */
 
-const LOCALE = z.enum(['sr', 'en', 'ru', 'ar']);
+const LOCALE = contentLocale;
 export const SHARE_KINDS = ['percent', 'fixed'] as const;
 export const SERVICE_PAYMENT_METHODS = ['cash', 'card', 'transfer', 'other'] as const;
 

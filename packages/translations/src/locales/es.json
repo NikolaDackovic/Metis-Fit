@@ -3289,7 +3289,9 @@
       "background_color": "Color de fondo",
       "default_color": "por defecto",
       "preview_button": "Botón",
-      "preview_text": "Así se ve el texto sobre el fondo."
+      "preview_text": "Así se ve el texto sobre el fondo.",
+      "content_locales": "Idiomas de su contenido",
+      "content_locales_hint": "Elija en qué idiomas escribe el contenido de su gimnasio (clases, servicios, cafetería, planes). Los socios lo ven en su idioma; si no lo ha escrito, ven inglés, y si tampoco existe, serbio. El serbio siempre está activo."
     },
     "staff": {
       "title": "Personal y permisos",

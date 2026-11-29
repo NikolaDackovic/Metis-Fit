@@ -20,8 +20,10 @@ import {
 import { toast } from '@/components/ui/Toast';
 import { api, ApiError } from '@/lib/api';
 import { useEquipmentList } from '../facility/EquipmentPage';
+import { CONTENT_LOCALES } from '@grit/translations';
+import { useContentLocales } from '@/lib/club';
 
-const LOCALES = ['sr', 'en', 'ru'] as const;
+const LOCALES = CONTENT_LOCALES;
 type Loc = (typeof LOCALES)[number];
 
 function useMuscles() {
@@ -153,6 +155,7 @@ function ExerciseForm({
   existing: ExerciseDetailDto | null;
   onClose: () => void;
 }) {
+  const shownLocales = useContentLocales();
   const { t, i18n } = useTranslation();
   const qc = useQueryClient();
   const muscles = useMuscles();
@@ -234,7 +237,7 @@ function ExerciseForm({
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <div role="tablist" className="mb-3 flex gap-1">
-            {LOCALES.map((l) => (
+            {shownLocales.map((l) => (
               <button
                 key={l}
                 type="button"

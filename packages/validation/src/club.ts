@@ -1,9 +1,9 @@
 import { z } from 'zod';
-import { uuid } from './common';
+import { uuid, contentLocale } from './common';
 
 /** Club profile edited in the admin (name, contact, slogan, logo, login photo, gallery). */
 
-const LOCALE = z.enum(['sr', 'en', 'ru', 'ar']);
+const LOCALE = contentLocale;
 const optText = (max: number) =>
   z.preprocess(
     (v) => (v === '' ? null : v),
@@ -47,6 +47,8 @@ export const clubProfileBody = z.object({
   /** Brand colors (#RRGGBB); null = the built-in GRIT colors. The background must be dark. */
   accentColor: hexColor,
   backgroundColor: hexColor,
+  /** Languages the gym writes its content in (Serbian is always included). */
+  contentLocales: z.array(contentLocale).max(9).optional(),
 });
 export type ClubProfileBody = z.infer<typeof clubProfileBody>;
 
@@ -86,6 +88,7 @@ export const clubAdminDto = z.object({
     facebook: z.string().nullable(),
     accentColor: z.string().nullable(),
     backgroundColor: z.string().nullable(),
+    contentLocales: z.array(contentLocale),
   }),
   logoUrl: z.string().nullable(),
   loginImageUrl: z.string().nullable(),

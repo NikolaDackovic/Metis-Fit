@@ -1425,7 +1425,9 @@
       "background_color": "Background color",
       "default_color": "default",
       "preview_button": "Button",
-      "preview_text": "This is how text looks on the background."
+      "preview_text": "This is how text looks on the background.",
+      "content_locales": "Languages of your content",
+      "content_locales_hint": "Choose the languages you write your gym content in (classes, services, café, plans). Members see it in their language; if you have not written it, they see English, and if that is missing too, Serbian. Serbian is always on."
     },
     "cafe": {
       "orders_title": "Orders",

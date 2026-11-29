@@ -1,9 +1,9 @@
-import { LOCALE_INFO, SUPPORTED_LOCALES, type SupportedLocale } from '@grit/translations';
+import { LOCALE_INFO, type SupportedLocale } from '@grit/translations';
 import { Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/components/ui/cn';
 import { Select } from '@/components/ui/Field';
-import { changeLocale } from '@/lib/i18n';
+import { ADMIN_LOCALES, changeLocale } from '@/lib/i18n';
 
 /** Flag drawn from shared SVG shapes (flag emoji do not render on Windows). */
 export function Flag({ locale, className }: { locale: SupportedLocale; className?: string }) {
@@ -24,7 +24,7 @@ export function Flag({ locale, className }: { locale: SupportedLocale; className
 }
 
 const current = (lng: string) =>
-  (SUPPORTED_LOCALES as readonly string[]).includes(lng) ? (lng as SupportedLocale) : 'sr';
+  (ADMIN_LOCALES as readonly string[]).includes(lng) ? (lng as SupportedLocale) : 'sr';
 
 /** Compact select (login page, phone menu). Names are endonyms, each in its own language. */
 export function LanguageSelect({ className }: { className?: string }) {
@@ -36,7 +36,7 @@ export function LanguageSelect({ className }: { className?: string }) {
       onChange={(e) => void changeLocale(i18n, e.target.value as SupportedLocale)}
       className={className}
     >
-      {SUPPORTED_LOCALES.map((l) => (
+      {ADMIN_LOCALES.map((l) => (
         <option key={l} value={l}>
           {LOCALE_INFO[l].name}
         </option>
@@ -55,7 +55,7 @@ export function LanguageGrid() {
       aria-label={t('admin.nav.language')}
       className="grid grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] gap-2"
     >
-      {SUPPORTED_LOCALES.map((l) => (
+      {ADMIN_LOCALES.map((l) => (
         <button
           key={l}
           type="button"

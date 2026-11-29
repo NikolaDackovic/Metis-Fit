@@ -11,9 +11,10 @@ import { toast } from '@/components/ui/Toast';
 import { api, ApiError } from '@/lib/api';
 import { fitImage } from '../classes/resize-image';
 import { BusyCard } from './BusyCard';
+import { CONTENT_LOCALES, LOCALE_INFO, type ContentLocale } from '@grit/translations';
+import { useContentLocales } from '@/lib/club';
 
-const LOCALES = ['sr', 'en', 'ru', 'ar'] as const;
-type Lang = (typeof LOCALES)[number];
+type Lang = ContentLocale;
 const KEY = ['admin-club'];
 
 /** Club profile: everything club-specific in the apps (name, contact, logo, photos) lives here. */
@@ -59,9 +60,10 @@ function useSave<T>(fn: (v: T) => Promise<ClubAdminDto>, message = 'admin.club.s
 }
 
 function LangTabs({ value, onChange }: { value: Lang; onChange: (l: Lang) => void }) {
+  const shownLocales = useContentLocales();
   return (
-    <div className="flex gap-1" role="tablist">
-      {LOCALES.map((l) => (
+    <div className="flex flex-wrap gap-1" role="tablist">
+      {shownLocales.map((l) => (
         <button
           key={l}
           type="button"
@@ -118,8 +120,41 @@ function ProfileCard({ data }: { data: ClubAdminDto }) {
             />
           )}
         </Field>
+        {/* Languages the gym writes its texts in: forms then show these; members get their
+            language, else English (if chosen), else Serbian. */}
+        <fieldset className="flex flex-col gap-2 sm:col-span-2">
+          <legend className="text-sm font-semibold">{t('admin.club.content_locales')}</legend>
+          <p className="text-xs text-text-secondary">{t('admin.club.content_locales_hint')}</p>
+          <div className="flex flex-wrap gap-2">
+            {CONTENT_LOCALES.map((l) => {
+              const on = l === 'sr' || f.contentLocales.includes(l);
+              return (
+                <label
+                  key={l}
+                  className={`flex h-9 cursor-pointer items-center gap-2 rounded-sm border px-3 text-sm ${on ? 'border-accent-500 bg-accent-tint' : 'border-border-subtle'} ${l === 'sr' ? 'cursor-default opacity-80' : ''}`}
+                >
+                  <input
+                    type="checkbox"
+                    className="size-4 accent-[var(--color-accent-500)]"
+                    checked={on}
+                    disabled={l === 'sr'}
+                    onChange={(e) =>
+                      setF({
+                        ...f,
+                        contentLocales: e.target.checked
+                          ? [...f.contentLocales, l]
+                          : f.contentLocales.filter((x) => x !== l),
+                      })
+                    }
+                  />
+                  {LOCALE_INFO[l].name}
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
         <div className="flex flex-col gap-2 sm:col-span-2">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm font-semibold">{t('admin.club.tagline')}</span>
             <LangTabs value={lang} onChange={setLang} />
           </div>

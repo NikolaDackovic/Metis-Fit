@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { isoDate, normalizeLocaleParam, pagination, uuid } from './common';
+import { appLocaleParam, isoDate, pagination, uuid } from './common';
 
 /** Exercise library, offline workout log, progress (PRs, measurements, goals), trainer sharing. */
 
@@ -26,7 +26,7 @@ const name = z
 
 // ── Library ───────────────────────────────────────────────────────────────────
 export const listExercisesQuery = z.object({
-  locale: normalizeLocaleParam,
+  locale: appLocaleParam,
   q: z.string().trim().max(60).optional(),
   category: z.enum(EXERCISE_CATEGORIES).optional(),
   muscle: z.string().max(40).optional(),
@@ -151,7 +151,7 @@ export const workoutSummaryDto = z.object({
 export type WorkoutSummaryDto = z.infer<typeof workoutSummaryDto>;
 export const workoutDetailDto = workoutSummaryDto.extend({ sets: z.array(workoutSetDto) });
 export type WorkoutDetailDto = z.infer<typeof workoutDetailDto>;
-export const listWorkoutsQuery = pagination.extend({ locale: normalizeLocaleParam });
+export const listWorkoutsQuery = pagination.extend({ locale: appLocaleParam });
 
 // ── Progress ──────────────────────────────────────────────────────────────────
 export const personalRecordDto = z.object({

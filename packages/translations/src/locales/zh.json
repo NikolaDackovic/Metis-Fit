@@ -3240,7 +3240,9 @@
       "background_color": "背景色",
       "default_color": "默认",
       "preview_button": "按钮",
-      "preview_text": "这是文字在背景上的效果。"
+      "preview_text": "这是文字在背景上的效果。",
+      "content_locales": "内容语言",
+      "content_locales_hint": "选择您用哪些语言撰写健身房内容（课程、服务、咖啡吧、计划）。会员会看到自己语言的版本；如果没有，则显示英语；英语也没有时显示塞尔维亚语。塞尔维亚语始终启用。"
     },
     "staff": {
       "title": "员工与权限",

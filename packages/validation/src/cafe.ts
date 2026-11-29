@@ -1,9 +1,9 @@
 import { z } from 'zod';
-import { uuid } from './common';
+import { uuid, contentLocale } from './common';
 
 /** F9: café menu, stock, tables (QR), orders and the POS / fiscal adapter. */
 
-const LOCALE = z.enum(['sr', 'en', 'ru', 'ar']);
+const LOCALE = contentLocale;
 const name = z
   .string()
   .trim()

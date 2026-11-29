@@ -8,6 +8,8 @@ import {
   openingHoursBody,
   updateClubPhotoBody,
 } from '@grit/validation';
+import { currentClubId } from '../../shared/club-context';
+import { forgetGymContentLocales } from '../../shared/content-locale';
 import { access, defineRoute } from '../../shared/route';
 import { createClubService } from './club.service';
 
@@ -36,9 +38,13 @@ export const clubRoutes = [
     tags: TAG,
     body: clubProfileBody,
     response: clubAdminDto,
-    handler: async ({ actor, req, body, deps }) => ({
-      data: await svc(deps).updateProfile(actor!, req, body),
-    }),
+    handler: async ({ actor, req, body, deps }) => {
+      const data = await svc(deps).updateProfile(actor!, req, body);
+      // New content languages apply to the very next request.
+      const club = currentClubId();
+      if (club) forgetGymContentLocales(club);
+      return { data };
+    },
   }),
   defineRoute({
     method: 'put',

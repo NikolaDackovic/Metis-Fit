@@ -1443,7 +1443,9 @@
       "background_color": "Boja pozadine",
       "default_color": "podrazumevano",
       "preview_button": "Dugme",
-      "preview_text": "Ovako izgleda tekst na pozadini."
+      "preview_text": "Ovako izgleda tekst na pozadini.",
+      "content_locales": "Jezici vašeg sadržaja",
+      "content_locales_hint": "Izaberite na kojim jezicima pišete sadržaj teretane (časovi, usluge, kafić, planovi). Članovi ga vide na svom jeziku; ako ga niste napisali, vide engleski, a ako ni njega nema, srpski. Srpski je uvek uključen."
     },
     "cafe": {
       "orders_title": "Porudžbine",

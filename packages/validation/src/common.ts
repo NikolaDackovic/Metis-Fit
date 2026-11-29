@@ -8,8 +8,13 @@ export const isoDate = z.iso.date({ error: 'validation.invalid_date' });
 /** Interface language of a person (app and admin). */
 export const locale = z.enum(['sr', 'en', 'ru', 'ar', 'es', 'de', 'fr', 'it', 'zh']);
 export type Locale = z.infer<typeof locale>;
-/** Languages the club writes its own content in (plans, exercises, descriptions). */
-export const contentLocale = z.enum(['sr', 'en', 'ru', 'ar']);
+/**
+ * Languages a gym can write its own content in (plans, class types, services, café, club text):
+ * every app language. Each gym picks the ones it writes (setting content.locales).
+ */
+export const CONTENT_LANGS = ['sr', 'en', 'ru', 'de', 'es', 'fr', 'it', 'ar', 'zh'] as const;
+export const contentLocale = z.enum(CONTENT_LANGS);
+export type ContentLang = z.infer<typeof contentLocale>;
 
 export const personName = z
   .string()
@@ -57,12 +62,18 @@ export const listMeta = z.object({
 });
 
 /**
- * Locale query param for club content: the content languages pass through, other interface
- * languages (es, de, fr, it, zh) get the English content, anything else Serbian.
+ * Locale query param for a gym's own content. Any app language passes through; the API then
+ * uses it only if the gym writes in it (else English if the gym writes English, else Serbian).
  */
 export const normalizeLocaleParam = z.preprocess((v) => {
   if (typeof v !== 'string') return 'sr';
   const l = v.toLowerCase().slice(0, 2);
-  if (['sr', 'en', 'ru', 'ar'].includes(l)) return l;
-  return ['es', 'de', 'fr', 'it', 'zh'].includes(l) ? 'en' : 'sr';
+  return (CONTENT_LANGS as readonly string[]).includes(l) ? l : 'sr';
+}, contentLocale);
+
+/** Locale param for platform content written in every app language (e.g. the exercise library). */
+export const appLocaleParam = z.preprocess((v) => {
+  if (typeof v !== 'string') return 'sr';
+  const l = v.toLowerCase().slice(0, 2);
+  return (CONTENT_LANGS as readonly string[]).includes(l) ? l : 'sr';
 }, contentLocale);

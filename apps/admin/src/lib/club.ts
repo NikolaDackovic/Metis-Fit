@@ -1,5 +1,5 @@
 import { brandCssVars } from '@grit/design-tokens';
-import { setClubName } from '@grit/translations';
+import { CONTENT_LOCALES, setClubName, type ContentLocale } from '@grit/translations';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -39,4 +39,15 @@ export function useClubName() {
       root.style.removeProperty(k);
     for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v);
   }, [accent, background]);
+}
+
+/**
+ * Languages the gym writes its content in (Club page). Forms keep all nine in their state, so
+ * nothing written is lost when a language is switched off, but only show these. Serbian first.
+ */
+export function useContentLocales(): readonly ContentLocale[] {
+  const q = usePublicClub();
+  const v = q.data?.info.content_locales;
+  if (!Array.isArray(v)) return ['sr', 'en', 'ru', 'ar'];
+  return CONTENT_LOCALES.filter((l) => l === 'sr' || v.includes(l));
 }

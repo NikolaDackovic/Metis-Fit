@@ -6,7 +6,9 @@ import type {
   ClubPhotoDto,
   ClubProfileBody,
   OpeningHoursBody,
+  ContentLang,
 } from '@grit/validation';
+import { CONTENT_LANGS } from '@grit/validation';
 import { withStaffTx, type Tx } from '../../database/tx';
 import type { Actor } from '../../middleware/auth';
 import { writeAudit } from '../../shared/audit';
@@ -29,6 +31,14 @@ const PROFILE_KEYS = {
 } as const;
 
 const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v : null);
+/** The gym's content languages: Serbian first and always, then the chosen ones in app order. */
+export const contentLocalesOf = (v: unknown): ContentLang[] => {
+  const picked = new Set(
+    Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [],
+  );
+  if (!Array.isArray(v)) ['en', 'ru', 'ar'].forEach((l) => picked.add(l));
+  return CONTENT_LANGS.filter((l) => l === 'sr' || picked.has(l));
+};
 /** Older installs stored the slogan as one English string. */
 const taglineOf = (v: unknown): Record<string, string> =>
   typeof v === 'string'
@@ -95,6 +105,7 @@ async function load(tx: Tx, media: MediaStore): Promise<ClubAdminDto> {
       facebook: str(s.get('club.facebook')),
       accentColor: str(s.get('club.color_accent')),
       backgroundColor: str(s.get('club.color_background')),
+      contentLocales: contentLocalesOf(s.get('club.content_locales')),
     },
     ...(await publicClubMedia(tx, media)),
     // A new gym has no hours yet: all seven days are listed (closed) until the owner sets them.
@@ -137,6 +148,8 @@ export function createClubService(db: Kysely<DB>, media: MediaStore) {
           const value = field === 'tagline' ? tagline : (b[field as keyof ClubProfileBody] ?? null);
           await setSetting(tx, actor, key, value);
         }
+        if (b.contentLocales)
+          await setSetting(tx, actor, 'club.content_locales', contentLocalesOf(b.contentLocales));
         await writeAudit(tx, actor, req, {
           action: 'club.update',
           entityType: 'settings',

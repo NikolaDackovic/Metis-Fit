@@ -1,3 +1,5 @@
+import { normalizeLocaleParam, type ContentLang } from '@grit/validation';
+import { gymContentLocale } from './shared/content-locale';
 import { sql } from 'kysely';
 import cors from 'cors';
 import express, { type NextFunction, type Request, type Response } from 'express';
@@ -111,6 +113,11 @@ function mount(router: express.Router, route: RouteDef, deps: AppDeps): void {
 
         const params = route.params ? route.params.parse(req.params) : {};
         const query = route.query ? route.query.parse(req.query) : {};
+        // The gym's own content: its language, else English, else Serbian (see content-locale).
+        const shape = (route.query as { shape?: Record<string, unknown> } | undefined)?.shape;
+        const q = query as { locale?: ContentLang };
+        if (shape?.locale === normalizeLocaleParam && q.locale)
+          q.locale = await gymContentLocale(deps.db, clubId, q.locale);
         const body = route.body ? route.body.parse(req.body ?? {}) : undefined;
 
         const result = await route.handler({ params, query, body, actor, deps, req, res });
