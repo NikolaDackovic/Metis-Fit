@@ -2040,7 +2040,8 @@
     "errors": {
       "new_version": "Der Admin-Bereich wurde auf eine neue Version aktualisiert.",
       "reload_hint": "Lade die Seite neu, um die neueste Version zu laden.",
-      "reload": "Seite neu laden"
+      "reload": "Seite neu laden",
+      "retry": "Erneut versuchen"
     },
     "roles": {
       "owner": "Inhaber",

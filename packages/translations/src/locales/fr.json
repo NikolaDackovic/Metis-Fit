@@ -2066,7 +2066,8 @@
     "errors": {
       "new_version": "L’administration a été mise à jour vers une nouvelle version.",
       "reload_hint": "Recharge la page pour obtenir la dernière version.",
-      "reload": "Recharger la page"
+      "reload": "Recharger la page",
+      "retry": "Réessayer"
     },
     "roles": {
       "owner": "Propriétaire",

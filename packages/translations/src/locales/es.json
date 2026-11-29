@@ -2041,7 +2041,8 @@
     "errors": {
       "new_version": "El panel se actualizó a una nueva versión.",
       "reload_hint": "Recarga la página para cargar la última versión.",
-      "reload": "Recargar página"
+      "reload": "Recargar página",
+      "retry": "Reintentar"
     },
     "roles": {
       "owner": "Propietario",

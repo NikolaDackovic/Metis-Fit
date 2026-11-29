@@ -1762,7 +1762,8 @@
     "errors": {
       "new_version": "The admin was updated to a new version.",
       "reload_hint": "Reload the page to get the latest version.",
-      "reload": "Reload page"
+      "reload": "Reload page",
+      "retry": "Try again"
     },
     "settings": {
       "title": "Settings",

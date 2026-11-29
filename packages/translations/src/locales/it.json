@@ -2041,7 +2041,8 @@
     "errors": {
       "new_version": "Il pannello è stato aggiornato a una nuova versione.",
       "reload_hint": "Ricarica la pagina per avere l’ultima versione.",
-      "reload": "Ricarica pagina"
+      "reload": "Ricarica pagina",
+      "retry": "Riprova"
     },
     "roles": {
       "owner": "Titolare",

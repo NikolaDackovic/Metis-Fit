@@ -52,7 +52,7 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
       <p className="font-semibold">{t(key, { defaultValue: t('errors.internal') })}</p>
       {onRetry && (
         <Button variant="secondary" size="sm" onClick={onRetry}>
-          {t('common.retry')}
+          {t('admin.errors.retry')}
         </Button>
       )}
     </div>

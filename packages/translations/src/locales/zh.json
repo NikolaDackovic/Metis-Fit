@@ -2014,7 +2014,8 @@
     "errors": {
       "new_version": "管理后台已更新到新版本。",
       "reload_hint": "请刷新页面以加载最新版本。",
-      "reload": "刷新页面"
+      "reload": "刷新页面",
+      "retry": "重试"
     },
     "roles": {
       "owner": "负责人",
