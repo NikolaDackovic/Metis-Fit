@@ -1,7 +1,7 @@
 // After `expo export --platform web`: tells the service worker (dist/sw.js) which app files to
 // save at install, so the app opens without internet. The version changes with the file list,
 // so each deploy installs a fresh copy and old copies are removed.
-const crypto = require('crypto');
+const { createHash } = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
@@ -32,8 +32,7 @@ const precache = [
 const sw = path.join(dist, 'sw.js');
 let src = fs.readFileSync(sw, 'utf8');
 // New app files or a changed worker: a new version (fresh copy installed, old one removed).
-const version = crypto
-  .createHash('sha256')
+const version = createHash('sha256')
   .update(src + precache.join('\n'))
   .digest('hex')
   .slice(0, 12);

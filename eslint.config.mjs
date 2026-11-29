@@ -1,5 +1,6 @@
 // Shared flat ESLint config for the whole monorepo.
 import js from '@eslint/js';
+import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
@@ -28,5 +29,16 @@ export default tseslint.config(
       '@typescript-eslint/consistent-type-imports': 'error',
       'no-console': ['error', { allow: ['warn', 'error'] }],
     },
+  },
+  // Service workers run in the browser's worker scope.
+  {
+    files: ['**/public/sw.js'],
+    languageOptions: { globals: globals.serviceworker },
+  },
+  // Build scripts (CommonJS, Node): require and console output are fine there.
+  {
+    files: ['**/scripts/**/*.cjs'],
+    languageOptions: { globals: globals.node, sourceType: 'commonjs' },
+    rules: { '@typescript-eslint/no-require-imports': 'off', 'no-console': 'off' },
   },
 );
