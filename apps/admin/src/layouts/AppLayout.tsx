@@ -72,6 +72,8 @@ const NAV: Array<{
   permission: string;
   /** Hidden for users who have this permission (they see the full version instead). */
   hideWith?: string;
+  /** Shown only to staff with the trainer role (their own schedule and earnings). */
+  trainerOnly?: boolean;
 }> = [
   {
     to: '/dashboard',
@@ -144,6 +146,7 @@ const NAV: Array<{
   },
   {
     to: '/my-schedule',
+    trainerOnly: true,
     group: 'training',
     label: 'admin.nav.my_schedule',
     icon: CalendarRange,
@@ -208,6 +211,7 @@ const NAV: Array<{
   },
   {
     to: '/my-earnings',
+    trainerOnly: true,
     group: 'training',
     label: 'admin.nav.my_earnings',
     icon: Wallet,
@@ -360,7 +364,9 @@ export function AppLayout() {
   const items = NAV.filter(
     (n) =>
       (n.permission === 'platform' ? Boolean(me?.isPlatformAdmin) : can(n.permission)) &&
-      !(n.hideWith && can(n.hideWith)),
+      !(n.hideWith && can(n.hideWith)) &&
+      // 'My schedule' and 'My earnings' only for people who work as trainers.
+      !(n.trainerOnly && !me?.roles.includes('trainer')),
   );
   const alerts = useAlertCount(can('alerts.read'));
   const [accountOpen, setAccountOpen] = useState(false);

@@ -129,3 +129,13 @@
     display: none;
   }
 }
+
+/* Saved passwords filled in by the browser keep the dark field instead of a light blue one. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-text-primary);
+  caret-color: var(--color-text-primary);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-bg-surface2) inset;
+  transition: background-color 9999s;
+}

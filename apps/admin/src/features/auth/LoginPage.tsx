@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Eye, EyeOff } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -56,6 +57,7 @@ export function LoginPage() {
 function PasswordLogin() {
   const { t } = useTranslation();
   const [error, setError] = useState<string | null>(null);
+  const [shown, setShown] = useState(false);
   const form = useForm({
     resolver: zodResolver(schema),
     defaultValues: { email: '', password: '' },
@@ -78,12 +80,24 @@ function PasswordLogin() {
       </Field>
       <Field label={t('admin.login.password')} error={form.formState.errors.password?.message}>
         {(p) => (
-          <Input
-            {...p}
-            type="password"
-            autoComplete="current-password"
-            {...form.register('password')}
-          />
+          <div className="relative">
+            <Input
+              {...p}
+              type={shown ? 'text' : 'password'}
+              autoComplete="current-password"
+              className="pe-12"
+              {...form.register('password')}
+            />
+            {/* Show what was typed. */}
+            <button
+              type="button"
+              onClick={() => setShown((v) => !v)}
+              aria-label={t(shown ? 'app.auth.hide_password' : 'app.auth.show_password')}
+              className="absolute inset-y-0 end-0 flex w-11 items-center justify-center text-text-secondary hover:text-text-primary"
+            >
+              {shown ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
+            </button>
+          </div>
         )}
       </Field>
       {error && (
