@@ -59,7 +59,8 @@ export function InsideNow() {
               </div>
               {v.locker ? (
                 <Badge tone="accent">
-                  <KeyRound className="size-3" aria-hidden /> {v.locker.number}
+                  {/* Numbers repeat per changing room (men 19, women 19): show the room too. */}
+                  <KeyRound className="size-3" aria-hidden /> {v.locker.roomName} {v.locker.number}
                 </Badge>
               ) : (
                 <span className="text-xs text-text-muted">{t('admin.inside.no_locker')}</span>
