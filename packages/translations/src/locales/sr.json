@@ -2972,7 +2972,14 @@
       "level_label": "Iskustvo",
       "safety_beginner": "Kilaže su namerno lakše. Prvu seriju radi kao zagrevanje. Ako na kraju serije možeš još 3 ili više ponavljanja, sledeći put dodaj 2,5 kg. Ako gubiš tehniku ili nešto boli, smanji težinu i pitaj trenera.",
       "safety": "Kilaže su iz tvojih prošlih treninga. Prilagodi ih sa + i - dok treniraš.",
-      "complete_profile": "Upiši pol, datum rođenja, iskustvo i težinu (Napredak, merenje) za preciznije kilaže."
+      "complete_profile": "Upiši pol, datum rođenja, iskustvo i težinu (Napredak, merenje) za preciznije kilaže.",
+      "style_label": "Vrsta treninga",
+      "style": {
+        "circuit": "Kružni",
+        "sets": "Klasični (serije)"
+      },
+      "circuit_how": "Uradi sve vežbe redom sa 15 s pauze, to je jedan krug. Ukupno {{rounds}} kruga, pauza {{rest}} između krugova.",
+      "warm_up": "Zagrevanje"
     },
     "food": {
       "title": "Dnevnik ishrane",

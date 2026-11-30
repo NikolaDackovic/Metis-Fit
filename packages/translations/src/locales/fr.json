@@ -680,7 +680,14 @@
       "level_label": "Expérience",
       "safety_beginner": "Les charges sont volontairement légères. Fais la première série en échauffement. S'il te reste 3 répétitions ou plus en fin de série, ajoute 2,5 kg la prochaine fois. Si la technique se dégrade ou si tu as mal, allège et demande à un coach.",
       "safety": "Les charges viennent de tes séances passées. Ajuste-les avec + et -.",
-      "complete_profile": "Ajoute sexe, date de naissance, expérience et poids pour des charges plus précises."
+      "complete_profile": "Ajoute sexe, date de naissance, expérience et poids pour des charges plus précises.",
+      "style_label": "Type d'entraînement",
+      "style": {
+        "circuit": "Circuit",
+        "sets": "Classique (séries)"
+      },
+      "circuit_how": "Enchaîne tous les exercices avec 15 s de pause, c'est un tour. {{rounds}} tours au total, {{rest}} de repos entre les tours.",
+      "warm_up": "Échauffement"
     },
     "food": {
       "title": "Journal alimentaire",

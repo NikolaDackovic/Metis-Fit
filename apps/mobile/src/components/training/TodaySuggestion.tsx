@@ -12,12 +12,13 @@ import {
 } from '@grit/validation';
 import { useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { Info, Play, Shuffle, Sparkles, UserRound } from 'lucide-react-native';
+import { Flame, Info, Play, Repeat, Shuffle, Sparkles, UserRound } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button, Card, SectionTitle } from '@/components/ui';
 import { api } from '@/lib/api';
+import { useRestTimer } from '@/lib/rest-timer';
 import { useMe } from '@/lib/queries';
 import { formatDuration, useLibrary } from '@/lib/training';
 import { useWorkout } from '@/lib/workout-store';
@@ -82,6 +83,8 @@ export function TodaySuggestion({ history }: { history: WorkoutSummaryDto[] }) {
   const level: SuggestLevel = levelPick ?? me?.trainingLevel ?? 'beginner';
   const [minutes, setMinutes] = useState<number>(45);
   const [shuffle, setShuffle] = useState(0);
+  // Circuit by default: all exercises in a row with short breaks, easy to follow for anyone.
+  const [style, setStyle] = useState<'circuit' | 'sets'>('circuit');
   const today = new Date().toISOString().slice(0, 10);
 
   const bodyWeightKg = progress?.latestMeasurement?.weightKg ?? null;
@@ -114,8 +117,9 @@ export function TodaySuggestion({ history }: { history: WorkoutSummaryDto[] }) {
       recentDays,
       seed: `${today}#${shuffle}`,
       load,
+      circuit: style === 'circuit',
     });
-  }, [lib.data, history, focus, level, minutes, today, shuffle, load]);
+  }, [lib.data, history, focus, level, minutes, today, shuffle, load, style]);
 
   if (!suggestion) return null;
   // Missing details make the starting weights less personal: say what to add.
@@ -125,6 +129,15 @@ export function TodaySuggestion({ history }: { history: WorkoutSummaryDto[] }) {
     <>
       <SectionTitle>{t('app.suggest.title')}</SectionTitle>
       <Card style={{ gap: 14 }}>
+        <View style={{ gap: 8 }}>
+          <Text style={type.label}>{t('app.suggest.style_label')}</Text>
+          <Chips
+            value={style}
+            options={['circuit', 'sets'] as const}
+            label={(v) => t(`app.suggest.style.${v}`)}
+            onChange={setStyle}
+          />
+        </View>
         <View style={{ gap: 8 }}>
           <Text style={type.label}>{t('app.suggest.what')}</Text>
           <Chips
@@ -172,6 +185,28 @@ export function TodaySuggestion({ history }: { history: WorkoutSummaryDto[] }) {
           </Pressable>
         </View>
 
+        {suggestion.circuit && (
+          <View style={styles.circuit}>
+            <Repeat size={18} color={color.accent[400]} />
+            <Text style={[type.bodySm, { flex: 1, color: color.text.primary }]}>
+              {t('app.suggest.circuit_how', {
+                rounds: suggestion.circuit.rounds,
+                rest: formatDuration(suggestion.circuit.restBetweenRoundsS),
+              })}
+            </Text>
+          </View>
+        )}
+        {suggestion.warmUp && (
+          <View style={styles.item}>
+            <Flame size={16} color={color.status.warning} />
+            <Text style={[type.body, { flex: 1 }]} numberOfLines={2}>
+              {t('app.suggest.warm_up')}: {suggestion.warmUp.name}
+            </Text>
+            <Text style={styles.prescription}>
+              {t('app.suggest.minutes', { count: suggestion.warmUp.minutes })}
+            </Text>
+          </View>
+        )}
         {suggestion.items.length ? (
           <View style={{ gap: 2 }}>
             {suggestion.items.map((it) => (
@@ -188,7 +223,9 @@ export function TodaySuggestion({ history }: { history: WorkoutSummaryDto[] }) {
                 </Text>
                 <View style={{ alignItems: 'flex-end' }}>
                   <Text style={styles.prescription}>
-                    {it.sets} × {it.targetReps ?? it.reps}
+                    {suggestion.circuit
+                      ? `${it.targetReps && !/s$/.test(it.reps) ? it.targetReps : it.reps}`
+                      : `${it.sets} × ${it.targetReps ?? it.reps}`}
                     {it.weightKg != null ? ` · ${String(it.weightKg).replace('.', ',')} kg` : ''}
                   </Text>
                   <Text style={styles.rest}>⏱ {formatDuration(it.restS)}</Text>
@@ -224,14 +261,26 @@ export function TodaySuggestion({ history }: { history: WorkoutSummaryDto[] }) {
             label={t('app.suggest.start')}
             icon={Play}
             onPress={() => {
-              useWorkout.getState().startFromPlan(
-                suggestion.items.map((it) => ({
+              // The rest timer follows the plan: short breaks in a circuit, normal ones otherwise.
+              useRestTimer.getState().setSeconds(suggestion.items[0]!.restS);
+              useWorkout.getState().startFromPlan([
+                ...(suggestion.warmUp
+                  ? [
+                      {
+                        exerciseId: suggestion.warmUp.exerciseId,
+                        sets: 1,
+                        weightKg: null,
+                        reps: null,
+                      },
+                    ]
+                  : []),
+                ...suggestion.items.map((it) => ({
                   exerciseId: it.exerciseId,
                   sets: it.sets,
                   weightKg: it.weightKg,
                   reps: it.targetReps,
                 })),
-              );
+              ]);
               router.push('/workout');
             }}
           />
@@ -272,4 +321,12 @@ const styles = StyleSheet.create({
   },
   rest: { fontFamily: fonts.medium, fontSize: 11, color: color.text.muted },
   note: { flexDirection: 'row', gap: 8, alignItems: 'flex-start' },
+  circuit: {
+    flexDirection: 'row',
+    gap: 10,
+    alignItems: 'center',
+    padding: 12,
+    borderRadius: radius.sm,
+    backgroundColor: color.accent.tint,
+  },
 });

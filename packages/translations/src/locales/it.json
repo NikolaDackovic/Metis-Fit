@@ -666,7 +666,14 @@
       "level_label": "Esperienza",
       "safety_beginner": "I carichi sono leggeri di proposito. La prima serie fa da riscaldamento. Se a fine serie ti avanzano 3 o più ripetizioni, aggiungi 2,5 kg la prossima volta. Se perdi la tecnica o senti dolore, alleggerisci e chiedi a un trainer.",
       "safety": "I carichi vengono dai tuoi allenamenti passati. Regolali con + e -.",
-      "complete_profile": "Aggiungi sesso, data di nascita, esperienza e peso per carichi più precisi."
+      "complete_profile": "Aggiungi sesso, data di nascita, esperienza e peso per carichi più precisi.",
+      "style_label": "Tipo di allenamento",
+      "style": {
+        "circuit": "Circuito",
+        "sets": "Classico (serie)"
+      },
+      "circuit_how": "Fai tutti gli esercizi di fila con 15 s di pausa: è un giro. {{rounds}} giri in totale, {{rest}} di recupero tra i giri.",
+      "warm_up": "Riscaldamento"
     },
     "food": {
       "title": "Diario alimentare",

@@ -2930,7 +2930,14 @@
       "level_label": "Experience",
       "safety_beginner": "Weights are on the light side on purpose. Use the first set as a warm-up. If you could do 3 or more extra reps at the end of a set, add 2.5 kg next time. If your form breaks down or something hurts, go lighter and ask a trainer.",
       "safety": "Weights come from your past workouts. Adjust them with + and - while you train.",
-      "complete_profile": "Add your gender, date of birth, experience and weight (Progress, measurement) for more accurate weights."
+      "complete_profile": "Add your gender, date of birth, experience and weight (Progress, measurement) for more accurate weights.",
+      "style_label": "Workout type",
+      "style": {
+        "circuit": "Circuit",
+        "sets": "Classic (sets)"
+      },
+      "circuit_how": "Do all exercises in a row with 15 s breaks, that is one round. {{rounds}} rounds in total, {{rest}} rest between rounds.",
+      "warm_up": "Warm-up"
     },
     "food": {
       "title": "Food diary",

@@ -41,6 +41,85 @@ const SLOTS: Record<SuggestFocus, string[]> = {
   core: ['core', 'core', 'full_body', 'core', 'glutes', 'cardio', 'core'],
   conditioning: ['full_body', 'cardio', 'core', 'full_body', 'cardio', 'core', 'full_body'],
 };
+/** Women most often start with glutes and legs: same muscles, a different order for full body. */
+const FEMALE_FULL_BODY = ['glutes', 'quads', 'back', 'hamstrings', 'shoulders', 'core', 'chest'];
+/**
+ * Exercises and machines women use most in the gym (glutes, legs, back, light upper body): with a
+ * female profile they are three times as likely to be picked, never forced.
+ */
+const FEMALE_FAVOURITES = new Set([
+  'hip_thrust',
+  'smith_hip_thrust',
+  'glute_bridge',
+  'single_leg_glute_bridge',
+  'glute_kickback',
+  'band_hip_extension',
+  'monster_walk',
+  'hip_abduction',
+  'hip_adduction',
+  'cable_pull_through',
+  'romanian_deadlift',
+  'dumbbell_stiff_leg_deadlift',
+  'leg_press',
+  'goblet_squat',
+  'dumbbell_squat',
+  'plie_squat',
+  'walking_lunge',
+  'reverse_lunge',
+  'dumbbell_lunge',
+  'step_up',
+  'step_up_knee_raise',
+  'seated_leg_curl',
+  'standing_leg_curl',
+  'ball_leg_curl',
+  'reverse_hyperextension',
+  'lat_pulldown',
+  'underhand_pulldown',
+  'seated_cable_row',
+  'machine_row',
+  'lateral_raise',
+  'incline_push_up',
+  'cable_crunch',
+  'exercise_ball_crunch',
+  'bodyweight_squat',
+]);
+/**
+ * Circuit: every exercise once in a row with a short break, then a longer rest and the next round.
+ * Only moves that are safe to do tired and quick to set up (no heavy barbell on a rack).
+ */
+const CIRCUIT_ROUNDS: Record<SuggestLevel, number> = { beginner: 2, intermediate: 3, advanced: 4 };
+const CIRCUIT_REST_BETWEEN_ROUNDS_S: Record<SuggestLevel, number> = {
+  beginner: 120,
+  intermediate: 90,
+  advanced: 60,
+};
+const CIRCUIT_SKIP_EQUIPMENT = new Set(['racks_benches']);
+const CIRCUIT_SKIP = new Set([
+  'back_squat',
+  'front_squat',
+  'deadlift',
+  'sumo_deadlift',
+  'rack_pull',
+  'power_clean',
+  'push_press',
+  'good_morning',
+  'barbell_row',
+  't_bar_row',
+  'barbell_shrug',
+  'turkish_get_up',
+  'hack_squat',
+]);
+/** Warm-up first in a circuit: a few easy minutes of cardio. */
+const WARM_UPS = [
+  'treadmill_walk',
+  'treadmill_jog',
+  'stationary_bike',
+  'recumbent_bike',
+  'elliptical',
+  'rowing',
+  'butt_kicks',
+  'fast_skipping',
+];
 const SLOT_COUNT: Record<number, number> = { 30: 4, 45: 5, 60: 6 };
 const DOSE: Record<SuggestLevel, { sets: number; reps: string; restS: number }> = {
   beginner: { sets: 3, reps: '10-12', restS: 60 },
@@ -63,6 +142,8 @@ export interface SuggestOptions {
   seed: string;
   /** For a starting weight per exercise (see suggestLoad). */
   load?: LoadContext;
+  /** Circuit training: rounds of all exercises with short breaks (plus a warm-up). */
+  circuit?: boolean;
 }
 export interface SuggestedItem {
   exerciseId: string;
@@ -79,6 +160,10 @@ export interface SuggestedItem {
 export interface Suggestion {
   focus: SuggestFocus;
   items: SuggestedItem[];
+  /** Set for a circuit: how many rounds and the rest after each round. */
+  circuit: { rounds: number; restBetweenRoundsS: number } | null;
+  /** Easy cardio to start with (circuit only); not counted in the rounds. */
+  warmUp: { exerciseId: string; name: string; minutes: number } | null;
 }
 
 function rng(seed: string) {
@@ -137,13 +222,27 @@ export function suggestWorkout(library: ExerciseDto[], opts: SuggestOptions): Su
         ? ['strength', 'crossfit', 'mobility', 'cardio']
         : ['strength', 'crossfit', 'mobility'],
   );
-  const pool = library.filter((e) => e.isActive && allowed.has(e.category));
+  const circuit = Boolean(opts.circuit);
+  if (circuit) allowed.add('cardio');
+  const female = opts.load?.gender === 'female';
+  const pool = library.filter(
+    (e) =>
+      e.isActive &&
+      allowed.has(e.category) &&
+      !(
+        circuit &&
+        (CIRCUIT_SKIP.has(e.key) ||
+          (e.equipmentCategoryKey != null && CIRCUIT_SKIP_EQUIPMENT.has(e.equipmentCategoryKey)) ||
+          WARM_UPS.includes(e.key))
+      ),
+  );
   const used = new Set<string>();
   const items: SuggestedItem[] = [];
   const count = SLOT_COUNT[opts.minutes] ?? 5;
   const dose = DOSE[opts.level];
 
-  for (const muscle of SLOTS[focus]) {
+  const slots = female && focus === 'full_body' ? FEMALE_FULL_BODY : SLOTS[focus];
+  for (const muscle of slots) {
     if (items.length >= count) break;
     const primary = pool.filter(
       (e) => !used.has(e.id) && e.muscles.some((m) => m.key === muscle && m.primary),
@@ -152,7 +251,11 @@ export function suggestWorkout(library: ExerciseDto[], opts: SuggestOptions): Su
       ? primary
       : pool.filter((e) => !used.has(e.id) && e.muscles.some((m) => m.key === muscle));
     if (!candidates.length) continue;
-    const pick = candidates[Math.floor(random() * candidates.length)]!;
+    // Favourites count three times in the draw for a female profile (still a varied pick).
+    const draw = female
+      ? candidates.flatMap((e) => (FEMALE_FAVOURITES.has(e.key) ? [e, e, e] : [e]))
+      : candidates;
+    const pick = draw[Math.floor(random() * draw.length)]!;
     used.add(pick.id);
     const timed = pick.tracking !== 'weight_reps' && pick.tracking !== 'reps';
     const load = opts.load ? suggestLoad(pick, opts.load) : null;
@@ -160,14 +263,30 @@ export function suggestWorkout(library: ExerciseDto[], opts: SuggestOptions): Su
       exerciseId: pick.id,
       name: pick.name,
       muscle,
-      sets: dose.sets,
-      reps: timed ? TIMED_DOSE[opts.level] : dose.reps,
-      restS: timed ? 60 : dose.restS,
+      sets: circuit ? CIRCUIT_ROUNDS[opts.level] : dose.sets,
+      reps: timed ? TIMED_DOSE[opts.level] : circuit ? '12' : dose.reps,
+      restS: circuit ? 15 : timed ? 60 : dose.restS,
       targetReps: timed ? null : (load?.reps ?? TARGET_REPS[opts.level]),
       weightKg: load?.weightKg ?? null,
     });
   }
-  return { focus, items };
+  let warmUp: Suggestion['warmUp'] = null;
+  if (circuit) {
+    const options = library.filter((e) => e.isActive && WARM_UPS.includes(e.key));
+    const w = options.length ? options[Math.floor(random() * options.length)]! : null;
+    if (w) warmUp = { exerciseId: w.id, name: w.name, minutes: 5 };
+  }
+  return {
+    focus,
+    items,
+    circuit: circuit
+      ? {
+          rounds: CIRCUIT_ROUNDS[opts.level],
+          restBetweenRoundsS: CIRCUIT_REST_BETWEEN_ROUNDS_S[opts.level],
+        }
+      : null,
+    warmUp,
+  };
 }
 
 // ── Starting weights ─────────────────────────────────────────────────────────────────────────
@@ -235,7 +354,34 @@ const BW_SHARE: Record<string, number> = {
   hip_adduction: 0.4,
   step_up: 0.08,
   cable_crunch: 0.25,
+  kettlebell_sumo_high_pull: 0.12,
+  kettlebell_row: 0.15,
+  kettlebell_press: 0.1,
+  kettlebell_front_squat: 0.12,
+  renegade_row: 0.08,
+  dumbbell_squat: 0.12,
+  dumbbell_stiff_leg_deadlift: 0.15,
+  standing_dumbbell_press: 0.1,
+  dumbbell_side_bend: 0.15,
+  dumbbell_calf_raise: 0.15,
+  dumbbell_clean: 0.1,
+  dumbbell_floor_press: 0.12,
+  zottman_curl: 0.07,
+  lying_dumbbell_triceps_extension: 0.06,
+  standing_leg_curl: 0.1,
+  smith_hip_thrust: 0.6,
+  underhand_pulldown: 0.45,
+  reverse_grip_pushdown: 0.15,
+  cable_chest_press: 0.12,
+  machine_high_row: 0.4,
+  machine_row: 0.4,
+  machine_biceps_curl: 0.15,
+  machine_triceps_extension: 0.2,
+  ab_crunch_machine: 0.25,
 };
+/** Lower-body lifts: women are relatively stronger here than in the upper body. */
+const LOWER_BODY =
+  /squat|deadlift|leg_|lunge|hip_|glute|step_up|calf|good_morning|pull_through|hyperextension/;
 const LEVEL_FACTOR: Record<SuggestLevel, number> = {
   beginner: 1,
   intermediate: 1.4,
@@ -283,7 +429,8 @@ export function suggestLoad(
         ? 65
         : 80;
   let kg = body * share * LEVEL_FACTOR[ctx.level];
-  if (ctx.gender === 'female') kg *= 0.7;
+  // Women start lighter: about 80% for legs and glutes, 60% for the upper body.
+  if (ctx.gender === 'female') kg *= LOWER_BODY.test(e.key) ? 0.8 : 0.6;
   if (ctx.age && ctx.age >= 50) kg *= 0.85;
   if (ctx.age && ctx.age < 16) kg *= 0.7;
   return { weightKg: roundLoad(kg), reps };

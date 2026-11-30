@@ -4,7 +4,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 /** Rest lengths offered after a set (seconds); 0 = no automatic rest. */
-export const REST_CHOICES = [0, 45, 60, 90, 120, 180] as const;
+export const REST_CHOICES = [0, 15, 30, 45, 60, 90, 120, 180] as const;
 
 interface RestState {
   /** Chosen rest after each finished set (remembered on the device). */

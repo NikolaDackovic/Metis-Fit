@@ -666,7 +666,14 @@
       "level_label": "Experiencia",
       "safety_beginner": "Los pesos son ligeros a propósito. Usa la primera serie como calentamiento. Si al final te sobran 3 o más repeticiones, sube 2,5 kg la próxima vez. Si pierdes la técnica o algo duele, baja el peso y pregunta a un entrenador.",
       "safety": "Los pesos salen de tus entrenamientos anteriores. Ajústalos con + y -.",
-      "complete_profile": "Añade sexo, fecha de nacimiento, experiencia y peso para pesos más precisos."
+      "complete_profile": "Añade sexo, fecha de nacimiento, experiencia y peso para pesos más precisos.",
+      "style_label": "Tipo de entrenamiento",
+      "style": {
+        "circuit": "Circuito",
+        "sets": "Clásico (series)"
+      },
+      "circuit_how": "Haz todos los ejercicios seguidos con 15 s de pausa, eso es una vuelta. {{rounds}} vueltas en total, {{rest}} de descanso entre vueltas.",
+      "warm_up": "Calentamiento"
     },
     "food": {
       "title": "Diario de comidas",

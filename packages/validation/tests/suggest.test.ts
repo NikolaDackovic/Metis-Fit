@@ -75,6 +75,35 @@ describe('workout suggestion', () => {
   });
 });
 
+describe('circuit training', () => {
+  const lib = [
+    ...library,
+    { ...ex('back_squat', 'quads'), equipmentCategoryKey: 'racks_benches' },
+    ex('treadmill_walk', 'cardio', 'cardio'),
+  ];
+  it('gives rounds with short breaks, a warm-up, and no heavy rack lifts', () => {
+    const s = suggestWorkout(lib, {
+      focus: 'full_body',
+      level: 'intermediate',
+      minutes: 45,
+      seed: 'c',
+      circuit: true,
+    });
+    expect(s.circuit).toEqual({ rounds: 3, restBetweenRoundsS: 90 });
+    expect(s.warmUp?.name).toBe('treadmill_walk');
+    expect(s.items.every((i) => i.sets === 3 && i.restS === 15)).toBe(true);
+    expect(s.items.some((i) => i.name === 'back_squat' || i.name === 'treadmill_walk')).toBe(false);
+    const normal = suggestWorkout(lib, {
+      focus: 'full_body',
+      level: 'intermediate',
+      minutes: 45,
+      seed: 'c',
+    });
+    expect(normal.circuit).toBeNull();
+    expect(normal.warmUp).toBeNull();
+  });
+});
+
 describe('suggested weights', () => {
   const bench = { id: 'b', key: 'bench_press', tracking: 'weight_reps' as const };
   it('starts cautiously from body weight, gender, age and experience', () => {
@@ -83,7 +112,12 @@ describe('suggested weights', () => {
       reps: 10,
     });
     const woman = suggestLoad(bench, { level: 'beginner', gender: 'female', bodyWeightKg: 60 });
-    expect(woman.weightKg).toBe(17.5);
+    expect(woman.weightKg).toBe(15); // upper body: 60%
+    // Legs and glutes: 80% (women are relatively stronger in the lower body).
+    const legPress = { id: 'lp', key: 'leg_press', tracking: 'weight_reps' as const };
+    expect(
+      suggestLoad(legPress, { level: 'beginner', gender: 'female', bodyWeightKg: 60 }).weightKg,
+    ).toBe(47.5);
     const older = suggestLoad(bench, {
       level: 'beginner',
       gender: 'male',

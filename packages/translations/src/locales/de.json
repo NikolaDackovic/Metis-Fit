@@ -665,7 +665,14 @@
       "level_label": "Erfahrung",
       "safety_beginner": "Die Gewichte sind bewusst leicht. Nutze den ersten Satz zum Aufwärmen. Schaffst du am Ende 3 oder mehr Wiederholungen extra, nimm nächstes Mal 2,5 kg mehr. Leidet die Technik oder tut etwas weh, nimm weniger und frag einen Trainer.",
       "safety": "Die Gewichte stammen aus deinen letzten Trainings. Passe sie mit + und - an.",
-      "complete_profile": "Gib Geschlecht, Geburtsdatum, Erfahrung und Gewicht an, damit die Gewichte genauer werden."
+      "complete_profile": "Gib Geschlecht, Geburtsdatum, Erfahrung und Gewicht an, damit die Gewichte genauer werden.",
+      "style_label": "Trainingsart",
+      "style": {
+        "circuit": "Zirkel",
+        "sets": "Klassisch (Sätze)"
+      },
+      "circuit_how": "Alle Übungen nacheinander mit 15 s Pause, das ist eine Runde. Insgesamt {{rounds}} Runden, {{rest}} Pause zwischen den Runden.",
+      "warm_up": "Aufwärmen"
     },
     "food": {
       "title": "Ernährungstagebuch",
