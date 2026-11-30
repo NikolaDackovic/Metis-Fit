@@ -1,4 +1,5 @@
 import type {
+  ProgressDto,
   FoodDayDto,
   MyNutritionDto,
   NutritionPlanDto,
@@ -26,6 +27,7 @@ import { api, ApiError } from '@/lib/api';
 import { clubToday } from '@/lib/format';
 import { parseDecimal } from '@/lib/training';
 import { uuid } from '@/lib/workout-store';
+import { useMe } from '@/lib/queries';
 import { color, displayFont, fonts, radius, type } from '@/theme';
 
 type Draft = {
@@ -57,6 +59,17 @@ const EMPTY: Draft = {
   healthConditions: false,
 };
 const STEPS = 4;
+const ageFrom = (iso: string | null | undefined) => {
+  if (!iso) return null;
+  const b = new Date(iso);
+  const n = new Date();
+  return (
+    n.getFullYear() -
+    b.getFullYear() -
+    (n < new Date(n.getFullYear(), b.getMonth(), b.getDate()) ? 1 : 0)
+  );
+};
+const text = (n: number | null | undefined) => (n != null ? String(n).replace('.', ',') : '');
 const GOAL_ICON = { lose: TrendingDown, maintain: Scale, gain: Dumbbell } as const;
 
 /**
@@ -73,6 +86,37 @@ export default function NutritionScreen() {
   const [mode, setMode] = useState<'auto' | 'wizard'>('auto');
   const [step, setStep] = useState(0);
   const [d, setD] = useState<Draft>(EMPTY);
+  // Start from what is already known: the last plan's answers, then the fresher profile
+  // (sex, age from the birth date, height and weight from the last measurement). All editable.
+  const me = useMe().data;
+  const body = useQuery({
+    queryKey: ['me', 'progress'],
+    queryFn: () => api.get<ProgressDto>('/me/progress'),
+  }).data;
+  const prefilled = useRef(false);
+  useEffect(() => {
+    if (prefilled.current || !latest.isFetched || !me || !body) return;
+    prefilled.current = true;
+    const last = latest.data?.latest?.input;
+    const m = body.latestMeasurement;
+    const age = ageFrom(me.birthDate) ?? last?.age ?? null;
+    setD((cur) => ({
+      ...cur,
+      ...(last && {
+        goal: last.goal,
+        activity: last.activity,
+        trainingDays: last.trainingDays,
+        mealsPerDay: last.mealsPerDay,
+        restrictions: last.restrictions,
+        preferences: last.preferences ?? '',
+        targetWeightKg: text(last.targetWeightKg),
+      }),
+      sex: me.gender === 'male' || me.gender === 'female' ? me.gender : (last?.sex ?? null),
+      age: age != null ? String(age) : '',
+      heightCm: text(m?.heightCm ?? last?.heightCm),
+      weightKg: text(m?.weightKg ?? last?.weightKg),
+    }));
+  }, [latest.isFetched, latest.data, me, body]);
   const create = useMutation({
     mutationFn: () =>
       api.post<NutritionPlanDto>(`/me/nutrition-plans?locale=${i18n.language}`, {

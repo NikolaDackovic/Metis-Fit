@@ -12,7 +12,6 @@ import { withStaffTx, type Tx } from '../../database/tx';
 import type { Actor } from '../../middleware/auth';
 import { writeAudit } from '../../shared/audit';
 import { notFound } from '../../shared/errors';
-import { memberIdFor } from '../classes/bookings.service';
 import { createNutritionService } from './nutrition.service';
 import type { MealPlanner } from './meal-planner';
 import { assertCanPlan } from './workout-plans.service';
@@ -69,8 +68,14 @@ export function createMealPlanService(db: Kysely<DB>, planner: MealPlanner) {
     async mine(actor: Actor, locale: string): Promise<MyNutritionDto> {
       const latest = await createNutritionService(db, planner).latest(actor);
       return withStaffTx(db, async (tx) => {
-        const memberId = await memberIdFor(tx, actor);
-        const own = await memberPlan(tx, memberId);
+        // No gym needed: a trainer's plan only exists with a membership in this gym.
+        const member = await tx
+          .selectFrom('members')
+          .select('id')
+          .where('user_id', '=', actor.userId)
+          .where('deactivated_at', 'is', null)
+          .executeTakeFirst();
+        const own = member ? await memberPlan(tx, member.id) : null;
         if (own)
           return { latest, meals: own.content, source: 'trainer', trainerName: own.trainerName };
         const restrictions = latest?.input.restrictions ?? [];
@@ -84,7 +89,9 @@ export function createMealPlanService(db: Kysely<DB>, planner: MealPlanner) {
         // The gym's own example for this goal (if staff wrote one), else a day built from the meal
         // library: three options per meal, only what the member eats, portions for their
         // calories, a new mix each day.
-        const club = await editedTemplate(tx, latest?.input.goal ?? 'maintain', locale);
+        const club = member
+          ? await editedTemplate(tx, latest?.input.goal ?? 'maintain', locale)
+          : null;
         const today = new Date().toISOString().slice(0, 10);
         const example = club
           ? filterMealPlan(club, restrictions, locale)

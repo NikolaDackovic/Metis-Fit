@@ -324,3 +324,17 @@ describe('meal plans: trainer plan > AI > club example', () => {
     );
   });
 });
+
+describe('nutrition without a gym', () => {
+  it('an account in no gym makes a plan and gets a meal plan; it stays on the account', async () => {
+    const u = await h.user({});
+    const r = await h.http.post('/v1/me/nutrition-plans').set(u.auth).send(wizard());
+    expect(r.status).toBe(201);
+    const mine = await h.http.get('/v1/me/nutrition').set(u.auth);
+    expect(mine.status).toBe(200);
+    expect(mine.body.data.latest?.id).toBe(r.body.data.id);
+    expect(mine.body.data.meals).not.toBeNull();
+    const day = await h.http.get('/v1/me/food-log').query({ date: '2026-11-30' }).set(u.auth);
+    expect(day.body.data.targets?.kcal).toBe(r.body.data.targets.kcal);
+  });
+});

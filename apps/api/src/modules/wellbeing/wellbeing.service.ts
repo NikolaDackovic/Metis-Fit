@@ -231,7 +231,7 @@ export function createWellbeingService(db: Kysely<DB>) {
             (select round(avg(t.kcal)) from (select f.eaten_on, sum(f.kcal) as kcal from public.food_log_entries f
               where f.user_id = ${userId} and f.eaten_on between b.from_d and b.to_d group by 1) t) as avg_kcal,
             (select (n.targets ->> 'kcal') from public.nutrition_plans n
-              where n.member_id = ${memberId} order by n.created_at desc limit 1) as kcal_target,
+              where n.user_id = ${userId} order by n.created_at desc limit 1) as kcal_target,
             (select (select m1.weight_kg from public.body_measurements m1
                       where m1.user_id = ${userId} and m1.weight_kg is not null and m1.measured_on <= b.to_d
                       order by m1.measured_on desc limit 1)

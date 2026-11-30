@@ -10,7 +10,6 @@ import {
 import { withStaffTx } from '../../database/tx';
 import type { Actor } from '../../middleware/auth';
 import { AppError } from '../../shared/errors';
-import { memberIdFor } from '../classes/bookings.service';
 import type { MealPlanner } from './meal-planner';
 import { computeTargets } from './targets';
 
@@ -45,16 +44,16 @@ export function createNutritionService(db: Kysely<DB>, planner: MealPlanner) {
     ): Promise<NutritionPlanDto> {
       if (input.healthConditions)
         throw new AppError('BUSINESS_RULE', 'errors.nutrition.see_professional');
-      const memberId = await withStaffTx(db, async (tx) => {
-        const id = await memberIdFor(tx, actor);
+      // The plan is the account's (no gym needed), like workouts and the food log.
+      const userId = actor.userId;
+      await withStaffTx(db, async (tx) => {
         const { n, limit } = await sql<{ n: number; limit: number }>`
           select count(*)::int as n, public.setting_int('nutrition.daily_limit', 3) as limit
           from public.nutrition_plans
-          where member_id = ${id} and created_at > now() - interval '1 day'`
+          where user_id = ${userId} and created_at > now() - interval '1 day'`
           .execute(tx)
           .then((r) => r.rows[0]!);
         if (n >= limit) throw new AppError('RATE_LIMITED', 'errors.nutrition.daily_limit');
-        return id;
       });
       const targets = computeTargets(input);
       const ai = await planner({ input, targets, locale });
@@ -62,7 +61,7 @@ export function createNutritionService(db: Kysely<DB>, planner: MealPlanner) {
         const row = await tx
           .insertInto('nutrition_plans')
           .values({
-            member_id: memberId,
+            user_id: userId,
             input: JSON.stringify(input),
             targets: JSON.stringify(targets),
             meals: ai ? JSON.stringify(ai.plan) : null,
@@ -77,11 +76,10 @@ export function createNutritionService(db: Kysely<DB>, planner: MealPlanner) {
 
     latest: (actor: Actor): Promise<NutritionPlanDto | null> =>
       withStaffTx(db, async (tx) => {
-        const memberId = await memberIdFor(tx, actor);
         const row = await tx
           .selectFrom('nutrition_plans')
           .select(['id', 'created_at', 'status', 'input', 'targets', 'meals'])
-          .where('member_id', '=', memberId)
+          .where('user_id', '=', actor.userId)
           .orderBy('created_at', 'desc')
           .executeTakeFirst();
         return row ? toDto(row as Row) : null;

@@ -90,10 +90,8 @@ async function day(tx: Tx, userId: string, date: string): Promise<FoodDayDto> {
   const plan = await tx
     .selectFrom('nutrition_plans')
     .select('targets')
-    // The calculator's plan is stored with the membership in the current gym.
-    .where('member_id', 'in', (eb) =>
-      eb.selectFrom('members').select('id').where('user_id', '=', userId),
-    )
+    // The calculator's plan belongs to the account (any gym, or none).
+    .where('user_id', '=', userId)
     .orderBy('created_at', 'desc')
     .executeTakeFirst();
   const sum = (k: 'kcal' | 'proteinG' | 'carbsG' | 'fatG') =>

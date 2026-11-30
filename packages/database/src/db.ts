@@ -855,15 +855,14 @@ export interface Notifications {
 }
 
 export interface NutritionPlans {
-  club_id: Generated<string>;
   created_at: Generated<Timestamp>;
   id: Generated<string>;
   input: Json;
   meals: Json | null;
-  member_id: string;
   model: string | null;
   status: string;
   targets: Json;
+  user_id: string;
 }
 
 export interface NutritionTemplates {

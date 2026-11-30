@@ -17,7 +17,6 @@ import type { AuthAdmin } from '../staff/auth-admin';
  */
 const PERSONAL_TABLES = [
   'workout_plans', // exercises cascade
-  'nutrition_plans',
   'member_nutrition_plans',
   'member_consents',
   'member_notes',
@@ -36,7 +35,6 @@ const EXPORT_TABLES = [
   'attendance',
   'bookings',
   'workout_plans',
-  'nutrition_plans',
   'member_nutrition_plans',
   'member_consents',
   'loyalty_ledger',
@@ -56,6 +54,7 @@ const ACCOUNT_TABLES = [
   'daily_checkins',
   'activities',
   'training_checks',
+  'nutrition_plans',
 ] as const;
 
 async function rowsOf(tx: Tx, table: string, column: string, id: string) {
