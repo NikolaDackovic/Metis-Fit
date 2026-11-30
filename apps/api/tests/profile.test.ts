@@ -39,3 +39,21 @@ describe('own profile', () => {
     expect(del.body.data.avatarUrl).toBeNull();
   });
 });
+
+describe('Google account photo', () => {
+  it('only takes a photo from Google and never fails the request when it cannot be fetched', async () => {
+    const m = await h.user({});
+    const bad = await h.http
+      .put('/v1/me/avatar/google')
+      .set(m.auth)
+      .send({ url: 'https://evil.example.com/me.jpg' });
+    expect(bad.status).toBe(400);
+    // A Google address that cannot be downloaded here: no photo, but the profile still comes back.
+    const ok = await h.http
+      .put('/v1/me/avatar/google')
+      .set(m.auth)
+      .send({ url: 'https://lh3.googleusercontent.com/a/does-not-exist=s96-c' });
+    expect(ok.status).toBe(200);
+    expect(ok.body.data.avatarUrl).toBeNull();
+  });
+});

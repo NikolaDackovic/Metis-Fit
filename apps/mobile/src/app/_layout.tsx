@@ -1,3 +1,4 @@
+import type { MeDto } from '@grit/validation';
 import { scheme } from '@/lib/brand-boot';
 import {
   Montserrat_400Regular,
@@ -25,8 +26,8 @@ import type { i18n as I18n } from 'i18next';
 import { useEffect, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 import { I18nextProvider } from 'react-i18next';
-import { ApiError } from '@/lib/api';
-import { initAuth, useAuth } from '@/lib/auth';
+import { api, ApiError } from '@/lib/api';
+import { googlePictureUrl, initAuth, useAuth } from '@/lib/auth';
 import { NewPasswordScreen } from '@/components/auth/NewPasswordScreen';
 import { applyWebHead } from '@/lib/web-head';
 
@@ -35,7 +36,7 @@ import { rememberBrandColors } from '@/lib/brand-boot';
 import { setupI18n } from '@/lib/i18n';
 import { clubShortName, useClub, useMe } from '@/lib/queries';
 import { ensureOfflinePass } from '@/lib/offline-pass';
-import { onlineManager } from '@tanstack/react-query';
+import { onlineManager, useQueryClient } from '@tanstack/react-query';
 import { useWorkout } from '@/lib/workout-store';
 import { setClubName } from '@grit/translations/core';
 import { useTranslation } from 'react-i18next';
@@ -112,6 +113,29 @@ function SparePass() {
       off();
     };
   }, [userId]);
+  return null;
+}
+
+/**
+ * First sign-in with Google: the Google account photo becomes the profile photo (once, and only
+ * when there is none; a photo the member sets later always wins).
+ */
+function GooglePhoto() {
+  const me = useMe().data;
+  const qc = useQueryClient();
+  const needs = Boolean(me && !me.avatarUrl);
+  useEffect(() => {
+    if (!needs) return;
+    let done = false;
+    void googlePictureUrl().then(async (url) => {
+      if (!url || done) return;
+      const d = await api.put<MeDto>('/me/avatar/google', { url }).catch(() => null);
+      if (d) qc.setQueryData(['me'], d);
+    });
+    return () => {
+      done = true;
+    };
+  }, [needs, qc]);
   return null;
 }
 
@@ -202,6 +226,7 @@ export default function RootLayout() {
       <CacheProvider>
         <ClubName />
         {status === 'signedIn' && <SparePass />}
+        {status === 'signedIn' && <GooglePhoto />}
         <StatusBar style={scheme === 'light' ? 'dark' : 'light'} />
         <Stack
           screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.bg.base } }}

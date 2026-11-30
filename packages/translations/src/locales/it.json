@@ -1514,6 +1514,23 @@
       "yes": "Sì, fatto",
       "no": "No, saltato",
       "kcal": "Conta circa {{kcal}} kcal bruciate."
+    },
+    "gym": {
+      "directions": "Indicazioni",
+      "call": "Chiama",
+      "website": "Sito",
+      "where": "Dove si trova",
+      "hours": "Orari",
+      "closed": "Chiuso",
+      "photos": "Foto",
+      "contact": "Contatti",
+      "is_current": "Questa è la tua palestra attuale",
+      "choose": "Scegli questa palestra",
+      "choose_hint": "Scegliendola vedi orari dei corsi, bar e tutto sulla palestra. Allenamento, alimentazione e progressi restano tuoi in ogni palestra.",
+      "choose_title": "Scegli la tua palestra",
+      "choose_text": "Guarda le palestre, le foto, gli orari e come arrivarci. Intanto tutto ciò che è personale funziona: allenamento, alimentazione, La mia giornata e progressi.",
+      "explore_intro": "Esplora le palestre: foto, orari, posizione e come arrivarci. Scegli quella giusta per te.",
+      "classes_text": "Vedi gli orari dei corsi quando scegli una palestra. Il tuo allenamento e i progressi funzionano anche senza."
     }
   },
   "errors": {

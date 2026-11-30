@@ -12,6 +12,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Avatar } from '@/components/Avatar';
 import { BusyCard } from '@/components/BusyCard';
 import { CaloriesCard } from '@/components/CaloriesCard';
+import { ChooseGymCard } from '@/components/ChooseGymCard';
 import { ChallengesCard } from '@/components/ChallengesCard';
 import { ProfileOverview } from '@/components/ProfileOverview';
 import { TrainingCheckCard } from '@/components/TrainingCheckCard';
@@ -23,6 +24,7 @@ import { Button, Card, EmptyState, ErrorNote, Screen, Skeleton } from '@/compone
 import { useAppMode } from '@/lib/app-mode';
 import { greetingKey } from '@/lib/format';
 import { useNotifications } from '@/lib/notifications';
+import { useGymChoice } from '@/lib/gym-choice';
 import { currentMembership, useClub, useMe, useMyMemberships, useMyVisits } from '@/lib/queries';
 import { color, fonts, type } from '@/theme';
 
@@ -36,6 +38,7 @@ export default function HomeScreen() {
   const linked = Boolean(me.data?.member);
   const unread = useNotifications().data?.unread ?? 0;
   const appMode = useAppMode();
+  const choice = useGymChoice();
 
   const refreshing = me.isFetching || memberships.isFetching || visits.isFetching;
   const refresh = () => {
@@ -92,6 +95,12 @@ export default function HomeScreen() {
 
       {me.isPending || (linked && memberships.isPending) ? (
         <Skeleton height={260} />
+      ) : !choice.chosen ? (
+        choice.ready ? (
+          <ChooseGymCard />
+        ) : (
+          <Skeleton height={200} />
+        )
       ) : !linked ? (
         <Card style={styles.cta}>
           <Link2 size={26} color={color.accent[400]} />
@@ -155,7 +164,7 @@ export default function HomeScreen() {
 
       {me.data && linked && <ProfileOverview linked showMembership={false} />}
 
-      <BusyCard />
+      {choice.chosen && <BusyCard />}
 
       {linked && <ChallengesCard />}
     </Screen>

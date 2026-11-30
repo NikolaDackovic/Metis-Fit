@@ -29,6 +29,18 @@ export const updateMeBody = z
   .refine((v) => Object.keys(v).length > 0, { error: 'validation.empty_update' });
 export type UpdateMeBody = z.infer<typeof updateMeBody>;
 
+/** Sign-in with Google: the account photo from Google (only Google's image host is accepted). */
+export const googleAvatarBody = z
+  .object({
+    url: z
+      .url()
+      .max(1000)
+      .refine((u) => /^https:\/\/[a-z0-9-]+\.googleusercontent\.com\//i.test(u), {
+        error: 'validation.invalid_url',
+      }),
+  })
+  .strict();
+
 export const meDto = z.object({
   id: uuid,
   firstName: z.string(),

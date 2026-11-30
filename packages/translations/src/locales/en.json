@@ -3841,6 +3841,23 @@
       "yes": "Yes, done",
       "no": "No, skipped",
       "kcal": "Counts about {{kcal}} kcal burned."
+    },
+    "gym": {
+      "directions": "Directions",
+      "call": "Call",
+      "website": "Website",
+      "where": "Where it is",
+      "hours": "Opening hours",
+      "closed": "Closed",
+      "photos": "Photos",
+      "contact": "Contact",
+      "is_current": "This is your current gym",
+      "choose": "Choose this gym",
+      "choose_hint": "Choosing it shows its schedule, café and everything about it. Your training, food and progress stay yours in every gym.",
+      "choose_title": "Choose your gym",
+      "choose_text": "Look at the gyms, their photos, hours and how to get there. Until then everything personal works: training, food, My day and progress.",
+      "explore_intro": "Explore gyms: photos, opening hours, where they are and how to get there. Choose the one that suits you.",
+      "classes_text": "You see the group class schedule once you choose a gym. Your own training and progress work without one."
     }
   },
   "equipment": {

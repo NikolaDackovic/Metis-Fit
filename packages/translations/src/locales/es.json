@@ -1514,6 +1514,23 @@
       "yes": "Sí, hecho",
       "no": "No, me lo salté",
       "kcal": "Cuenta unas {{kcal}} kcal quemadas."
+    },
+    "gym": {
+      "directions": "Cómo llegar",
+      "call": "Llamar",
+      "website": "Web",
+      "where": "Dónde está",
+      "hours": "Horario",
+      "closed": "Cerrado",
+      "photos": "Fotos",
+      "contact": "Contacto",
+      "is_current": "Este es tu gimnasio actual",
+      "choose": "Elegir este gimnasio",
+      "choose_hint": "Al elegirlo ves su horario de clases, cafetería y todo sobre él. Tu entrenamiento, comida y progreso siguen siendo tuyos en cualquier gimnasio.",
+      "choose_title": "Elige tu gimnasio",
+      "choose_text": "Mira los gimnasios, sus fotos, horarios y cómo llegar. Mientras tanto todo lo personal funciona: entrenamiento, comida, Mi día y progreso.",
+      "explore_intro": "Explora gimnasios: fotos, horarios, ubicación y cómo llegar. Elige el que te convenga.",
+      "classes_text": "Verás el horario de clases cuando elijas un gimnasio. Tu propio entrenamiento y progreso funcionan sin él."
     }
   },
   "errors": {

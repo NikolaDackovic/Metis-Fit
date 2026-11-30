@@ -1539,6 +1539,23 @@
       "yes": "Oui, fait",
       "no": "Non, sauté",
       "kcal": "Compte environ {{kcal}} kcal brûlées."
+    },
+    "gym": {
+      "directions": "Itinéraire",
+      "call": "Appeler",
+      "website": "Site",
+      "where": "Où se trouve la salle",
+      "hours": "Horaires",
+      "closed": "Fermé",
+      "photos": "Photos",
+      "contact": "Contact",
+      "is_current": "C'est ta salle actuelle",
+      "choose": "Choisir cette salle",
+      "choose_hint": "En la choisissant, tu vois son planning, son café et tout sur elle. Ton entraînement, ta nutrition et tes progrès restent à toi dans chaque salle.",
+      "choose_title": "Choisis ta salle",
+      "choose_text": "Découvre les salles, leurs photos, horaires et comment y aller. En attendant, tout le personnel fonctionne : entraînement, nutrition, Ma journée et progrès.",
+      "explore_intro": "Explore les salles : photos, horaires, emplacement et itinéraire. Choisis celle qui te convient.",
+      "classes_text": "Le planning des cours apparaît quand tu choisis une salle. Ton entraînement et tes progrès fonctionnent sans."
     }
   },
   "errors": {

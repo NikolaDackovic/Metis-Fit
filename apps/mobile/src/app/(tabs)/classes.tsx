@@ -2,7 +2,10 @@ import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { ChooseGymCard } from '@/components/ChooseGymCard';
 import { GroupClasses } from '@/components/training/GroupClasses';
+import { Screen } from '@/components/ui';
+import { useGymChoice } from '@/lib/gym-choice';
 import { ProgressView } from '@/components/training/ProgressView';
 import { WorkoutLog } from '@/components/training/WorkoutLog';
 import { color, displayFont, fonts, radius, type } from '@/theme';
@@ -15,6 +18,7 @@ const SEGMENTS: Segment[] = ['log', 'classes', 'progress'];
 export default function TrainingScreen() {
   const { t, i18n } = useTranslation();
   const params = useLocalSearchParams<{ view?: Segment }>();
+  const choice = useGymChoice();
   const [segment, setSegment] = useState<Segment>(
     params.view && SEGMENTS.includes(params.view) ? params.view : 'log',
   );
@@ -42,6 +46,13 @@ export default function TrainingScreen() {
   );
   if (segment === 'log') return <WorkoutLog header={header} />;
   if (segment === 'progress') return <ProgressView header={header} />;
+  if (!choice.chosen)
+    return (
+      <Screen>
+        {header}
+        <ChooseGymCard text={t('app.gym.classes_text')} />
+      </Screen>
+    );
   return <GroupClasses header={header} />;
 }
 

@@ -1513,6 +1513,23 @@
       "yes": "Ja, erledigt",
       "no": "Nein, ausgelassen",
       "kcal": "Zählt etwa {{kcal}} kcal verbrannt."
+    },
+    "gym": {
+      "directions": "Route",
+      "call": "Anrufen",
+      "website": "Website",
+      "where": "Wo es ist",
+      "hours": "Öffnungszeiten",
+      "closed": "Geschlossen",
+      "photos": "Fotos",
+      "contact": "Kontakt",
+      "is_current": "Das ist dein aktuelles Studio",
+      "choose": "Dieses Studio wählen",
+      "choose_hint": "Danach siehst du Kursplan, Café und alles über das Studio. Training, Ernährung und Fortschritt bleiben in jedem Studio deine.",
+      "choose_title": "Wähle dein Studio",
+      "choose_text": "Sieh dir Studios an, ihre Fotos, Öffnungszeiten und den Weg dorthin. Bis dahin funktioniert alles Persönliche: Training, Ernährung, Mein Tag und Fortschritt.",
+      "explore_intro": "Entdecke Studios: Fotos, Öffnungszeiten, Lage und Anfahrt. Wähle das passende.",
+      "classes_text": "Den Kursplan siehst du, sobald du ein Studio wählst. Eigenes Training und Fortschritt funktionieren auch ohne."
     }
   },
   "errors": {

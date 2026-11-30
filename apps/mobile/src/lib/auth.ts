@@ -94,6 +94,17 @@ async function consumeAuthRedirect() {
     useAuth.setState({ notice: { key: 'app.auth.confirmed', ok: true } });
 }
 
+/** Signed in with Google: the account photo Google gives (to use as the profile photo). */
+export async function googlePictureUrl(): Promise<string | null> {
+  if (AUTH_MODE === 'dev') return null;
+  const { data } = await sb().auth.getUser();
+  const u = data.user;
+  if (!u || u.app_metadata?.provider !== 'google') return null;
+  const m = u.user_metadata ?? {};
+  const url = (m.avatar_url ?? m.picture) as unknown;
+  return typeof url === 'string' && url.startsWith('https://') ? url : null;
+}
+
 export async function getAccessToken(): Promise<string | null> {
   if (AUTH_MODE === 'dev') return secureStorage.getItem(DEV_TOKEN);
   const { data } = await sb().auth.getSession();

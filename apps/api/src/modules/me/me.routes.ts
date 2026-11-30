@@ -2,6 +2,7 @@ import { z } from 'zod';
 import {
   deleteAccountBody,
   meDto,
+  googleAvatarBody,
   trainerPhotoBody,
   updateMeBody,
   type MeDto,
@@ -139,6 +140,48 @@ export const meRoutes = [
           return loadMe(tx, actor!, deps.media);
         }),
       };
+    },
+  }),
+  defineRoute({
+    method: 'put',
+    path: '/me/avatar/google',
+    access: access.self,
+    summary:
+      'After signing in with Google: use the Google account photo, only when no photo is set yet',
+    tags,
+    body: googleAvatarBody,
+    response: meDto,
+    handler: async ({ body, actor, deps }) => {
+      const current = await withMemberTx(deps.db, actor!, (tx) =>
+        tx
+          .selectFrom('profiles')
+          .select('avatar_path')
+          .where('id', '=', actor!.userId)
+          .executeTakeFirst(),
+      );
+      // A photo the member chose (or an earlier Google one) is never replaced.
+      if (!current?.avatar_path) {
+        const res = await fetch(body.url, {
+          signal: AbortSignal.timeout(5000),
+          redirect: 'error',
+        }).catch(() => null);
+        const type = res?.headers.get('content-type')?.split(';')[0] ?? '';
+        const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[type];
+        const data = res?.ok && ext ? Buffer.from(await res.arrayBuffer()) : null;
+        if (data && ext && data.length > 0 && data.length <= 1_000_000) {
+          const key = mediaKey('avatars', actor!.userId, ext);
+          await deps.media.put(key, data, type);
+          await withMemberTx(deps.db, actor!, (tx) =>
+            tx
+              .updateTable('profiles')
+              .set({ avatar_path: key })
+              .where('id', '=', actor!.userId)
+              .where('avatar_path', 'is', null)
+              .execute(),
+          );
+        }
+      }
+      return { data: await withMemberTx(deps.db, actor!, (tx) => loadMe(tx, actor!, deps.media)) };
     },
   }),
   defineRoute({

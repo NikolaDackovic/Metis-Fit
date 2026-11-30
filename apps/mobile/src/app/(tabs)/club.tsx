@@ -12,11 +12,13 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import { ClubGallery } from '@/components/ClubGallery';
 import { ClubInfoCard } from '@/components/ClubInfoCard';
+import { GymDirectory } from '@/components/GymDirectory';
 import { useConversations } from '@/components/ConversationList';
 import { HubTile } from '@/components/HubTile';
 import { RecentVisits } from '@/components/RecentVisits';
-import { Screen, SectionTitle } from '@/components/ui';
+import { Screen, SectionTitle, Skeleton } from '@/components/ui';
 import { useFormat } from '@/lib/format';
+import { useGymChoice } from '@/lib/gym-choice';
 import { clubShortName, currentMembership, useClub, useMe, useMyMemberships } from '@/lib/queries';
 import { displayFont, type } from '@/theme';
 
@@ -31,6 +33,7 @@ export default function ClubScreen() {
   const me = useMe();
   const linked = Boolean(me.data?.member);
   const current = currentMembership(useMyMemberships().data);
+  const choice = useGymChoice();
   const conversations = useConversations('/me/conversations', linked);
   const unread = (conversations.data ?? []).reduce((s, c) => s + c.unread, 0);
   const membershipText = current
@@ -40,6 +43,19 @@ export default function ClubScreen() {
         })}`
       : current.planName
     : t('app.hub.membership_text');
+
+  // No gym yet: explore the gyms on the platform instead of showing one gym's content.
+  if (!choice.chosen) {
+    return (
+      <Screen>
+        <Text style={[type.display, styles.title, { fontFamily: displayFont(i18n.language) }]}>
+          {t('app.gyms.title')}
+        </Text>
+        <Text style={type.bodySm}>{t('app.gym.explore_intro')}</Text>
+        {choice.ready ? <GymDirectory /> : <Skeleton height={200} />}
+      </Screen>
+    );
+  }
 
   return (
     <Screen>

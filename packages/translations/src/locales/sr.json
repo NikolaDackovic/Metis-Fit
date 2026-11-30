@@ -3896,6 +3896,23 @@
       "yes": "Da, odrađen",
       "no": "Ne, preskočen",
       "kcal": "Računa se oko {{kcal}} kcal potrošenih."
+    },
+    "gym": {
+      "directions": "Kako doći",
+      "call": "Pozovi",
+      "website": "Sajt",
+      "where": "Gde se nalazi",
+      "hours": "Radno vreme",
+      "closed": "Zatvoreno",
+      "photos": "Slike",
+      "contact": "Kontakt",
+      "is_current": "Ovo je tvoja trenutna teretana",
+      "choose": "Izaberi ovu teretanu",
+      "choose_hint": "Izborom vidiš raspored, kafić i sve o teretani. Treninzi, ishrana i napredak ostaju tvoji u svakoj teretani.",
+      "choose_title": "Izaberi svoju teretanu",
+      "choose_text": "Pogledaj teretane, njihove slike, radno vreme i kako da stigneš. Do tada sve lične stvari rade: trening, ishrana, Moj dan i napredak.",
+      "explore_intro": "Istraži teretane: slike, radno vreme, gde se nalaze i kako da stigneš. Izaberi onu koja ti odgovara.",
+      "classes_text": "Raspored grupnih treninga vidiš kad izabereš teretanu. Sopstveni trening i napredak rade i bez nje."
     }
   },
   "equipment": {

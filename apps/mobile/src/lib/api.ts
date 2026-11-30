@@ -30,6 +30,8 @@ async function request<T>(
   path: string,
   body?: unknown,
   query?: Record<string, string>,
+  /** Another gym than the chosen one (e.g. browsing a gym before choosing it). */
+  club?: string,
 ) {
   const url = new URL(API_URL + path);
   for (const [k, v] of Object.entries(query ?? {})) url.searchParams.set(k, v);
@@ -44,7 +46,7 @@ async function request<T>(
       headers: {
         ...(body !== undefined && { 'content-type': 'application/json' }),
         ...(token && { authorization: `Bearer ${token}` }),
-        ...(selectedClub() && { 'x-club': selectedClub()! }),
+        ...((club ?? selectedClub()) && { 'x-club': (club ?? selectedClub())! }),
       },
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
@@ -68,6 +70,9 @@ async function request<T>(
 export const api = {
   get: async <T>(path: string, query?: Record<string, string>) =>
     (await request<T>('GET', path, undefined, query)).data,
+  /** Read from a given gym (public pages of a gym the member is only looking at). */
+  getIn: async <T>(club: string, path: string, query?: Record<string, string>) =>
+    (await request<T>('GET', path, undefined, query, club)).data,
   /** Paginated list: items + meta (page, pageSize, total). */
   page: async <T>(path: string, query?: Record<string, string>) => {
     const r = await request<T>('GET', path, undefined, query);
