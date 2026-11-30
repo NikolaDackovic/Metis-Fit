@@ -188,6 +188,18 @@ describe('progress', () => {
       .set(m.auth)
       .send({ id: randomUUID(), measuredOn: '2026-11-10' });
     expect(empty.status).toBe(400);
+
+    // Same day again (new client id): fills in the day's measurement instead of adding a copy.
+    const again = await h.http
+      .post('/v1/me/measurements')
+      .set(m.auth)
+      .send({ id: randomUUID(), measuredOn: '2026-11-10', heightCm: 181 });
+    expect(again.status).toBe(201);
+    const day = (again.body.data as Array<{ measuredOn: string }>).filter(
+      (x) => x.measuredOn === '2026-11-10',
+    );
+    expect(day).toHaveLength(1);
+    expect(day[0]).toMatchObject({ weightKg: 82.5, heightCm: 181 });
   });
 });
 

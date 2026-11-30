@@ -1,6 +1,6 @@
-import { GENDERS, TRAINING_LEVELS, type MeDto } from '@grit/validation';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { GENDERS, TRAINING_LEVELS, type MeDto, type ProgressDto } from '@grit/validation';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { api, ApiError } from '@/lib/api';
@@ -39,6 +39,19 @@ export function useAboutYou(me: MeDto | undefined) {
   const [birth, setBirth] = useState(fromIso(me?.birthDate));
   const [gender, setGender] = useState(me?.gender ?? null);
   const [level, setLevel] = useState(me?.trainingLevel ?? null);
+  // Opened again from Profile: start from the last measurement, and only a changed number
+  // is saved (the API also keeps one measurement per day).
+  const progress = useQuery({
+    queryKey: ['me', 'progress'],
+    queryFn: () => api.get<ProgressDto>('/me/progress'),
+  });
+  const last = progress.data?.latestMeasurement;
+  const lastW = last?.weightKg ?? null;
+  const lastH = last?.heightCm ?? null;
+  useEffect(() => {
+    if (lastW != null) setWeight((v) => v || String(lastW).replace('.', ','));
+    if (lastH != null) setHeight((v) => v || String(lastH).replace('.', ','));
+  }, [lastW, lastH]);
 
   const birthIso = birth.trim() ? toIso(birth) : null;
   const errors = {
@@ -59,12 +72,14 @@ export function useAboutYou(me: MeDto | undefined) {
         qc.setQueryData(['me'], await api.patch<MeDto>('/me', profile));
       const w = parseDecimal(weight);
       const h = parseDecimal(height);
-      if (w != null || h != null) {
+      const newW = w != null && w !== lastW ? w : null;
+      const newH = h != null && h !== lastH ? h : null;
+      if (newW != null || newH != null) {
         await api.post('/me/measurements', {
           id: uuid(),
           measuredOn: clubToday(),
-          weightKg: w,
-          heightCm: h,
+          weightKg: newW,
+          heightCm: newH,
         });
         void qc.invalidateQueries({ queryKey: ['me', 'progress'] });
         void qc.invalidateQueries({ queryKey: ['me', 'measurements'] });

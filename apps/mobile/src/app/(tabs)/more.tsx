@@ -129,7 +129,7 @@ export default function MoreScreen() {
             divider
           />
         )}
-        <Item icon={Flame} label={t('app.hub.food')} to="/food-log" divider />
+        <Item icon={Flame} label={t('app.day.title')} to="/food-log" divider />
         {linked && (
           <Item
             icon={Trophy}

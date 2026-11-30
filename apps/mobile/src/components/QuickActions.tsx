@@ -1,11 +1,10 @@
 import { router } from 'expo-router';
-import { Activity, Coffee, Droplets, Utensils, type LucideIcon } from 'lucide-react-native';
+import { Activity, Coffee, Utensils, type LucideIcon } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { color, fonts, radius } from '@/theme';
 
 const ACTIONS: Array<{ key: string; icon: LucideIcon; to: string }> = [
-  { key: 'today', icon: Droplets, to: '/today' },
   { key: 'activity', icon: Activity, to: '/activities' },
   { key: 'food', icon: Utensils, to: '/food-log' },
   { key: 'cafe', icon: Coffee, to: '/cafe' },

@@ -164,7 +164,10 @@
       "gender_hint": "Gib dein Geschlecht an, um die Spinde deiner Umkleide zu sehen.",
       "email_failed": "Die E-Mail konnte nicht geändert werden.",
       "age_one": "{{count}} Jahr",
-      "age_other": "{{count}} Jahre"
+      "age_other": "{{count}} Jahre",
+      "body": "Körper",
+      "body_measured": "Zuletzt gemessen: {{date}}",
+      "body_empty": "Noch keine Messungen. Trage Gewicht und Größe ein, um deinen Fortschritt zu verfolgen."
     },
     "membership": {
       "valid_until": "Gültig bis",
@@ -440,7 +443,17 @@
       "distance_a11y": "Strecke in Metern, Satz {{n}}",
       "done_a11y": "Satz {{n}} erledigt",
       "less_weight": "Weniger Gewicht, Satz {{n}}",
-      "more_weight": "Mehr Gewicht, Satz {{n}}"
+      "more_weight": "Mehr Gewicht, Satz {{n}}",
+      "rest": "Pause",
+      "rest_left": "Pause, noch {{time}}",
+      "rest_less": "Pause 15 Sekunden kürzer",
+      "rest_more": "Pause 15 Sekunden länger",
+      "rest_skip": "Überspringen",
+      "rest_after_set": "Pause nach jedem Satz",
+      "rest_off": "Aus",
+      "info": "So geht es: {{name}}",
+      "info_none": "Für diese Übung gibt es noch keine Beschreibung.",
+      "info_more": "Alles zur Übung"
     },
     "exercises": {
       "title": "Übungen",
@@ -1471,6 +1484,11 @@
       "empty": "Nichts ausgeliehen, nichts offen.",
       "since": "Ausgeliehen {{date}}",
       "hint": "Gib Sachen an der Rezeption zurück. Offenes zahlst du an der Bar oder Rezeption."
+    },
+    "day": {
+      "title": "Mein Tag",
+      "habits": "Tägliche Gewohnheiten",
+      "tile_text": "Kalorien und Mahlzeiten, Schlaf, Schritte, Stimmung und Wasser an einem Ort."
     }
   },
   "errors": {
@@ -3801,7 +3819,8 @@
       "debts_other": "Offen im Café ({{count}})",
       "none_owed": "Niemand schuldet etwas.",
       "orders_one": "{{count}} Bestellung",
-      "orders_other": "{{count}} Bestellungen"
+      "orders_other": "{{count}} Bestellungen",
+      "charge": "Kassieren"
     }
   }
 }

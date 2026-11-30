@@ -161,7 +161,10 @@
       "email_sent": "确认链接已发送到新邮箱。",
       "gender_hint": "设置性别后可看到你所在更衣室的储物柜。",
       "email_failed": "邮箱修改失败。",
-      "age_other": "{{count}} 岁"
+      "age_other": "{{count}} 岁",
+      "body": "身体",
+      "body_measured": "最近测量：{{date}}",
+      "body_empty": "还没有测量记录。添加体重和身高来追踪进度。"
     },
     "membership": {
       "valid_until": "有效期至",
@@ -426,7 +429,17 @@
       "distance_a11y": "距离（米），第 {{n}} 组",
       "done_a11y": "第 {{n}} 组已完成",
       "less_weight": "减重，第 {{n}} 组",
-      "more_weight": "加重，第 {{n}} 组"
+      "more_weight": "加重，第 {{n}} 组",
+      "rest": "休息",
+      "rest_left": "休息，剩余 {{time}}",
+      "rest_less": "休息缩短 15 秒",
+      "rest_more": "休息延长 15 秒",
+      "rest_skip": "跳过",
+      "rest_after_set": "每组后休息",
+      "rest_off": "关闭",
+      "info": "动作说明：{{name}}",
+      "info_none": "此动作暂无说明。",
+      "info_more": "查看动作详情"
     },
     "exercises": {
       "title": "动作",
@@ -1445,6 +1458,11 @@
       "empty": "没有借用或未付款项。",
       "since": "借于 {{date}}",
       "hint": "用完请还到前台。未付款可在吧台或前台支付。"
+    },
+    "day": {
+      "title": "我的一天",
+      "habits": "每日习惯",
+      "tile_text": "卡路里与餐食、睡眠、步数、心情和饮水，一处查看。"
     }
   },
   "errors": {
@@ -3746,7 +3764,8 @@
       "none_out": "目前没有借出的物品。",
       "debts_other": "咖啡吧未付（{{count}}）",
       "none_owed": "没有人欠款。",
-      "orders_other": "{{count}} 个订单"
+      "orders_other": "{{count}} 个订单",
+      "charge": "收款"
     }
   }
 }

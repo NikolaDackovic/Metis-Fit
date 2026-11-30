@@ -100,6 +100,13 @@ export function LoansPage() {
                     <span className="tabular font-semibold text-status-warning">
                       {f.money(d.total, d.currency)}
                     </span>
+                    {/* Charged on the member's card (Tab: cash or card), one tap away. */}
+                    <Link
+                      to={'/members/' + d.memberId}
+                      className="rounded-md bg-accent-500 px-3 py-1.5 text-xs font-semibold text-on-accent hover:bg-accent-400"
+                    >
+                      {t('admin.loans.charge')}
+                    </Link>
                   </li>
                 ))}
               </ul>

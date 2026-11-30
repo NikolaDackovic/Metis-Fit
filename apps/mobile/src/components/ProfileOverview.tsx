@@ -44,7 +44,6 @@ export function ProfileOverview({
 }) {
   const { t } = useTranslation();
   const f = useFormat();
-  const club = useClub();
   const memberships = useMyMemberships();
   const bookings = useQuery({
     queryKey: ['me', 'bookings'],
@@ -66,7 +65,6 @@ export function ProfileOverview({
   });
 
   const current: MembershipDto | null = linked ? currentMembership(memberships.data) : null;
-  const clubName = clubShortName(club.data);
   const now = Date.now();
 
   const next = nextTraining(bookings.data, appointments.data, now, (k) =>
@@ -83,56 +81,7 @@ export function ProfileOverview({
 
   return (
     <>
-      {linked && showMembership && (
-        <Card style={{ gap: 10 }}>
-          <View style={styles.head}>
-            <Text style={[type.label, { flex: 1 }]}>{t('app.profile.membership_title')}</Text>
-            <StatusBadge status={current?.displayStatus ?? 'none'} />
-          </View>
-          {current ? (
-            <>
-              <Text style={type.h3}>
-                {t('app.profile.in_club', { club: clubName })}
-                <Text style={styles.muted}> · {current.planName}</Text>
-              </Text>
-              {current.endDate && (
-                <Text style={type.body}>
-                  {t('app.membership.valid_until')}{' '}
-                  {f.date(current.endDate, { day: 'numeric', month: 'long', year: 'numeric' })}
-                  {current.daysLeft !== null && current.daysLeft >= 0 && (
-                    <Text style={styles.muted}>
-                      {' · '}
-                      {t('app.profile.days_left', { count: current.daysLeft })}
-                    </Text>
-                  )}
-                </Text>
-              )}
-              {current.visitsRemaining !== null && (
-                <Text style={type.bodySm}>
-                  {t('app.membership.visits_left', { count: current.visitsRemaining })}
-                </Text>
-              )}
-              {(current.displayStatus === 'expiring_soon' ||
-                current.displayStatus === 'expired') && (
-                <Button
-                  label={t('app.profile.renew')}
-                  icon={CalendarPlus}
-                  onPress={() => router.push('/renew')}
-                />
-              )}
-            </>
-          ) : (
-            <>
-              <Text style={type.body}>{t('app.membership.none_title')}</Text>
-              <Button
-                label={t('app.profile.renew')}
-                icon={CalendarPlus}
-                onPress={() => router.push('/renew')}
-              />
-            </>
-          )}
-        </Card>
-      )}
+      {linked && showMembership && <MembershipSummary />}
 
       {linked && (
         <Card style={{ gap: 8 }}>
@@ -201,6 +150,65 @@ export function ProfileOverview({
         )}
       </Card>
     </>
+  );
+}
+
+/** Where my membership stands: "in GRIT · plan", valid until, days or visits left, renew. */
+export function MembershipSummary() {
+  const { t } = useTranslation();
+  const f = useFormat();
+  const club = useClub();
+  const memberships = useMyMemberships();
+  const current = currentMembership(memberships.data);
+  const clubName = clubShortName(club.data);
+  return (
+    <Card style={{ gap: 10 }}>
+      <View style={styles.head}>
+        <Text style={[type.label, { flex: 1 }]}>{t('app.profile.membership_title')}</Text>
+        <StatusBadge status={current?.displayStatus ?? 'none'} />
+      </View>
+      {current ? (
+        <>
+          <Text style={type.h3}>
+            {t('app.profile.in_club', { club: clubName })}
+            <Text style={styles.muted}> · {current.planName}</Text>
+          </Text>
+          {current.endDate && (
+            <Text style={type.body}>
+              {t('app.membership.valid_until')}{' '}
+              {f.date(current.endDate, { day: 'numeric', month: 'long', year: 'numeric' })}
+              {current.daysLeft !== null && current.daysLeft >= 0 && (
+                <Text style={styles.muted}>
+                  {' · '}
+                  {t('app.profile.days_left', { count: current.daysLeft })}
+                </Text>
+              )}
+            </Text>
+          )}
+          {current.visitsRemaining !== null && (
+            <Text style={type.bodySm}>
+              {t('app.membership.visits_left', { count: current.visitsRemaining })}
+            </Text>
+          )}
+          {(current.displayStatus === 'expiring_soon' || current.displayStatus === 'expired') && (
+            <Button
+              label={t('app.profile.renew')}
+              icon={CalendarPlus}
+              onPress={() => router.push('/renew')}
+            />
+          )}
+        </>
+      ) : (
+        <>
+          <Text style={type.body}>{t('app.membership.none_title')}</Text>
+          <Button
+            label={t('app.profile.renew')}
+            icon={CalendarPlus}
+            onPress={() => router.push('/renew')}
+          />
+        </>
+      )}
+    </Card>
   );
 }
 
@@ -287,7 +295,7 @@ function buildReminders({
         to: '/(tabs)/classes',
       });
     if (week.avgSleepH === null || week.waterGoalDays === 0)
-      out.push({ key: 'today', icon: Droplets, text: t('app.profile.rem_today'), to: '/today' });
+      out.push({ key: 'today', icon: Droplets, text: t('app.profile.rem_today'), to: '/food-log' });
     // Food has its own card on Home (F15-2 calories), so no separate nudge here.
   }
   if (progress) {

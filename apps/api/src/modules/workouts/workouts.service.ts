@@ -488,6 +488,28 @@ export function createWorkoutService(db: Kysely<DB>) {
           calf_cm: b.calfCm ?? null,
           note: b.note ?? null,
         };
+        // One measurement per day: a new entry on a day that already has one fills it in (only
+        // the values given now change), so saving the same numbers twice never adds a copy.
+        if (!existing) {
+          const sameDay = await tx
+            .selectFrom('body_measurements')
+            .selectAll()
+            .where('user_id', '=', userId)
+            .where('measured_on', '=', b.measuredOn)
+            .orderBy('created_at', 'desc')
+            .executeTakeFirst();
+          if (sameDay) {
+            const merged = Object.fromEntries(
+              Object.entries(v).map(([k, x]) => [k, x ?? sameDay[k as keyof typeof sameDay]]),
+            ) as typeof v;
+            await tx
+              .updateTable('body_measurements')
+              .set(merged)
+              .where('id', '=', sameDay.id)
+              .execute();
+            return measurements(tx, userId);
+          }
+        }
         await tx
           .insertInto('body_measurements')
           .values({ id: b.id, user_id: userId, ...v })

@@ -165,7 +165,10 @@
       "email_failed": "No se pudo cambiar el email.",
       "age_one": "{{count}} año",
       "age_many": "{{count}} años",
-      "age_other": "{{count}} años"
+      "age_other": "{{count}} años",
+      "body": "Cuerpo",
+      "body_measured": "Última medición: {{date}}",
+      "body_empty": "Aún no hay mediciones. Añade tu peso y altura para seguir tu progreso."
     },
     "membership": {
       "valid_until": "Válida hasta",
@@ -441,7 +444,17 @@
       "distance_a11y": "Distancia en metros, serie {{n}}",
       "done_a11y": "Serie {{n}} hecha",
       "less_weight": "Menos peso, serie {{n}}",
-      "more_weight": "Más peso, serie {{n}}"
+      "more_weight": "Más peso, serie {{n}}",
+      "rest": "Descanso",
+      "rest_left": "Descanso, quedan {{time}}",
+      "rest_less": "Descanso 15 segundos más corto",
+      "rest_more": "Descanso 15 segundos más largo",
+      "rest_skip": "Saltar",
+      "rest_after_set": "Descanso tras cada serie",
+      "rest_off": "No",
+      "info": "Cómo se hace: {{name}}",
+      "info_none": "Aún no hay descripción para este ejercicio.",
+      "info_more": "Todo sobre el ejercicio"
     },
     "exercises": {
       "title": "Ejercicios",
@@ -1472,6 +1485,11 @@
       "empty": "No tienes nada prestado ni pendiente.",
       "since": "Prestado {{date}}",
       "hint": "Devuélvelo en recepción al terminar. Paga lo pendiente en la barra o recepción."
+    },
+    "day": {
+      "title": "Mi día",
+      "habits": "Hábitos del día",
+      "tile_text": "Calorías y comidas, sueño, pasos, ánimo y agua en un solo lugar."
     }
   },
   "errors": {
@@ -3807,7 +3825,8 @@
       "none_owed": "Nadie debe nada.",
       "orders_one": "{{count}} pedido",
       "orders_many": "{{count}} pedidos",
-      "orders_other": "{{count}} pedidos"
+      "orders_other": "{{count}} pedidos",
+      "charge": "Cobrar"
     }
   }
 }

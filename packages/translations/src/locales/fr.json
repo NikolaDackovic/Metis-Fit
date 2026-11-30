@@ -167,7 +167,10 @@
       "email_failed": "Le changement d'e-mail a échoué.",
       "age_one": "{{count}} an",
       "age_many": "{{count}} ans",
-      "age_other": "{{count}} ans"
+      "age_other": "{{count}} ans",
+      "body": "Corps",
+      "body_measured": "Dernière mesure : {{date}}",
+      "body_empty": "Pas encore de mesures. Ajoute ton poids et ta taille pour suivre tes progrès."
     },
     "membership": {
       "valid_until": "Valable jusqu’au",
@@ -454,7 +457,17 @@
       "distance_a11y": "Distance en mètres, série {{n}}",
       "done_a11y": "Série {{n}} terminée",
       "less_weight": "Moins de charge, série {{n}}",
-      "more_weight": "Plus de charge, série {{n}}"
+      "more_weight": "Plus de charge, série {{n}}",
+      "rest": "Repos",
+      "rest_left": "Repos, encore {{time}}",
+      "rest_less": "Repos 15 secondes plus court",
+      "rest_more": "Repos 15 secondes plus long",
+      "rest_skip": "Passer",
+      "rest_after_set": "Repos après chaque série",
+      "rest_off": "Non",
+      "info": "Comment faire : {{name}}",
+      "info_none": "Pas encore de description pour cet exercice.",
+      "info_more": "Tout sur l'exercice"
     },
     "exercises": {
       "title": "Exercices",
@@ -1497,6 +1510,11 @@
       "empty": "Rien d'emprunté ni d'impayé.",
       "since": "Emprunté le {{date}}",
       "hint": "Rends les objets à l'accueil. Règle l'impayé au bar ou à l'accueil."
+    },
+    "day": {
+      "title": "Ma journée",
+      "habits": "Habitudes du jour",
+      "tile_text": "Calories et repas, sommeil, pas, humeur et eau au même endroit."
     }
   },
   "errors": {
@@ -3856,7 +3874,8 @@
       "none_owed": "Personne ne doit rien.",
       "orders_one": "{{count}} commande",
       "orders_many": "{{count}} commandes",
-      "orders_other": "{{count}} commandes"
+      "orders_other": "{{count}} commandes",
+      "charge": "Encaisser"
     }
   }
 }

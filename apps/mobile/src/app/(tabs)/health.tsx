@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Activity, Camera, Droplets, LineChart, Salad, Utensils } from 'lucide-react-native';
+import { Activity, LineChart, Salad, Utensils } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import { HubTile } from '@/components/HubTile';
@@ -8,8 +8,8 @@ import { Screen, SectionTitle } from '@/components/ui';
 import { displayFont, type } from '@/theme';
 
 /**
- * "Health": everything a member tracks about their life outside the workout itself - daily habits,
- * food, activities and body progress - with this week's summary on top.
+ * "Health": four simple places, this week's summary on top. My day (meals, sleep, steps, mood,
+ * water), the nutrition plan, activities outside the gym, and progress (measurements, photos).
  */
 export default function HealthScreen() {
   const { t, i18n } = useTranslation();
@@ -23,15 +23,9 @@ export default function HealthScreen() {
       <SectionTitle>{t('app.hub.track')}</SectionTitle>
       <View style={styles.list}>
         <HubTile
-          icon={Droplets}
-          title={t('app.hub.today')}
-          text={t('app.hub.today_text')}
-          onPress={() => router.push('/today')}
-        />
-        <HubTile
           icon={Utensils}
-          title={t('app.hub.food')}
-          text={t('app.hub.food_text')}
+          title={t('app.day.title')}
+          text={t('app.day.tile_text')}
           onPress={() => router.push('/food-log')}
         />
         <HubTile
@@ -51,12 +45,6 @@ export default function HealthScreen() {
           title={t('app.hub.progress')}
           text={t('app.hub.progress_text')}
           onPress={() => router.push('/progress')}
-        />
-        <HubTile
-          icon={Camera}
-          title={t('app.photos.title')}
-          text={t('app.photos.tile_text')}
-          onPress={() => router.push('/progress-photos')}
         />
       </View>
     </Screen>

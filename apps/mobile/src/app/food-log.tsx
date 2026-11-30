@@ -1,22 +1,13 @@
-import type { CheckinBody, CheckinDayDto, FoodDayDto, FoodEntryDto } from '@grit/validation';
+import type { FoodDayDto, FoodEntryDto } from '@grit/validation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import {
-  ChevronLeft,
-  ChevronRight,
-  Copy,
-  Droplets,
-  Minus,
-  Plus,
-  ScanBarcode,
-  Target,
-  X,
-} from 'lucide-react-native';
+import { ChevronLeft, ChevronRight, Copy, Plus, ScanBarcode, Target, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { BackHeader } from '@/components/BackHeader';
+import { DayHabits } from '@/components/DayHabits';
 import { Card, ErrorNote, Screen, Skeleton } from '@/components/ui';
 import { api, ApiError } from '@/lib/api';
 import { localDay, MEALS, shiftDay, type Meal } from '@/lib/food';
@@ -95,8 +86,9 @@ function MacroBar({
 }
 
 /**
- * F15-2 food diary (MyFitnessPal-style): goal − food = remaining, macro bars, water, and the day's
- * meals each with their own "Add food". Adding opens search, recent foods, barcode and quick add.
+ * "My day": the food diary (goal − food = remaining, macro bars, each meal with its own "Add
+ * food") followed by the day's habits: sleep, steps, how I feel, water and the last days' bars.
+ * One screen for the whole day instead of separate Today and Calories screens.
  */
 export default function FoodLogScreen() {
   const { t } = useTranslation();
@@ -123,39 +115,15 @@ export default function FoodLogScreen() {
     onSuccess: (d) => qc.setQueryData(key, d),
   });
 
-  // Water lives with the daily habits (same numbers as the Today screen).
-  const wKey = ['me', 'checkin', day];
-  const water = useQuery({
-    queryKey: wKey,
-    queryFn: () => api.get<CheckinDayDto>(`/me/checkins/${day}`),
-  });
-  const saveWater = useMutation({
-    mutationFn: (b: CheckinBody) => api.put<CheckinDayDto>(`/me/checkins/${day}`, b),
-    onMutate: (b) => {
-      const prev = qc.getQueryData<CheckinDayDto>(wKey);
-      if (prev) qc.setQueryData(wKey, { ...prev, checkin: { ...prev.checkin, ...b } });
-      return { prev };
-    },
-    // Not saved (e.g. no internet): back to what the server has; the error below says so.
-    onError: (_e, _b, ctx) => ctx?.prev && qc.setQueryData(wKey, ctx.prev),
-    onSuccess: (d) => qc.setQueryData(wKey, d),
-  });
-  const wc = water.data?.checkin;
-  const addWater = (ml: number) => {
-    if (!wc) return;
-    const { day: _d, ...rest } = wc;
-    saveWater.mutate({ ...rest, waterMl: Math.min(10000, Math.max(0, (wc.waterMl ?? 0) + ml)) });
-  };
-
   const data = q.data;
   const goal = data?.targets?.kcal ?? null;
   const add = (meal: Meal) => router.push({ pathname: '/food-add', params: { meal, day } });
   const amount = (e: FoodEntryDto) => (e.grams ? `${Math.round(e.grams)} g` : null);
-  const error = remove.error ?? copy.error ?? saveWater.error;
+  const error = remove.error ?? copy.error;
 
   return (
     <Screen>
-      <BackHeader title={t('app.food.title')} />
+      <BackHeader title={t('app.day.title')} />
 
       <View style={styles.dayRow}>
         <Pressable
@@ -311,34 +279,8 @@ export default function FoodLogScreen() {
           );
         })}
 
-      {wc && (
-        <Card style={styles.water}>
-          <Droplets size={22} color="#4FC3F7" />
-          <View style={{ flex: 1 }}>
-            <Text style={type.h3}>{t('app.today.water')}</Text>
-            <Text style={type.bodySm}>
-              {+((wc.waterMl ?? 0) / 1000).toFixed(2)} /{' '}
-              {(water.data?.goals.waterMl ?? 2000) / 1000} L
-            </Text>
-          </View>
-          <Pressable
-            onPress={() => addWater(-250)}
-            accessibilityRole="button"
-            accessibilityLabel={t('app.today.less')}
-            style={styles.round}
-          >
-            <Minus size={18} color={color.text.primary} />
-          </Pressable>
-          <Pressable
-            onPress={() => addWater(250)}
-            accessibilityRole="button"
-            accessibilityLabel={t('app.today.glass')}
-            style={[styles.round, styles.roundOn]}
-          >
-            <Plus size={18} color={color.onAccent} />
-          </Pressable>
-        </Card>
-      )}
+      {/* After the meals: sleep, steps, how I feel, water and the last days (was Today). */}
+      <DayHabits day={day} />
 
       {error && (
         <ErrorNote message={error instanceof ApiError ? error.message : 'errors.internal'} />
@@ -426,17 +368,6 @@ const styles = StyleSheet.create({
     backgroundColor: color.accent.tint,
   },
   actionText: { fontFamily: fonts.semibold, fontSize: 14, color: color.accent[400] },
-  water: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  round: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: color.border.strong,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  roundOn: { backgroundColor: color.accent[500], borderColor: color.accent[500] },
   disclaimer: {
     fontFamily: fonts.regular,
     fontSize: 12,

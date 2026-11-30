@@ -13,8 +13,10 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { BackHeader } from '@/components/BackHeader';
+import { BodyCard } from '@/components/BodyCard';
 import { EditProfile } from '@/components/EditProfile';
 import { ProfileDetails } from '@/components/ProfileDetails';
+import { MembershipSummary } from '@/components/ProfileOverview';
 import { Button, Card, ErrorNote, Screen, SectionTitle } from '@/components/ui';
 import { exportMyData } from '@/lib/account';
 import { ApiError } from '@/lib/api';
@@ -61,7 +63,8 @@ function Row({
 }
 
 /**
- * Profile: only me. My photo and details (editable), member number, password, my data and
+ * Profile: only me. My photo and details (editable), member number, my gym membership, my
+ * current weight (last measurement), password, my data and
  * account deletion. Everything else (gym, notifications, app settings, sign out) is in More.
  */
 export default function ProfileScreen() {
@@ -86,6 +89,8 @@ export default function ProfileScreen() {
           }
         />
       )}
+      {member && <MembershipSummary />}
+      {me.data && <BodyCard />}
       {me.data && <ProfileDetails me={me.data} />}
 
       {!member && (

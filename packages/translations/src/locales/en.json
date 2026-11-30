@@ -2347,7 +2347,8 @@
       "debts_other": "Unpaid at the café ({{count}})",
       "none_owed": "Nobody owes anything.",
       "orders_one": "{{count}} order",
-      "orders_other": "{{count}} orders"
+      "orders_other": "{{count}} orders",
+      "charge": "Charge"
     }
   },
   "app": {
@@ -2505,7 +2506,10 @@
       "gender_hint": "Set your gender to see the lockers in your changing room.",
       "email_failed": "Changing the email did not work. Check the address and try again.",
       "age_one": "{{count}} year",
-      "age_other": "{{count}} years"
+      "age_other": "{{count}} years",
+      "body": "Body",
+      "body_measured": "Last measured: {{date}}",
+      "body_empty": "No measurements yet. Add your weight and height to track progress."
     },
     "qr": {
       "title": "Entry",
@@ -2679,7 +2683,17 @@
       "distance_a11y": "Distance in metres, set {{n}}",
       "done_a11y": "Set {{n}} done",
       "less_weight": "Less weight, set {{n}}",
-      "more_weight": "More weight, set {{n}}"
+      "more_weight": "More weight, set {{n}}",
+      "rest": "Rest",
+      "rest_left": "Rest, {{time}} left",
+      "rest_less": "Rest 15 seconds shorter",
+      "rest_more": "Rest 15 seconds longer",
+      "rest_skip": "Skip",
+      "rest_after_set": "Rest after each set",
+      "rest_off": "Off",
+      "info": "How to do it: {{name}}",
+      "info_none": "No description for this exercise yet.",
+      "info_more": "All about this exercise"
     },
     "exercises": {
       "title": "Exercises",
@@ -3795,6 +3809,11 @@
       "empty": "You have nothing borrowed or unpaid.",
       "since": "Borrowed {{date}}",
       "hint": "Return items at the desk when you are done. Pay unpaid orders at the bar or the desk."
+    },
+    "day": {
+      "title": "My day",
+      "habits": "Daily habits",
+      "tile_text": "Calories and meals, sleep, steps, mood and water in one place."
     }
   },
   "equipment": {

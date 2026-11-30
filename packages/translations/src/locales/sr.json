@@ -2376,7 +2376,8 @@
       "none_owed": "Niko ne duguje.",
       "orders_one": "{{count}} porudžbina",
       "orders_few": "{{count}} porudžbine",
-      "orders_other": "{{count}} porudžbina"
+      "orders_other": "{{count}} porudžbina",
+      "charge": "Naplati"
     }
   },
   "app": {
@@ -2539,7 +2540,10 @@
       "email_failed": "Promena mejla nije uspela. Proveri adresu i pokušaj ponovo.",
       "age_one": "{{count}} godina",
       "age_few": "{{count}} godine",
-      "age_other": "{{count}} godina"
+      "age_other": "{{count}} godina",
+      "body": "Telo",
+      "body_measured": "Poslednje merenje: {{date}}",
+      "body_empty": "Još nema merenja. Dodaj kilažu i visinu da pratiš napredak."
     },
     "qr": {
       "title": "Ulaz",
@@ -2719,7 +2723,17 @@
       "distance_a11y": "Distanca u metrima, serija {{n}}",
       "done_a11y": "Serija {{n}} završena",
       "less_weight": "Manje kilograma, serija {{n}}",
-      "more_weight": "Više kilograma, serija {{n}}"
+      "more_weight": "Više kilograma, serija {{n}}",
+      "rest": "Pauza",
+      "rest_left": "Pauza, ostalo {{time}}",
+      "rest_less": "Pauza kraća 15 sekundi",
+      "rest_more": "Pauza duža 15 sekundi",
+      "rest_skip": "Preskoči",
+      "rest_after_set": "Pauza posle serije",
+      "rest_off": "Bez",
+      "info": "Kako se radi: {{name}}",
+      "info_none": "Za ovu vežbu još nema opisa.",
+      "info_more": "Sve o vežbi"
     },
     "exercises": {
       "title": "Vežbe",
@@ -3850,6 +3864,11 @@
       "empty": "Nemaš ništa pozajmljeno ni neplaćeno.",
       "since": "Pozajmljeno {{date}}",
       "hint": "Vrati na recepciji kad završiš. Neplaćeno možeš platiti na šanku ili recepciji."
+    },
+    "day": {
+      "title": "Moj dan",
+      "habits": "Dnevne navike",
+      "tile_text": "Kalorije i obroci, san, koraci, raspoloženje i voda na jednom mestu."
     }
   },
   "equipment": {
