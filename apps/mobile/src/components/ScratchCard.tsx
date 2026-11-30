@@ -154,9 +154,12 @@ export function ScratchCard() {
                 ]}
               />
             ))}
-            <View pointerEvents="none" style={styles.hintWrap}>
-              <Text style={styles.hint}>{t('app.scratch.hint')}</Text>
-            </View>
+            {/* Gone at the first scratch, so it never overlaps the message underneath. */}
+            {!cleared.some(Boolean) && (
+              <View pointerEvents="none" style={styles.hintWrap}>
+                <Text style={styles.hint}>{t('app.scratch.hint')}</Text>
+              </View>
+            )}
           </View>
         )}
       </View>

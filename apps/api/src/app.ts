@@ -94,6 +94,9 @@ function mount(router: express.Router, route: RouteDef, deps: AppDeps): void {
     wrap(async (req, res) => {
       // F12: every request works in one club (X-Club header, otherwise the default club).
       const club = await resolveClub(deps.db, req.get('x-club'));
+      // Every answer depends on the gym: a browser must keep a separate copy per gym, or after
+      // switching gym it shows the previous gym's (name, colors, plans) from its cache.
+      res.vary('X-Club');
       const clubId = club.id;
       // A gym waiting for approval is open to its own staff only (they set it up meanwhile).
       if (

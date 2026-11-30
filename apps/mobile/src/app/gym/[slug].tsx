@@ -1,6 +1,6 @@
 import type { PublicClubDto } from '@grit/validation';
 import { useQuery } from '@tanstack/react-query';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import {
   Check,
   Clock3,
@@ -29,7 +29,8 @@ import { BackHeader } from '@/components/BackHeader';
 import { GymLogo } from '@/components/GymLogo';
 import { Button, Card, Screen, SectionTitle, Skeleton } from '@/components/ui';
 import { api } from '@/lib/api';
-import { selectClub, selectedClub } from '@/lib/club-select';
+import { selectedClub } from '@/lib/club-select';
+import { switchGym } from '@/lib/gym-switch';
 import { clubWeekday } from '@/lib/format';
 import type { ClubInfo } from '@/lib/queries';
 import { color, fonts, radius, type } from '@/theme';
@@ -88,8 +89,7 @@ export default function GymScreen() {
   const today = clubWeekday();
 
   const choose = async (then: '/' | '/join') => {
-    await selectClub(slug!);
-    router.replace(then);
+    await switchGym(slug!, then);
   };
 
   return (

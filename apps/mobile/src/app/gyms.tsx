@@ -1,6 +1,5 @@
 import type { MyClubDto, PublicClubDto } from '@grit/validation';
 import { useQuery } from '@tanstack/react-query';
-import { router } from 'expo-router';
 import { Building2, Check, MapPin, Search } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +8,8 @@ import { BackButton } from '@/components/BackHeader';
 import { GymLogo } from '@/components/GymLogo';
 import { Card, EmptyState, Screen, SectionTitle, Skeleton } from '@/components/ui';
 import { api } from '@/lib/api';
-import { selectClub, selectedClub } from '@/lib/club-select';
+import { selectedClub } from '@/lib/club-select';
+import { switchGym } from '@/lib/gym-switch';
 import { color, displayFont, fonts, radius, type } from '@/theme';
 
 /**
@@ -33,8 +33,7 @@ export default function GymsScreen() {
   const current = selectedClub() ?? myGyms[0]?.slug ?? directory.data?.[0]?.slug ?? null;
 
   const choose = async (slug: string) => {
-    await selectClub(slug);
-    router.replace('/');
+    await switchGym(slug);
   };
 
   return (

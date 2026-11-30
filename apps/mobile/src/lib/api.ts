@@ -43,6 +43,9 @@ async function request<T>(
   try {
     res = await fetch(url.toString(), {
       method,
+      // Always check with the server (a quick 304 when nothing changed): an old browser copy must
+      // never show another gym's data after switching gym.
+      cache: 'no-cache',
       headers: {
         ...(body !== undefined && { 'content-type': 'application/json' }),
         ...(token && { authorization: `Bearer ${token}` }),
