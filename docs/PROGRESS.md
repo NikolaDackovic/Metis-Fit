@@ -1,5 +1,20 @@
 # GRIT DIGITAL CLUB - Dnevnik napretka
 
+Aktuelno stanje, šta je ostalo i plan razvoja: [PREGLED_I_PLAN.md](PREGLED_I_PLAN.md). Ovaj fajl je
+istorija po fazama (najnovije gore).
+
+## 2026-11-27 do 2026-12-01 · Metis Fit u produkciji, doterivanje · status: **završeno**
+
+- Rad bez interneta: aplikacija se otvara, sačuvani podaci, potpisani rezervni QR, recepcija bez veze.
+- Email preko Resend-a (fit@metis.rs), šabloni na 9 jezika, Google prijava sa slikom profila.
+- Nalog bez teretane: istraživanje teretana, strana teretane, mapa svih teretana, izbor ili učlanjenje.
+- Promena teretane odmah učitava izgled i podatke nove teretane (keš po teretani).
+- Zdravlje: Moj dan (kalorije, obroci, navike, voda, grafikoni), potrošene kalorije za svaki trening,
+  potvrda dolaska na zakazani trening, plan ishrane bez teretane.
+- Trening: opis vežbe, pauza sa zvukom, kružni trening, prvi koraci, kilaže za sve vežbe, 174 vežbe.
+- Hrana: 391 jelo, pretraga po kuhinji. Motivacija dana (greb greb), birač datuma, skrol na vrh.
+- Admin brži (stranice i jezici po potrebi), noćni šifrovani backup baze sa proverom vraćanja.
+
 ## F18-1 - Fotografije napretka (2026-11-26) · status: **završeno**
 
 | Oblast     | Stanje                                                                                                                                                                                                                                                     |
