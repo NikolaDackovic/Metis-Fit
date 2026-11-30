@@ -1,0 +1,106 @@
+# Nightly backup of the production database (docs/BACKUP.md).
+# The dump is encrypted with BACKUP_PASSPHRASE before it leaves this job, restored once into an
+# empty Postgres to prove it works, and kept as an artifact for 30 days.
+# Secrets (Settings → Secrets and variables → Actions):
+#   PROD_DB_URL         Supabase session pooler URL (port 5432), with the password
+#   BACKUP_PASSPHRASE   long random passphrase; without it the backup cannot be opened
+name: Database backup
+
+on:
+  schedule:
+    - cron: '30 2 * * *' # every night, 02:30 UTC (03:30 / 04:30 in Serbia)
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      # Empty database for the restore check (same major version as Supabase).
+      verify:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: verify
+        ports: ['5433:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s
+          --health-retries 20
+    steps:
+      - name: Check secrets
+        env:
+          PROD_DB_URL: ${{ secrets.PROD_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$PROD_DB_URL" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::error::Add PROD_DB_URL and BACKUP_PASSPHRASE in the repository secrets (docs/BACKUP.md)."
+            exit 1
+          fi
+
+      - name: Install Postgres 17 client
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc \
+            https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" \
+            | sudo tee /etc/apt/sources.list.d/pgdg.list > /dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-17
+          /usr/lib/postgresql/17/bin/pg_dump --version
+
+      - name: Dump and encrypt
+        env:
+          PROD_DB_URL: ${{ secrets.PROD_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          STAMP=$(date -u +%Y-%m-%d)
+          echo "STAMP=$STAMP" >> "$GITHUB_ENV"
+          # Our data only (public schema, app tables of auth, the migration log); Supabase's own
+          # internal schemas are recreated by Supabase itself.
+          /usr/lib/postgresql/17/bin/pg_dump "$PROD_DB_URL" \
+            --format=custom --compress=9 --no-owner --no-privileges \
+            --schema=public --schema=auth --schema=metis_meta \
+            --file=metis.dump
+          ls -lh metis.dump
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt \
+            -pass env:BACKUP_PASSPHRASE -in metis.dump -out "metis-$STAMP.dump.enc"
+          sha256sum "metis-$STAMP.dump.enc" > "metis-$STAMP.sha256"
+
+      - name: Restore check (decrypt and load into an empty database)
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          PGPASSWORD: verify
+        run: |
+          set -euo pipefail
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 \
+            -pass env:BACKUP_PASSPHRASE -in "metis-$STAMP.dump.enc" -out restored.dump
+          cmp metis.dump restored.dump
+          PSQL="/usr/lib/postgresql/17/bin/psql -h localhost -p 5433 -U postgres -d postgres -v ON_ERROR_STOP=1"
+          # Roles and extensions the dump refers to (they exist on Supabase).
+          $PSQL -c "create role anon; create role authenticated; create role service_role; create role grit_api; create role supabase_auth_admin; create role authenticator;" || true
+          $PSQL -c "create extension if not exists pgcrypto; create extension if not exists citext;" || true
+          /usr/lib/postgresql/17/bin/pg_restore -h localhost -p 5433 -U postgres -d postgres \
+            --no-owner --no-privileges restored.dump || echo "pg_restore reported warnings"
+          $PSQL -At -c "select 'tables', count(*) from information_schema.tables where table_schema = 'public';"
+          MEMBERS=$($PSQL -At -c "select count(*) from public.members;")
+          CLUBS=$($PSQL -At -c "select count(*) from public.clubs;")
+          echo "Restored: clubs=$CLUBS members=$MEMBERS"
+          test "$CLUBS" -ge 1
+          rm -f metis.dump restored.dump
+
+      - name: Keep the encrypted backup (30 days)
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-backup-${{ env.STAMP }}
+          path: |
+            metis-*.dump.enc
+            metis-*.sha256
+          retention-days: 30
+          if-no-files-found: error
