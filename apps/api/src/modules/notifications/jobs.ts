@@ -121,6 +121,42 @@ async function ratingPrompts(db: Kysely<DB>) {
   `.execute(db);
 }
 
+/**
+ * A booked class or trainer session has just started: ask "are you at the training?" (once).
+ * The answer counts the calories burned in My day; unanswered ones are also asked in the app.
+ */
+async function trainingCheckPrompts(db: Kysely<DB>) {
+  const xu = sql`x.user_id`;
+  return sql`
+    insert into public.notifications (club_id, user_id, kind, category, params, link, dedupe_key, push_status)
+    select x.club_id, x.user_id, 'training_check', 'classes', jsonb_build_object('class', x.title),
+           '/', 'tcheck:' || x.id, ${pushStateFor(xu)}
+    from (
+      select m.club_id, m.user_id, b.id, coalesce(tl.name, ts.name) as title
+      from public.bookings b
+      join public.classes c on c.id = b.class_id and c.status = 'scheduled'
+      join public.members m on m.id = b.member_id and m.user_id is not null and m.deactivated_at is null
+      join public.profiles p on p.id = m.user_id
+      left join public.class_type_translations tl on tl.class_type_id = c.class_type_id and tl.locale = p.locale
+      left join public.class_type_translations ts on ts.class_type_id = c.class_type_id and ts.locale = 'sr'
+      where b.status = 'confirmed' and c.starts_at between now() - interval '30 minutes' and now()
+        and not exists (select 1 from public.training_checks tc
+                        where tc.user_id = m.user_id and tc.kind = 'class' and tc.ref_id = b.id)
+      union all
+      select m.club_id, m.user_id, a.id, t.first_name || ' ' || t.last_name
+      from public.trainer_appointments a
+      join public.trainers t on t.id = a.trainer_id
+      join public.members m on m.id = a.member_id and m.user_id is not null and m.deactivated_at is null
+      where a.status = 'scheduled' and a.kind in ('pt', 'assessment')
+        and a.starts_at between now() - interval '30 minutes' and now()
+        and not exists (select 1 from public.training_checks tc
+                        where tc.user_id = m.user_id and tc.kind = 'appointment' and tc.ref_id = a.id)
+    ) x
+    where ${categoryAllowed(xu, 'classes')}
+    ${ON_CONFLICT}
+  `.execute(db);
+}
+
 async function birthdays(db: Kysely<DB>) {
   return sql`
     insert into public.notifications (club_id, user_id, kind, category, params, link, dedupe_key, push_status)
@@ -297,6 +333,7 @@ export async function runNotificationJobs(
     appointmentReminders,
     birthdays,
     ratingPrompts,
+    trainingCheckPrompts,
   ]) {
     const r = await job(db);
     created += Number(r.numAffectedRows ?? 0);

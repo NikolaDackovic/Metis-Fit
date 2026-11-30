@@ -14,6 +14,7 @@ import { BusyCard } from '@/components/BusyCard';
 import { CaloriesCard } from '@/components/CaloriesCard';
 import { ChallengesCard } from '@/components/ChallengesCard';
 import { ProfileOverview } from '@/components/ProfileOverview';
+import { TrainingCheckCard } from '@/components/TrainingCheckCard';
 import { RateCard } from '@/components/RateCard';
 import { MembershipCard } from '@/components/MembershipCard';
 import { VisitCard } from '@/components/VisitCard';
@@ -147,6 +148,8 @@ export default function HomeScreen() {
         </Card>
       )}
 
+      {/* A booked training has started: did it happen? (counts its calories). */}
+      {linked && <TrainingCheckCard />}
       {linked && <RateCard />}
       {me.data && <CaloriesCard />}
 

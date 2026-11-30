@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { dayBurnDto } from './burn';
 import { uuid } from './common';
 
 /** Trainer-assigned workout plans and the AI-assisted nutrition wizard. */
@@ -259,6 +260,8 @@ export const foodDayDto = z.object({
   targets: nutritionTargetsDto.nullable(),
   /** Recently used foods for one-tap re-adding (most recent first, unique by name). */
   recent: z.array(foodEntryDto.omit({ id: true, eatenOn: true })),
+  /** Calories burned in trainings that day (added to what is left to eat). */
+  burned: dayBurnDto,
 });
 export type FoodDayDto = z.infer<typeof foodDayDto>;
 

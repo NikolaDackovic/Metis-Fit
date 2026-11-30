@@ -9,7 +9,10 @@ import { api } from '@/lib/api';
 import { localDay, mealNow } from '@/lib/food';
 import { color, fonts, type } from '@/theme';
 
-/** F15-2 on Home: today's calories against the goal, one tap to the diary or to add food. */
+/**
+ * F15-2 on Home: today's calories against the goal (plus what today's trainings burned), one tap
+ * to the diary or to add food.
+ */
 export function CaloriesCard() {
   const { t } = useTranslation();
   const day = localDay(new Date());
@@ -19,7 +22,9 @@ export function CaloriesCard() {
   });
   if (!q.data) return null;
   const eaten = Math.round(q.data.totals.kcal);
-  const goal = q.data.targets?.kcal ? Math.round(q.data.targets.kcal) : null;
+  // Calories burned in today's trainings are added to what can be eaten.
+  const burned = Math.round(q.data.burned?.kcal ?? 0);
+  const goal = q.data.targets?.kcal ? Math.round(q.data.targets.kcal) + burned : null;
   const share = goal ? Math.min(1, eaten / goal) : 0;
   const over = goal != null && eaten > goal;
   return (
@@ -51,6 +56,11 @@ export function CaloriesCard() {
           <Text style={type.bodySm}>
             {goal ? t('app.food.of_target', { target: goal }) : t('app.food.kcal')}
           </Text>
+          {burned > 0 && (
+            <Text style={styles.burned}>
+              +{burned} {t('app.food.exercise')}
+            </Text>
+          )}
           {goal != null && (
             <Text style={[styles.left, over && { color: color.status.danger }]}>
               {over
@@ -78,6 +88,7 @@ export function CaloriesCard() {
 }
 
 const styles = StyleSheet.create({
+  burned: { fontFamily: fonts.semibold, fontSize: 12, color: color.status.success },
   head: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   add: {
     width: 32,

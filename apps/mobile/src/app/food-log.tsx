@@ -1,7 +1,16 @@
 import type { FoodDayDto, FoodEntryDto } from '@grit/validation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { ChevronLeft, ChevronRight, Copy, Plus, ScanBarcode, Target, X } from 'lucide-react-native';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Copy,
+  Dumbbell,
+  Plus,
+  ScanBarcode,
+  Target,
+  X,
+} from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -117,6 +126,8 @@ export default function FoodLogScreen() {
 
   const data = q.data;
   const goal = data?.targets?.kcal ?? null;
+  // Trainings that day (classes, sessions, logged workouts, activities) add to what can be eaten.
+  const burned = Math.round(data?.burned?.kcal ?? 0);
   const add = (meal: Meal) => router.push({ pathname: '/food-add', params: { meal, day } });
   const amount = (e: FoodEntryDto) => (e.grams ? `${Math.round(e.grams)} g` : null);
   const error = remove.error ?? copy.error;
@@ -158,7 +169,7 @@ export default function FoodLogScreen() {
         <Card style={{ gap: 16 }}>
           {goal ? (
             <View style={styles.summary}>
-              <Ring eaten={data.totals.kcal} goal={goal} />
+              <Ring eaten={data.totals.kcal} goal={goal + burned} />
               <View style={{ flex: 1, gap: 10 }}>
                 <View style={styles.eq}>
                   <Text style={styles.eqNum}>{Math.round(goal)}</Text>
@@ -168,9 +179,15 @@ export default function FoodLogScreen() {
                   <Text style={styles.eqNum}>− {Math.round(data.totals.kcal)}</Text>
                   <Text style={styles.eqLabel}>{t('app.food.food')}</Text>
                 </View>
+                {burned > 0 && (
+                  <View style={styles.eq}>
+                    <Text style={[styles.eqNum, { color: color.status.success }]}>+ {burned}</Text>
+                    <Text style={styles.eqLabel}>{t('app.food.exercise')}</Text>
+                  </View>
+                )}
                 <View style={[styles.eq, styles.eqTotal]}>
                   <Text style={[styles.eqNum, { color: color.accent[400] }]}>
-                    = {Math.round(goal - data.totals.kcal)}
+                    = {Math.round(goal + burned - data.totals.kcal)}
                   </Text>
                   <Text style={styles.eqLabel}>{t('app.food.left_kcal')}</Text>
                 </View>
@@ -200,6 +217,30 @@ export default function FoodLogScreen() {
           </View>
         </Card>
       ) : null}
+
+      {data && burned > 0 && (
+        <Card style={{ gap: 8 }}>
+          <View style={styles.mealHead}>
+            <Dumbbell size={18} color={color.status.success} />
+            <Text style={[type.h3, { flex: 1, marginStart: 8 }]}>{t('app.day.burned')}</Text>
+            <Text style={[styles.mealKcal, { color: color.status.success }]}>{burned} kcal</Text>
+          </View>
+          {data.burned.items.map((b, i) => (
+            <View key={i} style={[styles.entry, styles.divider]}>
+              <Text style={[type.body, { flex: 1 }]} numberOfLines={1}>
+                {b.kind === 'workout'
+                  ? t('app.day.workout')
+                  : b.kind === 'activity'
+                    ? t(`app.activities.kind.${b.title}`, { defaultValue: b.title })
+                    : b.title}
+              </Text>
+              <Text style={type.bodySm}>{b.minutes} min</Text>
+              <Text style={styles.entryKcal}>{b.kcal}</Text>
+            </View>
+          ))}
+          <Text style={type.bodySm}>{t('app.day.burned_hint')}</Text>
+        </Card>
+      )}
 
       {data &&
         MEALS.map((m) => {
@@ -311,12 +352,13 @@ const styles = StyleSheet.create({
   eq: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
   eqTotal: { borderTopWidth: 1, borderTopColor: color.border.subtle, paddingTop: 8 },
   eqNum: {
+    flexShrink: 0,
     fontFamily: fonts.bold,
     fontSize: 18,
     color: color.text.primary,
     fontVariant: ['tabular-nums'],
   },
-  eqLabel: { fontFamily: fonts.regular, fontSize: 13, color: color.text.secondary },
+  eqLabel: { flexShrink: 1, fontFamily: fonts.regular, fontSize: 13, color: color.text.secondary },
   big: {
     fontFamily: fonts.bold,
     fontSize: 36,

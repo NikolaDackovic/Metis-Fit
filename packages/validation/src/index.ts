@@ -23,6 +23,7 @@ export * from './purchases';
 export * from './reports';
 export * from './shifts';
 export * from './clubs';
+export * from './burn';
 
 /** Stable machine-readable API error codes (docs/API.md §1). */
 export const ERROR_CODES = [

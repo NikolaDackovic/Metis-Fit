@@ -724,7 +724,8 @@
       "copy_yesterday": "Copier d’hier",
       "today_card": "Calories du jour",
       "left_n": "encore {{kcal}} kcal",
-      "over_by": "{{kcal}} kcal au-dessus de l’objectif"
+      "over_by": "{{kcal}} kcal au-dessus de l’objectif",
+      "exercise": "entraînement"
     },
     "notify": {
       "membership_expiring": {
@@ -822,6 +823,10 @@
       "cafe_ready": {
         "title": "Ta commande est prête",
         "body": "La commande #{{number}} t'attend au bar."
+      },
+      "training_check": {
+        "title": "Ton entraînement a commencé",
+        "body": "{{class}} : confirme si tu t'es entraîné pour compter les calories brûlées."
       }
     },
     "notifications": {
@@ -1521,7 +1526,17 @@
     "day": {
       "title": "Ma journée",
       "habits": "Habitudes du jour",
-      "tile_text": "Calories et repas, sommeil, pas, humeur et eau au même endroit."
+      "tile_text": "Calories et repas, sommeil, pas, humeur et eau au même endroit.",
+      "burned": "Brûlé à l'entraînement",
+      "workout": "Séance en salle",
+      "burned_hint": "Estimé selon la durée, le type d'entraînement, le poids, la taille et l'âge. Ajouté à ce qu'il te reste à manger."
+    },
+    "tcheck": {
+      "title": "Confirme l'entraînement",
+      "question": "{{title}}, {{time}}. L'entraînement a-t-il eu lieu ?",
+      "yes": "Oui, fait",
+      "no": "Non, sauté",
+      "kcal": "Compte environ {{kcal}} kcal brûlées."
     }
   },
   "errors": {
@@ -1884,6 +1899,9 @@
     },
     "loan": {
       "not_found": "Prêt introuvable ou déjà rendu."
+    },
+    "training_check": {
+      "not_started": "L'entraînement n'a pas encore commencé."
     }
   },
   "validation": {

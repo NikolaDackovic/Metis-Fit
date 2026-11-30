@@ -1257,6 +1257,14 @@ export interface TrainerAppointments {
   updated_at: Generated<Timestamp>;
 }
 
+export interface TrainingChecks {
+  answered_at: Generated<Timestamp>;
+  attended: boolean;
+  kind: string;
+  ref_id: string;
+  user_id: string;
+}
+
 export interface TrainerClients {
   club_id: Generated<string>;
   created_by: string | null;
@@ -1612,6 +1620,7 @@ export interface DB {
   stock_counts: StockCounts;
   trainer_appointments: TrainerAppointments;
   trainer_clients: TrainerClients;
+  training_checks: TrainingChecks;
   trainer_service_rates: TrainerServiceRates;
   trainer_translations: TrainerTranslations;
   trainer_availability: TrainerAvailability;

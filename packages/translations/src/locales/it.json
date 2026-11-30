@@ -710,7 +710,8 @@
       "copy_yesterday": "Copia da ieri",
       "today_card": "Calorie di oggi",
       "left_n": "ancora {{kcal}} kcal",
-      "over_by": "{{kcal}} kcal oltre l’obiettivo"
+      "over_by": "{{kcal}} kcal oltre l’obiettivo",
+      "exercise": "allenamento"
     },
     "notify": {
       "membership_expiring": {
@@ -808,6 +809,10 @@
       "cafe_ready": {
         "title": "Il tuo ordine è pronto",
         "body": "L'ordine #{{number}} ti aspetta al bar."
+      },
+      "training_check": {
+        "title": "Il tuo allenamento è iniziato",
+        "body": "{{class}}: conferma se ti sei allenato per contare le calorie bruciate."
       }
     },
     "notifications": {
@@ -1496,7 +1501,17 @@
     "day": {
       "title": "La mia giornata",
       "habits": "Abitudini del giorno",
-      "tile_text": "Calorie e pasti, sonno, passi, umore e acqua in un unico posto."
+      "tile_text": "Calorie e pasti, sonno, passi, umore e acqua in un unico posto.",
+      "burned": "Bruciate in allenamento",
+      "workout": "Allenamento in palestra",
+      "burned_hint": "Stima da durata, tipo di allenamento, peso, altezza ed età. Si aggiunge a ciò che ti resta da mangiare."
+    },
+    "tcheck": {
+      "title": "Conferma l'allenamento",
+      "question": "{{title}}, {{time}}. L'allenamento c'è stato?",
+      "yes": "Sì, fatto",
+      "no": "No, saltato",
+      "kcal": "Conta circa {{kcal}} kcal bruciate."
     }
   },
   "errors": {
@@ -1859,6 +1874,9 @@
     },
     "loan": {
       "not_found": "Prestito non trovato o già restituito."
+    },
+    "training_check": {
+      "not_started": "L'allenamento non è ancora iniziato."
     }
   },
   "validation": {

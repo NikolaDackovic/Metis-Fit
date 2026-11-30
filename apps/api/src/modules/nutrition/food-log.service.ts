@@ -11,6 +11,7 @@ import {
 import { withStaffTx, type Tx } from '../../database/tx';
 import type { Actor } from '../../middleware/auth';
 import { AppError } from '../../shared/errors';
+import { burnedOn } from '../wellbeing/training-burn';
 import { portion, visibleFood } from './foods.service';
 
 const num = (v: unknown) => (v == null ? null : Number(v));
@@ -108,6 +109,7 @@ async function day(tx: Tx, userId: string, date: string): Promise<FoodDayDto> {
     },
     targets: plan ? nutritionTargetsDto.parse(plan.targets) : null,
     recent,
+    burned: await burnedOn(tx, userId, date),
   };
 }
 

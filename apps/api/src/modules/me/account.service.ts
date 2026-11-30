@@ -55,6 +55,7 @@ const ACCOUNT_TABLES = [
   'food_log_entries',
   'daily_checkins',
   'activities',
+  'training_checks',
 ] as const;
 
 async function rowsOf(tx: Tx, table: string, column: string, id: string) {

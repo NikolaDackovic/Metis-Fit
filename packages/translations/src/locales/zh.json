@@ -694,7 +694,8 @@
       "copy_yesterday": "复制昨天",
       "today_card": "今日卡路里",
       "left_n": "还剩 {{kcal}} 千卡",
-      "over_by": "超出目标 {{kcal}} 千卡"
+      "over_by": "超出目标 {{kcal}} 千卡",
+      "exercise": "训练"
     },
     "notify": {
       "membership_expiring": {
@@ -792,6 +793,10 @@
       "cafe_ready": {
         "title": "订单已准备好",
         "body": "订单 #{{number}} 已在吧台等你。"
+      },
+      "training_check": {
+        "title": "你的训练已开始",
+        "body": "{{class}}：确认是否已训练，以便计入消耗的热量。"
       }
     },
     "notifications": {
@@ -1469,7 +1474,17 @@
     "day": {
       "title": "我的一天",
       "habits": "每日习惯",
-      "tile_text": "卡路里与餐食、睡眠、步数、心情和饮水，一处查看。"
+      "tile_text": "卡路里与餐食、睡眠、步数、心情和饮水，一处查看。",
+      "burned": "训练消耗",
+      "workout": "健身房训练",
+      "burned_hint": "根据时长、训练类型、体重、身高和年龄估算，并加到今日剩余可摄入量中。"
+    },
+    "tcheck": {
+      "title": "确认训练",
+      "question": "{{title}}，{{time}}。这次训练完成了吗？",
+      "yes": "是，已完成",
+      "no": "否，已跳过",
+      "kcal": "约计消耗 {{kcal}} 千卡。"
     }
   },
   "errors": {
@@ -1832,6 +1847,9 @@
     },
     "loan": {
       "not_found": "未找到借用记录或已归还。"
+    },
+    "training_check": {
+      "not_started": "训练尚未开始。"
     }
   },
   "validation": {

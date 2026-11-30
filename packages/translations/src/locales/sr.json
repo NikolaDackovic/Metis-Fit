@@ -389,6 +389,9 @@
     },
     "loan": {
       "not_found": "Zaduženje nije pronađeno ili je već vraćeno."
+    },
+    "training_check": {
+      "not_started": "Trening još nije počeo."
     }
   },
   "validation": {
@@ -3016,7 +3019,8 @@
       "copy_yesterday": "Kopiraj od juče",
       "today_card": "Kalorije danas",
       "left_n": "još {{kcal}} kcal",
-      "over_by": "{{kcal}} kcal preko cilja"
+      "over_by": "{{kcal}} kcal preko cilja",
+      "exercise": "trening"
     },
     "notify": {
       "membership_expiring": {
@@ -3114,6 +3118,10 @@
       "cafe_ready": {
         "title": "Porudžbina je spremna",
         "body": "Tvoja porudžbina #{{number}} te čeka na šanku."
+      },
+      "training_check": {
+        "title": "Trening je počeo",
+        "body": "{{class}}: potvrdi da li je trening odrađen, da se uračunaju potrošene kalorije."
       }
     },
     "notifications": {
@@ -3875,7 +3883,17 @@
     "day": {
       "title": "Moj dan",
       "habits": "Dnevne navike",
-      "tile_text": "Kalorije i obroci, san, koraci, raspoloženje i voda na jednom mestu."
+      "tile_text": "Kalorije i obroci, san, koraci, raspoloženje i voda na jednom mestu.",
+      "burned": "Potrošeno treningom",
+      "workout": "Trening u teretani",
+      "burned_hint": "Procena iz trajanja, vrste treninga, kilaže, visine i godina. Dodaje se na ono što ti je preostalo za jelo."
+    },
+    "tcheck": {
+      "title": "Potvrdi trening",
+      "question": "{{title}}, {{time}}. Da li je trening odrađen?",
+      "yes": "Da, odrađen",
+      "no": "Ne, preskočen",
+      "kcal": "Računa se oko {{kcal}} kcal potrošenih."
     }
   },
   "equipment": {

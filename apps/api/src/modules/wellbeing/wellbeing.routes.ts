@@ -6,15 +6,42 @@ import {
   checkinDayDto,
   dayParams,
   idParams,
+  trainingCheckBody,
+  trainingCheckDto,
   weekQuery,
   weekSummaryDto,
 } from '@grit/validation';
 import { access, defineRoute } from '../../shared/route';
+import { withStaffTx } from '../../database/tx';
+import { answerCheck, pendingChecks } from './training-burn';
 import { createWellbeingService } from './wellbeing.service';
 
 const TAG = ['Wellbeing'];
 
 export const wellbeingRoutes = [
+  defineRoute({
+    method: 'get',
+    path: '/me/training-checks',
+    access: access.self,
+    summary: 'Booked classes and trainer sessions that have started: ask "were you there?"',
+    tags: TAG,
+    response: z.array(trainingCheckDto),
+    handler: async ({ actor, deps }) => ({
+      data: await withStaffTx(deps.db, (tx) => pendingChecks(tx, actor!.userId)),
+    }),
+  }),
+  defineRoute({
+    method: 'post',
+    path: '/me/training-checks',
+    access: access.self,
+    summary: 'Answer "were you there?" (only after it started); a yes counts its calories burned',
+    tags: TAG,
+    body: trainingCheckBody,
+    response: z.array(trainingCheckDto),
+    handler: async ({ actor, body, deps }) => ({
+      data: await withStaffTx(deps.db, (tx) => answerCheck(tx, actor!.userId, body)),
+    }),
+  }),
   defineRoute({
     method: 'get',
     path: '/me/activities',

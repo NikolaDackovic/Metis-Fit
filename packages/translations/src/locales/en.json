@@ -389,6 +389,9 @@
     },
     "loan": {
       "not_found": "Loan not found or already returned."
+    },
+    "training_check": {
+      "not_started": "The training has not started yet."
     }
   },
   "validation": {
@@ -2974,7 +2977,8 @@
       "copy_yesterday": "Copy from yesterday",
       "today_card": "Calories today",
       "left_n": "{{kcal}} kcal left",
-      "over_by": "{{kcal}} kcal over goal"
+      "over_by": "{{kcal}} kcal over goal",
+      "exercise": "training"
     },
     "notify": {
       "membership_expiring": {
@@ -3072,6 +3076,10 @@
       "cafe_ready": {
         "title": "Your order is ready",
         "body": "Order #{{number}} is waiting for you at the bar."
+      },
+      "training_check": {
+        "title": "Your training has started",
+        "body": "{{class}}: confirm whether you trained, so the calories burned are counted."
       }
     },
     "notifications": {
@@ -3820,7 +3828,17 @@
     "day": {
       "title": "My day",
       "habits": "Daily habits",
-      "tile_text": "Calories and meals, sleep, steps, mood and water in one place."
+      "tile_text": "Calories and meals, sleep, steps, mood and water in one place.",
+      "burned": "Burned in training",
+      "workout": "Gym workout",
+      "burned_hint": "Estimated from duration, type of training, weight, height and age. Added to what is left to eat."
+    },
+    "tcheck": {
+      "title": "Confirm training",
+      "question": "{{title}}, {{time}}. Did the training happen?",
+      "yes": "Yes, done",
+      "no": "No, skipped",
+      "kcal": "Counts about {{kcal}} kcal burned."
     }
   },
   "equipment": {

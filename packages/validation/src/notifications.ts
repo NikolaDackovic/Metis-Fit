@@ -36,6 +36,7 @@ export const NOTIFICATION_KINDS = [
   'water_reminder',
   'bedtime_reminder',
   'cafe_ready',
+  'training_check',
 ] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 

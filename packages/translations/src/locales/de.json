@@ -709,7 +709,8 @@
       "copy_yesterday": "Von gestern kopieren",
       "today_card": "Kalorien heute",
       "left_n": "noch {{kcal}} kcal",
-      "over_by": "{{kcal}} kcal über dem Ziel"
+      "over_by": "{{kcal}} kcal über dem Ziel",
+      "exercise": "Training"
     },
     "notify": {
       "membership_expiring": {
@@ -807,6 +808,10 @@
       "cafe_ready": {
         "title": "Bestellung ist fertig",
         "body": "Bestellung #{{number}} wartet an der Bar."
+      },
+      "training_check": {
+        "title": "Dein Training hat begonnen",
+        "body": "{{class}}: Bestätige, ob du trainiert hast, damit die verbrannten Kalorien zählen."
       }
     },
     "notifications": {
@@ -1495,7 +1500,17 @@
     "day": {
       "title": "Mein Tag",
       "habits": "Tägliche Gewohnheiten",
-      "tile_text": "Kalorien und Mahlzeiten, Schlaf, Schritte, Stimmung und Wasser an einem Ort."
+      "tile_text": "Kalorien und Mahlzeiten, Schlaf, Schritte, Stimmung und Wasser an einem Ort.",
+      "burned": "Im Training verbrannt",
+      "workout": "Training im Studio",
+      "burned_hint": "Geschätzt aus Dauer, Trainingsart, Gewicht, Größe und Alter. Wird zu dem addiert, was du noch essen kannst."
+    },
+    "tcheck": {
+      "title": "Training bestätigen",
+      "question": "{{title}}, {{time}}. Hat das Training stattgefunden?",
+      "yes": "Ja, erledigt",
+      "no": "Nein, ausgelassen",
+      "kcal": "Zählt etwa {{kcal}} kcal verbrannt."
     }
   },
   "errors": {
@@ -1858,6 +1873,9 @@
     },
     "loan": {
       "not_found": "Ausleihe nicht gefunden oder bereits zurückgegeben."
+    },
+    "training_check": {
+      "not_started": "Das Training hat noch nicht begonnen."
     }
   },
   "validation": {
