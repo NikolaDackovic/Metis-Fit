@@ -1,4 +1,5 @@
 import { router, Tabs } from 'expo-router';
+import { emitTabPress } from '@/lib/tab-events';
 import {
   BriefcaseBusiness,
   Building2,
@@ -65,12 +66,14 @@ export default function TabsLayout() {
   if (!ready) return <View style={{ flex: 1, backgroundColor: color.bg.base }} />;
   return (
     <Tabs
-      // Remember the place in the menu, so screens opened from here keep it highlighted.
+      // Remember the place in the menu, so screens opened from here keep it highlighted; a menu
+      // tap also lets the tab screens go back to the top (lib/tab-events).
       screenListeners={({ route }) => ({
         focus: () => {
           const k = tabKey(route.name);
           if (k) useNavSection.getState().set(k);
         },
+        tabPress: (e) => emitTabPress(e.target),
       })}
       screenOptions={{
         headerShown: false,

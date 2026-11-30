@@ -14,7 +14,7 @@ export const occupancyRoutes = [
     response: gymBusyDto,
     handler: async ({ deps, res }) => {
       // Private: the answer depends on the X-Club header, shared caches must not mix gyms.
-      res.setHeader('Cache-Control', 'private, max-age=60');
+      res.setHeader('Cache-Control', 'private, max-age=10');
       return { data: await createOccupancyService(deps.db).get() };
     },
   }),

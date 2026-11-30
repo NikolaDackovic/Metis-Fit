@@ -10,7 +10,16 @@ import {
   XCircle,
   type LucideIcon,
 } from 'lucide-react-native';
-import { Children, isValidElement, useState, type ReactNode } from 'react';
+import { useNavigation } from 'expo-router';
+import {
+  Children,
+  isValidElement,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentRef,
+  type ReactNode,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
@@ -28,9 +37,32 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SubNav } from '@/components/SubNav';
 import { spacing } from '@/lib/rtl';
+import { onTabPress } from '@/lib/tab-events';
 import { color, fonts, MAX_CONTENT_WIDTH, radius, type } from '@/theme';
 
 /** Screen shell: safe area, dark background, centered max width (tablets/web), pull-to-refresh. */
+/**
+ * Tab screens behave like other apps: tapping the tab you are on scrolls back to the top, and a
+ * tab you come back to starts at the top. Screens opened from a tab (a detail page) keep their
+ * place when you return from the next screen.
+ */
+function useTabScrollTop() {
+  const ref = useRef<ComponentRef<typeof ScrollView>>(null);
+  const navigation = useNavigation();
+  useEffect(
+    () =>
+      onTabPress((target) => {
+        const state = navigation.getState?.();
+        if (state?.type !== 'tab' || !navigation.isFocused()) return;
+        const same = state.routes[state.index]?.key === target;
+        // Same tab again: smoothly to the top. Another tab: reset, so it opens at the top later.
+        ref.current?.scrollTo({ y: 0, animated: same });
+      }),
+    [navigation],
+  );
+  return ref;
+}
+
 export function Screen({
   children,
   refreshing,
@@ -55,6 +87,7 @@ export function Screen({
   const first = items[0];
   const sticky =
     isValidElement(first) && Boolean((first.type as { stickyTop?: boolean }).stickyTop);
+  const scrollRef = useTabScrollTop();
   // Under a fixed back arrow the first line (often a big title) gets room, never clipped.
   const inner = (
     <View style={[styles.content, sticky && { paddingTop: 14 }]}>
@@ -69,6 +102,7 @@ export function Screen({
       {sticky && <View style={styles.top}>{first}</View>}
       {scroll ? (
         <ScrollView
+          ref={scrollRef}
           contentContainerStyle={styles.scroll}
           keyboardShouldPersistTaps="handled"
           refreshControl={

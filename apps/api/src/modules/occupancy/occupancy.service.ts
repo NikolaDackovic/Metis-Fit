@@ -12,7 +12,8 @@ import { currentClubId } from '../../shared/club-context';
  * or automatically after `visits.auto_close_hours`). Only numbers leave this module, never names.
  */
 const TZ = 'Europe/Belgrade';
-const CACHE_MS = 60_000;
+// Short: a member who just came in should see themselves counted within seconds.
+const CACHE_MS = 10_000;
 const cache = new Map<string, { at: number; data: GymBusyDto }>();
 
 async function settingsOf(tx: Tx): Promise<BusySettings> {

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import { Card } from '@/components/ui';
 import { api } from '@/lib/api';
+import { selectedClub } from '@/lib/club-select';
 import { useFormat } from '@/lib/format';
 import { color, fonts, radius, type } from '@/theme';
 
@@ -17,16 +18,17 @@ const CHART_H = 64;
 
 /**
  * F13-1 "How busy is the gym": people inside now and the usual crowd per hour today, so members
- * can pick a quiet time. Hidden when the gym turned it off. Refreshes every minute.
+ * can pick a quiet time. Hidden when the gym turned it off. Refreshes every 20 seconds.
  */
 export function BusyCard() {
   const { t } = useTranslation();
   const f = useFormat();
   const q = useQuery({
-    queryKey: ['busy'],
+    queryKey: ['busy', selectedClub()],
     queryFn: () => api.get<GymBusyDto>('/public/occupancy'),
-    staleTime: 30_000,
-    refetchInterval: 60_000,
+    // A member who just came in sees themselves counted within half a minute.
+    staleTime: 10_000,
+    refetchInterval: 20_000,
   });
   const d = q.data;
   if (!d?.visible || d.now === null) return null;
