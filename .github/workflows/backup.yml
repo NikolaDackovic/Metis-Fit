@@ -85,7 +85,11 @@ jobs:
           PSQL="/usr/lib/postgresql/17/bin/psql -h localhost -p 5433 -U postgres -d postgres -v ON_ERROR_STOP=1"
           # Roles and extensions the dump refers to (they exist on Supabase).
           $PSQL -c "create role anon; create role authenticated; create role service_role; create role grit_api; create role supabase_auth_admin; create role authenticator;" || true
-          $PSQL -c "create extension if not exists pgcrypto; create extension if not exists citext;" || true
+          # Same extensions, in the same "extensions" schema, as on Supabase (migration 001).
+          $PSQL -c "create schema if not exists extensions;"
+          for ext in citext pg_trgm btree_gist pgcrypto; do
+            $PSQL -c "create extension if not exists $ext with schema extensions;"
+          done
           /usr/lib/postgresql/17/bin/pg_restore -h localhost -p 5433 -U postgres -d postgres \
             --no-owner --no-privileges restored.dump || echo "pg_restore reported warnings"
           $PSQL -At -c "select 'tables', count(*) from information_schema.tables where table_schema = 'public';"
@@ -93,6 +97,7 @@ jobs:
           CLUBS=$($PSQL -At -c "select count(*) from public.clubs;")
           echo "Restored: clubs=$CLUBS members=$MEMBERS"
           test "$CLUBS" -ge 1
+          test "$MEMBERS" -ge 1
           rm -f metis.dump restored.dump
 
       - name: Keep the encrypted backup (30 days)
