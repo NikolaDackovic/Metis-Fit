@@ -10,7 +10,7 @@ import { toast } from '@/components/ui/Toast';
 import { api, ApiError } from '@/lib/api';
 import { useFormat } from '@/lib/format';
 import { cleanMealPlan, emptyMealPlan, MealPlanEditor } from './MealPlanEditor';
-import { CONTENT_LOCALES } from '@grit/translations';
+import { CONTENT_LOCALES } from '@grit/translations/core';
 import { useContentLocales } from '@/lib/club';
 
 type Goal = NutritionTemplateDto['goal'];

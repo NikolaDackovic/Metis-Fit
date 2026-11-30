@@ -1,5 +1,5 @@
 import { brandCssVars } from '@grit/design-tokens';
-import { CONTENT_LOCALES, setClubName, type ContentLocale } from '@grit/translations';
+import { CONTENT_LOCALES, setClubName, type ContentLocale } from '@grit/translations/core';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';

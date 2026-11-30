@@ -11,7 +11,7 @@ import { toast } from '@/components/ui/Toast';
 import { api, ApiError } from '@/lib/api';
 import { fitImage } from '../classes/resize-image';
 import { BusyCard } from './BusyCard';
-import { CONTENT_LOCALES, LOCALE_INFO, type ContentLocale } from '@grit/translations';
+import { CONTENT_LOCALES, LOCALE_INFO, type ContentLocale } from '@grit/translations/core';
 import { useContentLocales } from '@/lib/club';
 
 type Lang = ContentLocale;

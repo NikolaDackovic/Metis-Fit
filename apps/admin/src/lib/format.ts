@@ -1,4 +1,4 @@
-import { formatMoney as fm, normalizeLocale } from '@grit/translations';
+import { formatMoney as fm, normalizeLocale } from '@grit/translations/core';
 import { useTranslation } from 'react-i18next';
 import { intlLocale } from './i18n';
 

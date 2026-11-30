@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { ArrowLeft, Globe } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, Navigate, Outlet } from 'react-router';
@@ -34,7 +35,9 @@ export function PlatformLayout() {
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-        <Outlet />
+        <Suspense fallback={<Skeleton className="h-96" />}>
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   );

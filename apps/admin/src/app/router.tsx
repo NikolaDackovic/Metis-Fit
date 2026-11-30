@@ -2,52 +2,132 @@ import { createBrowserRouter, Navigate, RouterProvider } from 'react-router';
 import { lazy, Suspense } from 'react';
 import { Skeleton } from '@/components/ui/States';
 import { RouteError } from './RouteError';
-import { AttendancePage } from '@/features/checkin/AttendancePage';
-import { CheckinPage } from '@/features/checkin/CheckinPage';
-import { ReceptionPage } from '@/features/checkin/ReceptionPage';
-import { KioskPage } from '@/features/checkin/KioskPage';
-import { RatingsPage } from '@/features/ratings/RatingsPage';
-import { PtRequestsPage } from '@/features/classes/PtRequestsPage';
-import { SchedulePage } from '@/features/classes/SchedulePage';
-import { TrainersPage } from '@/features/classes/TrainersPage';
-import { LockersPage } from '@/features/lockers/LockersPage';
-import { AlertsPage } from '@/features/alerts/AlertsPage';
-import { AnnouncementsPage } from '@/features/alerts/AnnouncementsPage';
-import { LoyaltyPage } from '@/features/loyalty/LoyaltyPage';
-import { PromosPage } from '@/features/loyalty/PromosPage';
-import { ClubPage } from '@/features/club/ClubPage';
-import { CafeMenuPage } from '@/features/cafe/CafeMenuPage';
-import { CafeOrdersPage } from '@/features/cafe/CafeOrdersPage';
-import { CafeSetupPage } from '@/features/cafe/CafeSetupPage';
-import { EarningsPage } from '@/features/services/EarningsPage';
-import { ServicesPage } from '@/features/services/ServicesPage';
-import { SchedulePlanner } from '@/features/staff/SchedulePlanner';
-import { StaffPage } from '@/features/staff/StaffPage';
-import { MyShiftsPage } from '@/features/shifts/MyShiftsPage';
-import { ShiftsPage } from '@/features/shifts/ShiftsPage';
-import { OpenGymPage } from '@/features/clubs/OpenGymPage';
-import { PlatformPage } from '@/features/clubs/PlatformPage';
-import { SettingsPage } from '@/features/settings/SettingsPage';
-import { FinancePage } from '@/features/purchases/FinancePage';
-import { BusinessPage } from '@/features/business/BusinessPage';
-import { NutritionPage } from '@/features/nutrition/NutritionPage';
-import { ClientsPage } from '@/features/workouts/ClientsPage';
-import { TemplatesPage } from '@/features/workouts/TemplatesPage';
-import { ExercisesPage } from '@/features/workouts/ExercisesPage';
-import { EquipmentPage } from '@/features/facility/EquipmentPage';
-import { MaintenancePage } from '@/features/facility/MaintenancePage';
-import { MemberDetailPage } from '@/features/members/MemberDetailPage';
-import { MembersPage } from '@/features/members/MembersPage';
-import { PaymentsPage } from '@/features/payments/PaymentsPage';
-import { LoansPage } from '@/features/loans/LoansPage';
-import { PlansPage } from '@/features/plans/PlansPage';
 import { AppLayout } from '@/layouts/AppLayout';
 import { PlatformLayout } from '@/layouts/PlatformLayout';
 import { AuthGate } from '@/layouts/AuthGate';
 import { RequirePermission } from '@/layouts/RequirePermission';
 import { HomeRedirect } from './HomeRedirect';
 
-// Charts (recharts) and the map editor are heavy: load them on demand.
+// Every page is loaded when it is opened (the menu and header are there at once), so the first
+// load is small; layouts wrap the pages in Suspense.
+const AttendancePage = lazy(() =>
+  import('@/features/checkin/AttendancePage').then((m) => ({ default: m.AttendancePage })),
+);
+const CheckinPage = lazy(() =>
+  import('@/features/checkin/CheckinPage').then((m) => ({ default: m.CheckinPage })),
+);
+const ReceptionPage = lazy(() =>
+  import('@/features/checkin/ReceptionPage').then((m) => ({ default: m.ReceptionPage })),
+);
+const KioskPage = lazy(() =>
+  import('@/features/checkin/KioskPage').then((m) => ({ default: m.KioskPage })),
+);
+const RatingsPage = lazy(() =>
+  import('@/features/ratings/RatingsPage').then((m) => ({ default: m.RatingsPage })),
+);
+const PtRequestsPage = lazy(() =>
+  import('@/features/classes/PtRequestsPage').then((m) => ({ default: m.PtRequestsPage })),
+);
+const SchedulePage = lazy(() =>
+  import('@/features/classes/SchedulePage').then((m) => ({ default: m.SchedulePage })),
+);
+const TrainersPage = lazy(() =>
+  import('@/features/classes/TrainersPage').then((m) => ({ default: m.TrainersPage })),
+);
+const LockersPage = lazy(() =>
+  import('@/features/lockers/LockersPage').then((m) => ({ default: m.LockersPage })),
+);
+const AlertsPage = lazy(() =>
+  import('@/features/alerts/AlertsPage').then((m) => ({ default: m.AlertsPage })),
+);
+const AnnouncementsPage = lazy(() =>
+  import('@/features/alerts/AnnouncementsPage').then((m) => ({ default: m.AnnouncementsPage })),
+);
+const LoyaltyPage = lazy(() =>
+  import('@/features/loyalty/LoyaltyPage').then((m) => ({ default: m.LoyaltyPage })),
+);
+const PromosPage = lazy(() =>
+  import('@/features/loyalty/PromosPage').then((m) => ({ default: m.PromosPage })),
+);
+const ClubPage = lazy(() =>
+  import('@/features/club/ClubPage').then((m) => ({ default: m.ClubPage })),
+);
+const CafeMenuPage = lazy(() =>
+  import('@/features/cafe/CafeMenuPage').then((m) => ({ default: m.CafeMenuPage })),
+);
+const CafeOrdersPage = lazy(() =>
+  import('@/features/cafe/CafeOrdersPage').then((m) => ({ default: m.CafeOrdersPage })),
+);
+const CafeSetupPage = lazy(() =>
+  import('@/features/cafe/CafeSetupPage').then((m) => ({ default: m.CafeSetupPage })),
+);
+const EarningsPage = lazy(() =>
+  import('@/features/services/EarningsPage').then((m) => ({ default: m.EarningsPage })),
+);
+const ServicesPage = lazy(() =>
+  import('@/features/services/ServicesPage').then((m) => ({ default: m.ServicesPage })),
+);
+const SchedulePlanner = lazy(() =>
+  import('@/features/staff/SchedulePlanner').then((m) => ({ default: m.SchedulePlanner })),
+);
+const StaffPage = lazy(() =>
+  import('@/features/staff/StaffPage').then((m) => ({ default: m.StaffPage })),
+);
+const MyShiftsPage = lazy(() =>
+  import('@/features/shifts/MyShiftsPage').then((m) => ({ default: m.MyShiftsPage })),
+);
+const ShiftsPage = lazy(() =>
+  import('@/features/shifts/ShiftsPage').then((m) => ({ default: m.ShiftsPage })),
+);
+const OpenGymPage = lazy(() =>
+  import('@/features/clubs/OpenGymPage').then((m) => ({ default: m.OpenGymPage })),
+);
+const PlatformPage = lazy(() =>
+  import('@/features/clubs/PlatformPage').then((m) => ({ default: m.PlatformPage })),
+);
+const SettingsPage = lazy(() =>
+  import('@/features/settings/SettingsPage').then((m) => ({ default: m.SettingsPage })),
+);
+const FinancePage = lazy(() =>
+  import('@/features/purchases/FinancePage').then((m) => ({ default: m.FinancePage })),
+);
+const BusinessPage = lazy(() =>
+  import('@/features/business/BusinessPage').then((m) => ({ default: m.BusinessPage })),
+);
+const NutritionPage = lazy(() =>
+  import('@/features/nutrition/NutritionPage').then((m) => ({ default: m.NutritionPage })),
+);
+const ClientsPage = lazy(() =>
+  import('@/features/workouts/ClientsPage').then((m) => ({ default: m.ClientsPage })),
+);
+const TemplatesPage = lazy(() =>
+  import('@/features/workouts/TemplatesPage').then((m) => ({ default: m.TemplatesPage })),
+);
+const ExercisesPage = lazy(() =>
+  import('@/features/workouts/ExercisesPage').then((m) => ({ default: m.ExercisesPage })),
+);
+const EquipmentPage = lazy(() =>
+  import('@/features/facility/EquipmentPage').then((m) => ({ default: m.EquipmentPage })),
+);
+const MaintenancePage = lazy(() =>
+  import('@/features/facility/MaintenancePage').then((m) => ({ default: m.MaintenancePage })),
+);
+const MemberDetailPage = lazy(() =>
+  import('@/features/members/MemberDetailPage').then((m) => ({ default: m.MemberDetailPage })),
+);
+const MembersPage = lazy(() =>
+  import('@/features/members/MembersPage').then((m) => ({ default: m.MembersPage })),
+);
+const PaymentsPage = lazy(() =>
+  import('@/features/payments/PaymentsPage').then((m) => ({ default: m.PaymentsPage })),
+);
+const LoansPage = lazy(() =>
+  import('@/features/loans/LoansPage').then((m) => ({ default: m.LoansPage })),
+);
+const PlansPage = lazy(() =>
+  import('@/features/plans/PlansPage').then((m) => ({ default: m.PlansPage })),
+);
+// Charts (recharts) and the map editor are the heaviest.
 const MapEditorPage = lazy(() =>
   import('@/features/facility/MapEditorPage').then((m) => ({ default: m.MapEditorPage })),
 );
@@ -65,7 +145,9 @@ const router = createBrowserRouter([
         path: 'kiosk',
         element: (
           <RequirePermission permission="attendance.checkin">
-            <KioskPage />
+            <Suspense fallback={<Skeleton className="h-96" />}>
+              <KioskPage />
+            </Suspense>
           </RequirePermission>
         ),
       },

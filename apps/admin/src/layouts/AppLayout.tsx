@@ -1,3 +1,4 @@
+import { Skeleton } from '@/components/ui/States';
 import {
   LayoutGrid,
   X,
@@ -44,7 +45,7 @@ import {
 } from 'lucide-react';
 import type { AlertsDto } from '@grit/validation';
 import { useQuery } from '@tanstack/react-query';
-import { Fragment, useState } from 'react';
+import { Fragment, useState, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet, useLocation } from 'react-router';
 import { LanguageSelect } from '@/components/LanguageSelect';
@@ -484,7 +485,9 @@ export function AppLayout() {
         <main className="min-w-0 flex-1 px-4 pt-5 pb-28 md:px-6 md:py-8 lg:px-8">
           <div className="max-w-[1600px]">
             <PendingBanner />
-            <Outlet />
+            <Suspense fallback={<Skeleton className="h-96" />}>
+              <Outlet />
+            </Suspense>
           </div>
         </main>
       </div>

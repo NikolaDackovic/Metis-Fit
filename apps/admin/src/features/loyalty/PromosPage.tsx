@@ -13,7 +13,7 @@ import { toast } from '@/components/ui/Toast';
 import { api, ApiError } from '@/lib/api';
 import { parseMoneyInput, useFormat } from '@/lib/format';
 import { planName } from '../plans/plan-utils';
-import { CONTENT_LOCALES } from '@grit/translations';
+import { CONTENT_LOCALES } from '@grit/translations/core';
 import { useContentLocales } from '@/lib/club';
 
 type Form = {

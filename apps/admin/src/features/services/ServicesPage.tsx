@@ -32,7 +32,7 @@ import { usePublicClub } from '@/lib/club';
 import { parseMoneyInput, useFormat } from '@/lib/format';
 import { useCan } from '@/lib/me';
 import { printReceipt } from '@/lib/receipt';
-import { CONTENT_LOCALES } from '@grit/translations';
+import { CONTENT_LOCALES } from '@grit/translations/core';
 import { useContentLocales } from '@/lib/club';
 
 type Tab = 'sell' | 'catalog' | 'rates';

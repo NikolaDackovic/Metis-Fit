@@ -1,4 +1,4 @@
-import { LOCALE_INFO, type SupportedLocale } from '@grit/translations';
+import { LOCALE_INFO, type SupportedLocale } from '@grit/translations/core';
 import { Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/components/ui/cn';

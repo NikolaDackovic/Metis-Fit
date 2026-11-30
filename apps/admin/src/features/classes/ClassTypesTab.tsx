@@ -12,7 +12,7 @@ import { Card, EmptyState, ErrorState, TableSkeleton } from '@/components/ui/Sta
 import { toast } from '@/components/ui/Toast';
 import { api, ApiError } from '@/lib/api';
 import { useClassTypes } from './classes-utils';
-import { CONTENT_LOCALES } from '@grit/translations';
+import { CONTENT_LOCALES } from '@grit/translations/core';
 import { useContentLocales } from '@/lib/club';
 
 const LOCALES = CONTENT_LOCALES;
