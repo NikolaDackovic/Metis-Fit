@@ -1,0 +1,72 @@
+{{ $l := or .Data.locale "sr" }}<!doctype html>
+<html dir="{{ if eq $l "ar" }}rtl{{ else }}ltr{{ end }}">
+<body style="margin:0;padding:0;background:#F2F2F2;font-family:Helvetica,Arial,sans-serif">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F2F2F2;padding:32px 12px">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#FFFFFF;border-radius:16px;overflow:hidden">
+        <tr><td style="background:#0A0A0A;padding:22px 32px">
+          <img src="https://fit.metis.rs/icon-192.png" width="40" height="40" alt="Metis Fit" style="vertical-align:middle;border-radius:10px">
+          <span style="vertical-align:middle;margin-left:10px;color:#FFFFFF;font-size:18px;font-weight:700">Metis Fit</span>
+        </td></tr>
+        <tr><td style="height:28px"></td></tr>{{ if eq $l "en" }}
+      <tr><td style="padding:0 32px">
+        <h1 style="margin:0 0 12px;font-size:22px;line-height:28px;color:#111111">Welcome to Metis Fit</h1>
+        <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:#444444">One more step: confirm your email address and your account is ready. Training, nutrition and progress work right away, and you choose a gym whenever you like.</p>
+        <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#E54E26;color:#0A0A0A;font-weight:700;font-size:15px;text-decoration:none;padding:14px 26px;border-radius:10px">Confirm email</a>
+        <p style="margin:24px 0 0;font-size:12px;line-height:18px;color:#888888">If you did not create an account, you can safely ignore this email.</p>
+      </td></tr>{{ else if eq $l "ru" }}
+      <tr><td style="padding:0 32px">
+        <h1 style="margin:0 0 12px;font-size:22px;line-height:28px;color:#111111">Добро пожаловать в Metis Fit</h1>
+        <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:#444444">Ещё один шаг: подтвердите адрес почты, и аккаунт готов. Тренировки, питание и прогресс доступны сразу, а зал можно выбрать в любой момент.</p>
+        <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#E54E26;color:#0A0A0A;font-weight:700;font-size:15px;text-decoration:none;padding:14px 26px;border-radius:10px">Подтвердить почту</a>
+        <p style="margin:24px 0 0;font-size:12px;line-height:18px;color:#888888">Если вы не создавали аккаунт, просто проигнорируйте это письмо.</p>
+      </td></tr>{{ else if eq $l "de" }}
+      <tr><td style="padding:0 32px">
+        <h1 style="margin:0 0 12px;font-size:22px;line-height:28px;color:#111111">Willkommen bei Metis Fit</h1>
+        <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:#444444">Noch ein Schritt: Bestätige deine E-Mail-Adresse und dein Konto ist bereit. Training, Ernährung und Fortschritt funktionieren sofort, ein Studio wählst du, wann du willst.</p>
+        <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#E54E26;color:#0A0A0A;font-weight:700;font-size:15px;text-decoration:none;padding:14px 26px;border-radius:10px">E-Mail bestätigen</a>
+        <p style="margin:24px 0 0;font-size:12px;line-height:18px;color:#888888">Wenn du kein Konto erstellt hast, kannst du diese E-Mail ignorieren.</p>
+      </td></tr>{{ else if eq $l "es" }}
+      <tr><td style="padding:0 32px">
+        <h1 style="margin:0 0 12px;font-size:22px;line-height:28px;color:#111111">Bienvenido a Metis Fit</h1>
+        <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:#444444">Un paso más: confirma tu correo y tu cuenta estará lista. Entrenamiento, nutrición y progreso funcionan desde ya, y eliges gimnasio cuando quieras.</p>
+        <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#E54E26;color:#0A0A0A;font-weight:700;font-size:15px;text-decoration:none;padding:14px 26px;border-radius:10px">Confirmar correo</a>
+        <p style="margin:24px 0 0;font-size:12px;line-height:18px;color:#888888">Si no creaste una cuenta, puedes ignorar este correo.</p>
+      </td></tr>{{ else if eq $l "fr" }}
+      <tr><td style="padding:0 32px">
+        <h1 style="margin:0 0 12px;font-size:22px;line-height:28px;color:#111111">Bienvenue sur Metis Fit</h1>
+        <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:#444444">Encore une étape : confirme ton adresse e-mail et ton compte est prêt. Entraînement, nutrition et progrès fonctionnent tout de suite, et tu choisis ta salle quand tu veux.</p>
+        <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#E54E26;color:#0A0A0A;font-weight:700;font-size:15px;text-decoration:none;padding:14px 26px;border-radius:10px">Confirmer l'e-mail</a>
+        <p style="margin:24px 0 0;font-size:12px;line-height:18px;color:#888888">Si tu n'as pas créé de compte, ignore simplement cet e-mail.</p>
+      </td></tr>{{ else if eq $l "it" }}
+      <tr><td style="padding:0 32px">
+        <h1 style="margin:0 0 12px;font-size:22px;line-height:28px;color:#111111">Benvenuto in Metis Fit</h1>
+        <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:#444444">Ancora un passo: conferma l'email e l'account è pronto. Allenamento, alimentazione e progressi funzionano subito, e la palestra la scegli quando vuoi.</p>
+        <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#E54E26;color:#0A0A0A;font-weight:700;font-size:15px;text-decoration:none;padding:14px 26px;border-radius:10px">Conferma email</a>
+        <p style="margin:24px 0 0;font-size:12px;line-height:18px;color:#888888">Se non hai creato un account, puoi ignorare questa email.</p>
+      </td></tr>{{ else if eq $l "ar" }}
+      <tr><td style="padding:0 32px">
+        <h1 style="margin:0 0 12px;font-size:22px;line-height:28px;color:#111111">مرحبًا بك في Metis Fit</h1>
+        <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:#444444">خطوة أخيرة: أكّد بريدك الإلكتروني ويصبح حسابك جاهزًا. التمارين والتغذية والتقدم تعمل فورًا، ويمكنك اختيار النادي متى شئت.</p>
+        <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#E54E26;color:#0A0A0A;font-weight:700;font-size:15px;text-decoration:none;padding:14px 26px;border-radius:10px">تأكيد البريد</a>
+        <p style="margin:24px 0 0;font-size:12px;line-height:18px;color:#888888">إذا لم تنشئ حسابًا، يمكنك تجاهل هذه الرسالة.</p>
+      </td></tr>{{ else if eq $l "zh" }}
+      <tr><td style="padding:0 32px">
+        <h1 style="margin:0 0 12px;font-size:22px;line-height:28px;color:#111111">欢迎使用 Metis Fit</h1>
+        <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:#444444">只差一步：确认邮箱后账户即可使用。训练、饮食和进度记录立即可用，健身房可随时选择。</p>
+        <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#E54E26;color:#0A0A0A;font-weight:700;font-size:15px;text-decoration:none;padding:14px 26px;border-radius:10px">确认邮箱</a>
+        <p style="margin:24px 0 0;font-size:12px;line-height:18px;color:#888888">如果您没有创建账户，请忽略此邮件。</p>
+      </td></tr>{{ else }}
+      <tr><td style="padding:0 32px">
+        <h1 style="margin:0 0 12px;font-size:22px;line-height:28px;color:#111111">Dobro došli u Metis Fit</h1>
+        <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:#444444">Još jedan korak: potvrdite email adresu i nalog je spreman. Trening, ishrana i napredak rade odmah, a teretanu birate kad god želite.</p>
+        <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#E54E26;color:#0A0A0A;font-weight:700;font-size:15px;text-decoration:none;padding:14px 26px;border-radius:10px">Potvrdi email</a>
+        <p style="margin:24px 0 0;font-size:12px;line-height:18px;color:#888888">Ako niste vi napravili nalog, slobodno ignorišite ovaj email.</p>
+      </td></tr>{{ end }}
+        <tr><td style="height:28px"></td></tr>
+        <tr><td style="padding:16px 32px;border-top:1px solid #EEEEEE;font-size:12px;color:#999999">Metis Fit · fit.metis.rs</td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

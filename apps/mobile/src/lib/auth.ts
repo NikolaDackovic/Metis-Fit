@@ -145,6 +145,17 @@ export type JoinDetails = { phone: string | null; dateOfBirth: string | null };
  * Supabase: sends the confirmation email (returns 'confirm'). With `join` the person also
  * becomes a member (new to the club); without it they link an existing membership by code.
  */
+/**
+ * Says what actually went wrong instead of one general message: too many emails sent in a short
+ * time (the sign-in service limits them) or a password that is too weak.
+ */
+function authMessage(error: { status?: number; code?: string }, fallback: string) {
+  if (error.status === 429 || error.code === 'over_email_send_rate_limit')
+    return 'app.auth.email_rate';
+  if (error.code === 'weak_password') return 'app.auth.password_rules';
+  return fallback;
+}
+
 export async function signUp(input: {
   email: string;
   password: string;
@@ -186,7 +197,7 @@ export async function signUp(input: {
       data: { first_name: input.firstName, last_name: input.lastName, locale: input.locale },
     },
   });
-  if (error) throw new ApiError(400, 'BUSINESS_RULE', 'app.auth.signup_failed');
+  if (error) throw new ApiError(400, 'BUSINESS_RULE', authMessage(error, 'app.auth.signup_failed'));
   return 'confirm';
 }
 
@@ -227,7 +238,8 @@ export async function changePassword(current: string, next: string) {
 export async function changeEmail(email: string) {
   if (AUTH_MODE === 'dev') throw new ApiError(400, 'BUSINESS_RULE', 'app.profile.email_failed');
   const { error } = await sb().auth.updateUser({ email }, { emailRedirectTo: webOrigin() });
-  if (error) throw new ApiError(400, 'BUSINESS_RULE', 'app.profile.email_failed');
+  if (error)
+    throw new ApiError(400, 'BUSINESS_RULE', authMessage(error, 'app.profile.email_failed'));
 }
 
 /** Google sign-in (web). Until Google is switched on in Supabase it explains that it is coming. */
