@@ -3,19 +3,19 @@
 Sve mejlove za nalog šalje Supabase Auth. API ne šalje mejlove, pa je dovoljno da Supabase šalje
 preko Resend-a (SMTP). Bez toga Supabase pušta samo nekoliko mejlova na sat i registracija zapinje.
 
-Stanje 2026-11-30: domen `metis.rs` je dodat u Resend, ali DNS zapisi nisu upisani u Loopiju.
-Registracija je otvorena, a potvrda email-a je obavezna (`mailer_autoconfirm: false`).
+Stanje 2026-11-30: DNS zapisi su upisani u Loopiju i vidljivi (DKIM, send, rsend). Zapisi sa
+`.send` pripadaju domenu send.metis.rs drugog projekta i ostaju.
 
 ## 1. Loopia: DNS zapisi (5 minuta)
 
 U Resend-u otvorite Domains → metis.rs. Tri zapisa iz te tabele upišite u Loopia DNS za `metis.rs`.
 Vrednosti kopirajte iz Resend-a, jer je DKIM ključ jedinstven.
 
-| Tip | Ime (host)          | Vrednost (iz Resend-a)                 | Prioritet |
-| --- | ------------------- | -------------------------------------- | --------- |
-| TXT | `resend._domainkey` | `p=MIGfMA0...` (dugačak ključ)         |           |
-| MX  | `send`              | `feedback-smtp.<region>.amazonses.com` | 10        |
-| TXT | `send`              | `v=spf1 include:amazonses.com ~all`    |           |
+| Tip   | Ime (host)          | Vrednost (iz Resend-a)                     | Prioritet |
+| ----- | ------------------- | ------------------------------------------ | --------- |
+| TXT   | `resend._domainkey` | `p=MIGfMA0...` (dugačak ključ iz Resend-a) |           |
+| CNAME | `send`              | `send.forge.rmta.net.`                     |           |
+| CNAME | `rsend`             | `rsend-euw1.forge.rmta.net.`               |           |
 
 Ne dirati: postojeći SPF i MX na `@` (Loopia pošta), `_dmarc`, kao i `@`, `api`, `www` i `app`.
 
@@ -30,7 +30,7 @@ Ključ se vidi samo jednom. Ne šaljite ga nikome, nego ga odmah upišite u kora
 
 Project Settings → Authentication → SMTP Settings → Enable Custom SMTP:
 
-- Sender email: `noreply@metis.rs`
+- Sender email: `fit@metis.rs` (pravo sanduče u Loopiji, pa odgovori članova stižu tamo)
 - Sender name: `Metis Fit`
 - Host: `smtp.resend.com`
 - Port: `465`
@@ -56,6 +56,13 @@ Authentication → Emails → Templates. Za svaki mejl nalepite sadržaj iz `doc
 | Reset password  | `reset.html`        | `subjects.md` → reset        |
 | Change email    | `email-change.html` | `subjects.md` → email-change |
 
+Sigurnosna obaveštenja (Security; uključiti ih):
+
+| Supabase šablon       | Fajl                    | Naslov                           |
+| --------------------- | ----------------------- | -------------------------------- |
+| Password changed      | `password-changed.html` | `subjects.md` → password-changed |
+| Email address changed | `email-changed.html`    | `subjects.md` → email-changed    |
+
 Jezik mejla je jezik koji je osoba izabrala pri registraciji. Nalozi bez jezika, na primer oni koje
 je napravila recepcija, dobijaju srpski.
 
@@ -64,7 +71,7 @@ Ako Supabase ne prihvati šablon u polju Subject, upišite običan naslov, npr. 
 ## 6. Provera
 
 1. Na fit.metis.rs registrujte novi nalog sa pravom adresom.
-2. Mejl treba da stigne za manje od minuta, sa adrese noreply@metis.rs, na izabranom jeziku.
+2. Mejl treba da stigne za manje od minuta, sa adrese fit@metis.rs, na izabranom jeziku.
 3. Posle potvrde nalog radi bez teretane: trening, ishrana, Moj dan i napredak. Teretana se bira
    kasnije u Profil → Teretana.
 4. Proverite i "Zaboravljena lozinka?" na ekranu prijave.

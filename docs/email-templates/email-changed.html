@@ -1,0 +1,72 @@
+{{ $l := or .Data.locale "sr" }}<!doctype html>
+<html dir="{{ if eq $l "ar" }}rtl{{ else }}ltr{{ end }}">
+<body style="margin:0;padding:0;background:#F2F2F2;font-family:Helvetica,Arial,sans-serif">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F2F2F2;padding:32px 12px">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#FFFFFF;border-radius:16px;overflow:hidden">
+        <tr><td style="background:#0A0A0A;padding:22px 32px">
+          <img src="https://fit.metis.rs/icon-192.png" width="40" height="40" alt="Metis Fit" style="vertical-align:middle;border-radius:10px">
+          <span style="vertical-align:middle;margin-left:10px;color:#FFFFFF;font-size:18px;font-weight:700">Metis Fit</span>
+        </td></tr>
+        <tr><td style="height:28px"></td></tr>{{ if eq $l "en" }}
+      <tr><td style="padding:0 32px">
+        <h1 style="margin:0 0 12px;font-size:22px;line-height:28px;color:#111111">Email address changed</h1>
+        <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:#444444">The account now signs in with {{ .Email }}. If this was you, there is nothing to do.</p>
+        
+        <p style="margin:24px 0 0;font-size:12px;line-height:18px;color:#888888">If this was not you, contact your gym or fit@metis.rs right away.</p>
+      </td></tr>{{ else if eq $l "ru" }}
+      <tr><td style="padding:0 32px">
+        <h1 style="margin:0 0 12px;font-size:22px;line-height:28px;color:#111111">Адрес почты изменён</h1>
+        <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:#444444">Теперь для входа используется {{ .Email }}. Если это были вы, ничего делать не нужно.</p>
+        
+        <p style="margin:24px 0 0;font-size:12px;line-height:18px;color:#888888">Если это были не вы, сразу свяжитесь с залом или fit@metis.rs.</p>
+      </td></tr>{{ else if eq $l "de" }}
+      <tr><td style="padding:0 32px">
+        <h1 style="margin:0 0 12px;font-size:22px;line-height:28px;color:#111111">E-Mail-Adresse geändert</h1>
+        <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:#444444">Das Konto meldet sich jetzt mit {{ .Email }} an. Wenn du das warst, ist nichts zu tun.</p>
+        
+        <p style="margin:24px 0 0;font-size:12px;line-height:18px;color:#888888">Wenn du es nicht warst, kontaktiere sofort dein Studio oder fit@metis.rs.</p>
+      </td></tr>{{ else if eq $l "es" }}
+      <tr><td style="padding:0 32px">
+        <h1 style="margin:0 0 12px;font-size:22px;line-height:28px;color:#111111">Correo cambiado</h1>
+        <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:#444444">La cuenta ahora entra con {{ .Email }}. Si fuiste tú, no tienes que hacer nada.</p>
+        
+        <p style="margin:24px 0 0;font-size:12px;line-height:18px;color:#888888">Si no fuiste tú, contacta ya con tu gimnasio o con fit@metis.rs.</p>
+      </td></tr>{{ else if eq $l "fr" }}
+      <tr><td style="padding:0 32px">
+        <h1 style="margin:0 0 12px;font-size:22px;line-height:28px;color:#111111">Adresse e-mail modifiée</h1>
+        <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:#444444">Le compte se connecte désormais avec {{ .Email }}. Si c'était toi, rien à faire.</p>
+        
+        <p style="margin:24px 0 0;font-size:12px;line-height:18px;color:#888888">Si ce n'était pas toi, contacte tout de suite ta salle ou fit@metis.rs.</p>
+      </td></tr>{{ else if eq $l "it" }}
+      <tr><td style="padding:0 32px">
+        <h1 style="margin:0 0 12px;font-size:22px;line-height:28px;color:#111111">Indirizzo email cambiato</h1>
+        <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:#444444">L'account ora accede con {{ .Email }}. Se sei stato tu, non devi fare nulla.</p>
+        
+        <p style="margin:24px 0 0;font-size:12px;line-height:18px;color:#888888">Se non sei stato tu, contatta subito la palestra o fit@metis.rs.</p>
+      </td></tr>{{ else if eq $l "ar" }}
+      <tr><td style="padding:0 32px">
+        <h1 style="margin:0 0 12px;font-size:22px;line-height:28px;color:#111111">تم تغيير البريد الإلكتروني</h1>
+        <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:#444444">يسجّل الحساب الدخول الآن بـ {{ .Email }}. إذا كنت أنت، فلا داعي لأي إجراء.</p>
+        
+        <p style="margin:24px 0 0;font-size:12px;line-height:18px;color:#888888">إذا لم تكن أنت، تواصل فورًا مع ناديك أو fit@metis.rs.</p>
+      </td></tr>{{ else if eq $l "zh" }}
+      <tr><td style="padding:0 32px">
+        <h1 style="margin:0 0 12px;font-size:22px;line-height:28px;color:#111111">邮箱地址已更改</h1>
+        <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:#444444">该账户现在使用 {{ .Email }} 登录。如果是您本人操作，无需任何处理。</p>
+        
+        <p style="margin:24px 0 0;font-size:12px;line-height:18px;color:#888888">如果不是您本人，请立即联系您的健身房或 fit@metis.rs。</p>
+      </td></tr>{{ else }}
+      <tr><td style="padding:0 32px">
+        <h1 style="margin:0 0 12px;font-size:22px;line-height:28px;color:#111111">Email adresa je promenjena</h1>
+        <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:#444444">Nalog se od sada prijavljuje adresom {{ .Email }}. Ako ste to bili vi, ne treba ništa da radite.</p>
+        
+        <p style="margin:24px 0 0;font-size:12px;line-height:18px;color:#888888">Ako niste vi, odmah se javite teretani ili na fit@metis.rs.</p>
+      </td></tr>{{ end }}
+        <tr><td style="height:28px"></td></tr>
+        <tr><td style="padding:16px 32px;border-top:1px solid #EEEEEE;font-size:12px;color:#999999">Metis Fit · fit.metis.rs</td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
