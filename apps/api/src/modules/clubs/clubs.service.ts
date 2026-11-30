@@ -1,4 +1,5 @@
 import type { Request } from 'express';
+import { geocodeMissing } from './geocode';
 import type { MediaStore } from '../../shared/media';
 import { sql, type Kysely } from 'kysely';
 import type { DB } from '@grit/database';
@@ -192,7 +193,15 @@ export function createClubsService(db: Kysely<DB>, media?: MediaStore) {
         const term = q?.trim() ? `%${q.trim().toLowerCase()}%` : null;
         const rows = await tx
           .selectFrom('clubs')
-          .select(['id', 'slug', 'name', 'city'])
+          .select(['id', 'slug', 'name', 'city', 'lat', 'lng', 'geocoded_at'])
+          // The public address (from the gym's settings, else the one given at sign-up).
+          .select(
+            sql<
+              string | null
+            >`coalesce((select a.address from public.club_addresses() a where a.club_id = clubs.id), clubs.address)`.as(
+              'addr',
+            ),
+          )
           // Each gym's logo: settings are isolated per gym, so the paths come from a function.
           .select(
             sql<
@@ -213,8 +222,20 @@ export function createClubsService(db: Kysely<DB>, media?: MediaStore) {
           .orderBy('name')
           .limit(100)
           .execute();
-        return rows.map(({ logo, ...c }) => ({
+        // Gyms not on the map yet: find a few now (later requests show them), retry after a day.
+        const missing = rows.filter(
+          (r) =>
+            r.lat == null &&
+            (!r.geocoded_at || Date.now() - new Date(r.geocoded_at).getTime() > 86_400_000),
+        );
+        if (missing.length)
+          void geocodeMissing(
+            db,
+            missing.map((r) => ({ id: r.id, name: r.name, city: r.city, address: r.addr })),
+          ).catch(() => undefined);
+        return rows.map(({ logo, addr, geocoded_at: _g, ...c }) => ({
           ...c,
+          address: addr,
           logoUrl: logo && media ? media.url(logo) : null,
         }));
       }),

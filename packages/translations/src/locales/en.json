@@ -3857,7 +3857,9 @@
       "choose_title": "Choose your gym",
       "choose_text": "Look at the gyms, their photos, hours and how to get there. Until then everything personal works: training, food, My day and progress.",
       "explore_intro": "Explore gyms: photos, opening hours, where they are and how to get there. Choose the one that suits you.",
-      "classes_text": "You see the group class schedule once you choose a gym. Your own training and progress work without one."
+      "classes_text": "You see the group class schedule once you choose a gym. Your own training and progress work without one.",
+      "open_page": "Open the gym page",
+      "map_title": "Gyms on the map"
     },
     "scratch": {
       "title": "Motivation of the day",
@@ -3896,6 +3898,13 @@
         "m8": "Focus on technique, the weight will follow.",
         "m9": "Your strongest self is only a few workouts away."
       }
+    },
+    "date": {
+      "day": "Day",
+      "month": "Month",
+      "year": "Year",
+      "not_set": "Not set",
+      "clear": "Clear date"
     }
   },
   "equipment": {

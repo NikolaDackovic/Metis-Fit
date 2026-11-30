@@ -4,9 +4,10 @@ import { X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { BirthDateField } from '@/components/DateWheel';
 import { Button, ErrorNote, Field, Screen } from '@/components/ui';
 import { api, ApiError } from '@/lib/api';
-import { cleanPhone, parseBirthDate } from '@/lib/join';
+import { cleanPhone } from '@/lib/join';
 import { useMe } from '@/lib/queries';
 import { color, fonts, type } from '@/theme';
 
@@ -16,7 +17,7 @@ export default function JoinScreen() {
   const qc = useQueryClient();
   const me = useMe();
   const [phone, setPhone] = useState(me.data?.phone ?? '');
-  const [dob, setDob] = useState('');
+  const [dob, setDob] = useState<string | null>(me.data?.birthDate ?? null);
   const [localError, setLocalError] = useState<string | null>(null);
 
   const join = useMutation({
@@ -31,9 +32,7 @@ export default function JoinScreen() {
     setLocalError(null);
     const p = cleanPhone(phone);
     if (p === undefined) return setLocalError('validation.invalid_phone');
-    const d = parseBirthDate(dob);
-    if (d === undefined) return setLocalError('validation.invalid_date');
-    join.mutate({ phone: p ?? undefined, dateOfBirth: d ?? undefined });
+    join.mutate({ phone: p ?? undefined, dateOfBirth: dob ?? undefined });
   }
 
   const error =
@@ -62,13 +61,7 @@ export default function JoinScreen() {
           keyboardType="phone-pad"
           autoComplete="tel"
         />
-        <Field
-          label={t('app.auth.dob_optional')}
-          value={dob}
-          onChangeText={setDob}
-          placeholder="15.05.1995"
-          keyboardType="numbers-and-punctuation"
-        />
+        <BirthDateField label={t('app.auth.dob_optional')} value={dob} onChange={setDob} />
         {error && <ErrorNote message={error} />}
         {error === 'errors.member.use_link_code' && (
           <Button

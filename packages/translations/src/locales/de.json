@@ -1529,7 +1529,9 @@
       "choose_title": "Wähle dein Studio",
       "choose_text": "Sieh dir Studios an, ihre Fotos, Öffnungszeiten und den Weg dorthin. Bis dahin funktioniert alles Persönliche: Training, Ernährung, Mein Tag und Fortschritt.",
       "explore_intro": "Entdecke Studios: Fotos, Öffnungszeiten, Lage und Anfahrt. Wähle das passende.",
-      "classes_text": "Den Kursplan siehst du, sobald du ein Studio wählst. Eigenes Training und Fortschritt funktionieren auch ohne."
+      "classes_text": "Den Kursplan siehst du, sobald du ein Studio wählst. Eigenes Training und Fortschritt funktionieren auch ohne.",
+      "open_page": "Studioseite öffnen",
+      "map_title": "Studios auf der Karte"
     },
     "scratch": {
       "title": "Motivation des Tages",
@@ -1568,6 +1570,13 @@
         "m8": "Konzentrier dich auf die Technik, das Gewicht kommt von selbst.",
         "m9": "Deine stärkste Version ist nur ein paar Trainings entfernt."
       }
+    },
+    "date": {
+      "day": "Tag",
+      "month": "Monat",
+      "year": "Jahr",
+      "not_set": "Nicht angegeben",
+      "clear": "Datum löschen"
     }
   },
   "errors": {

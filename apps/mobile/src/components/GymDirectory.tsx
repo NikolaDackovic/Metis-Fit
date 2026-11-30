@@ -6,12 +6,16 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { GymLogo } from '@/components/GymLogo';
+import { GymsMap } from '@/components/GymsMap';
 import { Card, EmptyState, Skeleton } from '@/components/ui';
 import { api } from '@/lib/api';
 import { dirIcon } from '@/lib/rtl';
 import { color, fonts, radius, type } from '@/theme';
 
-/** All active gyms on the platform, searchable by name or city; a tap opens the gym's page. */
+/**
+ * All active gyms on the platform: on a map (a pin per gym) and as a list searchable by name or
+ * city; a tap opens the gym's page.
+ */
 export function GymDirectory() {
   const { t } = useTranslation();
   const [q, setQ] = useState('');
@@ -20,8 +24,14 @@ export function GymDirectory() {
     queryFn: () =>
       api.get<PublicClubDto[]>('/public/clubs', q.trim() ? { q: q.trim() } : undefined),
   });
+  // The map always shows every gym (it does not reload while typing a search).
+  const all = useQuery({
+    queryKey: ['public', 'clubs', ''],
+    queryFn: () => api.get<PublicClubDto[]>('/public/clubs'),
+  });
   return (
     <View style={{ gap: 12 }}>
+      <GymsMap gyms={all.data ?? []} />
       <View style={styles.search}>
         <Search size={18} color={color.text.muted} />
         <TextInput

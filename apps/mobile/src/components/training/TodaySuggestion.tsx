@@ -138,6 +138,7 @@ export function TodaySuggestion({ history }: { history: WorkoutSummaryDto[] }) {
             onChange={setStyle}
           />
         </View>
+        <View style={styles.sep} />
         <View style={{ gap: 8 }}>
           <Text style={type.label}>{t('app.suggest.what')}</Text>
           <Chips
@@ -147,6 +148,7 @@ export function TodaySuggestion({ history }: { history: WorkoutSummaryDto[] }) {
             onChange={setFocus}
           />
         </View>
+        <View style={styles.sep} />
         <View style={{ gap: 8 }}>
           <Text style={type.label}>{t('app.suggest.how_long')}</Text>
           <Chips
@@ -156,6 +158,7 @@ export function TodaySuggestion({ history }: { history: WorkoutSummaryDto[] }) {
             onChange={setMinutes}
           />
         </View>
+        <View style={styles.sep} />
         <View style={{ gap: 8 }}>
           <Text style={type.label}>{t('app.suggest.level_label')}</Text>
           <Chips
@@ -166,6 +169,7 @@ export function TodaySuggestion({ history }: { history: WorkoutSummaryDto[] }) {
           />
         </View>
 
+        <View style={styles.sep} />
         <View style={styles.row}>
           <Sparkles size={20} color={color.accent[400]} />
           <View style={{ flex: 1 }}>
@@ -237,6 +241,7 @@ export function TodaySuggestion({ history }: { history: WorkoutSummaryDto[] }) {
           <Text style={type.bodySm}>{t('app.suggest.empty')}</Text>
         )}
 
+        <View style={styles.sep} />
         <View style={styles.note}>
           <Info size={16} color={color.text.secondary} />
           <Text style={[type.bodySm, { flex: 1 }]}>
@@ -279,6 +284,7 @@ export function TodaySuggestion({ history }: { history: WorkoutSummaryDto[] }) {
                   sets: it.sets,
                   weightKg: it.weightKg,
                   reps: it.targetReps,
+                  durationS: it.durationS,
                 })),
               ]);
               router.push('/workout');
@@ -321,6 +327,12 @@ const styles = StyleSheet.create({
   },
   rest: { fontFamily: fonts.medium, fontSize: 11, color: color.text.muted },
   note: { flexDirection: 'row', gap: 8, alignItems: 'flex-start' },
+  // Thin lines between the parts of the card, so it reads in steps (one card all the same).
+  sep: {
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: color.border.strong,
+    marginVertical: 2,
+  },
   circuit: {
     flexDirection: 'row',
     gap: 10,

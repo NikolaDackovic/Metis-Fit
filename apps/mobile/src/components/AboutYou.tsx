@@ -8,16 +8,8 @@ import { clubToday } from '@/lib/format';
 import { parseDecimal } from '@/lib/training';
 import { uuid } from '@/lib/workout-store';
 import { color, fonts, radius, type } from '@/theme';
+import { BirthDateField } from './DateWheel';
 import { ErrorNote, Field } from './ui';
-
-/** "DD.MM.YYYY" (typed) to "YYYY-MM-DD" (stored); null when it is not a real date. */
-const toIso = (v: string) => {
-  const m = v.trim().match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
-  if (!m) return null;
-  const iso = `${m[3]}-${m[2]!.padStart(2, '0')}-${m[1]!.padStart(2, '0')}`;
-  return Number.isNaN(Date.parse(iso)) ? null : iso;
-};
-const fromIso = (iso: string | null | undefined) => (iso ? iso.split('-').reverse().join('.') : '');
 
 /** Same limits as the API (measurementInput), so a typo is caught before saving. */
 const inRange = (v: string, min: number, max: number) => {
@@ -36,7 +28,7 @@ export function useAboutYou(me: MeDto | undefined) {
   const qc = useQueryClient();
   const [weight, setWeight] = useState('');
   const [height, setHeight] = useState('');
-  const [birth, setBirth] = useState(fromIso(me?.birthDate));
+  const [birth, setBirth] = useState<string | null>(me?.birthDate ?? null);
   const [gender, setGender] = useState(me?.gender ?? null);
   const [level, setLevel] = useState(me?.trainingLevel ?? null);
   // Opened again from Profile: start from the last measurement, and only a changed number
@@ -53,13 +45,12 @@ export function useAboutYou(me: MeDto | undefined) {
     if (lastH != null) setHeight((v) => v || String(lastH).replace('.', ','));
   }, [lastW, lastH]);
 
-  const birthIso = birth.trim() ? toIso(birth) : null;
+  const birthIso = birth;
   const errors = {
     weight: inRange(weight, 20, 400) ? null : 'app.guide.about_check',
     height: inRange(height, 100, 250) ? null : 'app.guide.about_check',
-    birth: birth.trim() && !birthIso ? 'validation.birth_date' : null,
   };
-  const valid = !errors.weight && !errors.height && !errors.birth;
+  const valid = !errors.weight && !errors.height;
 
   const save = useMutation({
     mutationFn: async () => {
@@ -166,14 +157,10 @@ export function AboutYouForm({ about }: { about: ReturnType<typeof useAboutYou> 
           />
         </View>
       </View>
-      <Field
+      <BirthDateField
         label={t('app.profile.birth_date')}
         value={form.birth}
-        onChangeText={form.setBirth}
-        placeholder="15.04.1995"
-        keyboardType="numbers-and-punctuation"
-        maxLength={10}
-        error={errors.birth}
+        onChange={form.setBirth}
       />
       <View style={{ gap: 6 }}>
         <Text style={type.label}>{t('app.profile.gender')}</Text>

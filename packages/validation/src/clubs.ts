@@ -52,6 +52,10 @@ export const publicClubDto = z.object({
   name: z.string(),
   city: z.string().nullable(),
   logoUrl: z.string().nullable(),
+  /** Public address and its place on the map (null until found). */
+  address: z.string().nullable(),
+  lat: z.number().nullable(),
+  lng: z.number().nullable(),
 });
 export type PublicClubDto = z.infer<typeof publicClubDto>;
 

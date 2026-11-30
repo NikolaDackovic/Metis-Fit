@@ -149,3 +149,19 @@ describe('suggested weights', () => {
     expect(roundLoad(0.2)).toBe(1);
   });
 });
+
+describe('every lift starts with a weight', () => {
+  it('an exercise without its own share uses one for its equipment', () => {
+    const machine = {
+      id: 'm',
+      key: 'some_new_machine',
+      tracking: 'weight_reps' as const,
+      equipmentCategoryKey: 'strength_machines',
+    };
+    expect(
+      suggestLoad(machine, { level: 'beginner', gender: 'male', bodyWeightKg: 80 }).weightKg,
+    ).toBe(22.5);
+    const unknown = { id: 'u', key: 'mystery', tracking: 'weight_reps' as const };
+    expect(suggestLoad(unknown, { level: 'beginner', bodyWeightKg: 80 }).weightKg).toBe(8);
+  });
+});

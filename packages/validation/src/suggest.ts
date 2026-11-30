@@ -126,6 +126,11 @@ const DOSE: Record<SuggestLevel, { sets: number; reps: string; restS: number }> 
   intermediate: { sets: 3, reps: '8-10', restS: 90 },
   advanced: { sets: 4, reps: '6-8', restS: 120 },
 };
+const TIMED_SECONDS: Record<SuggestLevel, number> = {
+  beginner: 30,
+  intermediate: 45,
+  advanced: 60,
+};
 const TIMED_DOSE: Record<SuggestLevel, string> = {
   beginner: '30 s',
   intermediate: '45 s',
@@ -156,6 +161,8 @@ export interface SuggestedItem {
   targetReps: number | null;
   /** Suggested working weight; null for bodyweight or timed exercises. */
   weightKg: number | null;
+  /** Seconds per set for timed exercises (plank, cardio...); null otherwise. */
+  durationS: number | null;
 }
 export interface Suggestion {
   focus: SuggestFocus;
@@ -268,6 +275,7 @@ export function suggestWorkout(library: ExerciseDto[], opts: SuggestOptions): Su
       restS: circuit ? 15 : timed ? 60 : dose.restS,
       targetReps: timed ? null : (load?.reps ?? TARGET_REPS[opts.level]),
       weightKg: load?.weightKg ?? null,
+      durationS: timed ? TIMED_SECONDS[opts.level] : null,
     });
   }
   let warmUp: Suggestion['warmUp'] = null;
@@ -407,11 +415,25 @@ export function roundLoad(kg: number): number {
 /**
  * Suggested weight and reps for one exercise. With logged history it works from the estimated
  * one-rep max (Epley, at about 85% of what the formula allows, so the last reps are not a grind);
- * otherwise from body weight, gender, age and experience. Bodyweight and timed exercises get
- * reps only.
+ * otherwise from body weight, gender, age and experience (an exercise without its own share
+ * uses one for its equipment). Bodyweight and timed exercises get reps only.
  */
+/**
+ * No exact share for this exercise: a cautious one from its equipment, so every lift starts with
+ * a weight filled in (machines and cables have a stack, free weights are per dumbbell/kettlebell).
+ */
+const EQUIPMENT_SHARE: Record<string, number> = {
+  strength_machines: 0.3,
+  racks_benches: 0.35,
+  free_weights: 0.1,
+  crossfit: 0.12,
+  functional: 0.08,
+};
+const FALLBACK_SHARE = 0.1;
+
 export function suggestLoad(
-  e: Pick<ExerciseDto, 'id' | 'key' | 'tracking'>,
+  e: Pick<ExerciseDto, 'id' | 'key' | 'tracking'> &
+    Partial<Pick<ExerciseDto, 'equipmentCategoryKey'>>,
   ctx: LoadContext,
 ): { weightKg: number | null; reps: number } {
   const reps = TARGET_REPS[ctx.level];
@@ -420,8 +442,11 @@ export function suggestLoad(
   if (best?.e1rm && best.e1rm > 0) {
     return { weightKg: roundLoad((best.e1rm / (1 + reps / 30)) * 0.85), reps };
   }
-  const share = BW_SHARE[e.key];
-  if (!share) return { weightKg: best?.weight ? roundLoad(best.weight) : null, reps };
+  if (best?.weight) return { weightKg: roundLoad(best.weight), reps };
+  const share =
+    BW_SHARE[e.key] ??
+    (e.equipmentCategoryKey ? EQUIPMENT_SHARE[e.equipmentCategoryKey] : undefined) ??
+    FALLBACK_SHARE;
   const body =
     ctx.bodyWeightKg && ctx.bodyWeightKg > 30
       ? ctx.bodyWeightKg

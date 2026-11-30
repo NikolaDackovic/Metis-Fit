@@ -1555,7 +1555,9 @@
       "choose_title": "Choisis ta salle",
       "choose_text": "Découvre les salles, leurs photos, horaires et comment y aller. En attendant, tout le personnel fonctionne : entraînement, nutrition, Ma journée et progrès.",
       "explore_intro": "Explore les salles : photos, horaires, emplacement et itinéraire. Choisis celle qui te convient.",
-      "classes_text": "Le planning des cours apparaît quand tu choisis une salle. Ton entraînement et tes progrès fonctionnent sans."
+      "classes_text": "Le planning des cours apparaît quand tu choisis une salle. Ton entraînement et tes progrès fonctionnent sans.",
+      "open_page": "Ouvrir la page de la salle",
+      "map_title": "Salles sur la carte"
     },
     "scratch": {
       "title": "Motivation du jour",
@@ -1594,6 +1596,13 @@
         "m8": "Concentre-toi sur la technique, la charge suivra.",
         "m9": "Ta version la plus forte n'est qu'à quelques séances."
       }
+    },
+    "date": {
+      "day": "Jour",
+      "month": "Mois",
+      "year": "Année",
+      "not_set": "Non renseigné",
+      "clear": "Effacer la date"
     }
   },
   "errors": {

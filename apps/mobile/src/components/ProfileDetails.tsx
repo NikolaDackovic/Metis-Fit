@@ -8,16 +8,9 @@ import { api, ApiError } from '@/lib/api';
 import { AUTH_MODE, changeEmail } from '@/lib/auth';
 import { useFormat } from '@/lib/format';
 import { color, fonts, radius, type } from '@/theme';
+import { BirthDateField } from './DateWheel';
 import { Button, Card, ErrorNote, Field } from './ui';
 
-/** "DD.MM.YYYY" (typed) ⇄ "YYYY-MM-DD" (stored). */
-const toIso = (v: string) => {
-  const m = v.trim().match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
-  if (!m) return null;
-  const iso = `${m[3]}-${m[2]!.padStart(2, '0')}-${m[1]!.padStart(2, '0')}`;
-  return Number.isNaN(Date.parse(iso)) ? null : iso;
-};
-const fromIso = (iso: string | null) => (iso ? iso.split('-').reverse().join('.') : '');
 const ageOf = (iso: string) => {
   const b = new Date(iso);
   const n = new Date();
@@ -66,18 +59,16 @@ export function ProfileDetails({ me }: { me: MeDto }) {
   const [editing, setEditing] = useState(false);
   const [email, setEmail] = useState(me.email ?? '');
   const [phone, setPhone] = useState(me.phone ?? '');
-  const [birth, setBirth] = useState(fromIso(me.birthDate));
+  const [birth, setBirth] = useState<string | null>(me.birthDate);
   const [gender, setGender] = useState(me.gender);
   const [level, setLevel] = useState(me.trainingLevel);
   const [emailSent, setEmailSent] = useState(false);
-  const birthIso = birth.trim() ? toIso(birth) : null;
-  const birthBad = Boolean(birth.trim()) && !birthIso;
 
   const save = useMutation({
     mutationFn: async () => {
       const d = await api.patch<MeDto>('/me', {
         phone: phone.trim(),
-        birthDate: birthIso,
+        birthDate: birth,
         gender,
         trainingLevel: level,
       });
@@ -155,15 +146,7 @@ export function ProfileDetails({ me }: { me: MeDto }) {
             keyboardType="phone-pad"
             maxLength={30}
           />
-          <Field
-            label={t('app.profile.birth_date')}
-            value={birth}
-            onChangeText={setBirth}
-            placeholder="15.04.1995"
-            keyboardType="numbers-and-punctuation"
-            maxLength={10}
-            error={birthBad ? 'validation.birth_date' : null}
-          />
+          <BirthDateField label={t('app.profile.birth_date')} value={birth} onChange={setBirth} />
           <View style={{ gap: 6 }}>
             <Text style={type.label}>{t('app.profile.gender')}</Text>
             <Chips
@@ -195,7 +178,6 @@ export function ProfileDetails({ me }: { me: MeDto }) {
               <Button
                 label={t('common.save')}
                 loading={save.isPending}
-                disabled={birthBad}
                 onPress={() => save.mutate()}
               />
             </View>

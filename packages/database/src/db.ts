@@ -1496,6 +1496,9 @@ export interface Zones {
 
 export interface Clubs {
   address: string | null;
+  geocoded_at: Timestamp | null;
+  lat: number | null;
+  lng: number | null;
   approved_at: Timestamp | null;
   city: string | null;
   email: string | null;

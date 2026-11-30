@@ -1530,7 +1530,9 @@
       "choose_title": "Elige tu gimnasio",
       "choose_text": "Mira los gimnasios, sus fotos, horarios y cómo llegar. Mientras tanto todo lo personal funciona: entrenamiento, comida, Mi día y progreso.",
       "explore_intro": "Explora gimnasios: fotos, horarios, ubicación y cómo llegar. Elige el que te convenga.",
-      "classes_text": "Verás el horario de clases cuando elijas un gimnasio. Tu propio entrenamiento y progreso funcionan sin él."
+      "classes_text": "Verás el horario de clases cuando elijas un gimnasio. Tu propio entrenamiento y progreso funcionan sin él.",
+      "open_page": "Abrir la página del gimnasio",
+      "map_title": "Gimnasios en el mapa"
     },
     "scratch": {
       "title": "Motivación del día",
@@ -1569,6 +1571,13 @@
         "m8": "Concéntrate en la técnica, el peso llegará solo.",
         "m9": "Tu versión más fuerte está a solo unos entrenamientos."
       }
+    },
+    "date": {
+      "day": "Día",
+      "month": "Mes",
+      "year": "Año",
+      "not_set": "Sin indicar",
+      "clear": "Borrar fecha"
     }
   },
   "errors": {

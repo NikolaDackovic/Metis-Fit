@@ -23,8 +23,8 @@ import { clubShortName, currentMembership, useClub, useMe, useMyMemberships } fr
 import { displayFont, type } from '@/theme';
 
 /**
- * "Club": everything about the gym itself - my membership and payments, the café, the map and
- * machines, trainers, my locker, and the gym's hours, contact and photos.
+ * "Club": about the gym first (hours, contact, photos), then my membership and payments, the
+ * café, the map and machines, trainers and my locker.
  */
 export default function ClubScreen() {
   const { t, i18n } = useTranslation();
@@ -62,6 +62,11 @@ export default function ClubScreen() {
       <Text style={[type.display, styles.title, { fontFamily: displayFont(i18n.language) }]}>
         {clubShortName(club.data)}
       </Text>
+      {/* About the gym first (hours, address, photos), then everything you do here. */}
+      <SectionTitle>{t('app.hub.about')}</SectionTitle>
+      <ClubInfoCard />
+      <ClubGallery />
+
       <View style={styles.list}>
         <HubTile
           icon={IdCard}
@@ -111,9 +116,6 @@ export default function ClubScreen() {
         />
       </View>
 
-      <SectionTitle>{t('app.hub.about')}</SectionTitle>
-      <ClubInfoCard />
-      <ClubGallery />
       {linked && <RecentVisits />}
     </Screen>
   );

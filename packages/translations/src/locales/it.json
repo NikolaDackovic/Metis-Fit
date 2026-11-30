@@ -1530,7 +1530,9 @@
       "choose_title": "Scegli la tua palestra",
       "choose_text": "Guarda le palestre, le foto, gli orari e come arrivarci. Intanto tutto ciò che è personale funziona: allenamento, alimentazione, La mia giornata e progressi.",
       "explore_intro": "Esplora le palestre: foto, orari, posizione e come arrivarci. Scegli quella giusta per te.",
-      "classes_text": "Vedi gli orari dei corsi quando scegli una palestra. Il tuo allenamento e i progressi funzionano anche senza."
+      "classes_text": "Vedi gli orari dei corsi quando scegli una palestra. Il tuo allenamento e i progressi funzionano anche senza.",
+      "open_page": "Apri la pagina della palestra",
+      "map_title": "Palestre sulla mappa"
     },
     "scratch": {
       "title": "Motivazione del giorno",
@@ -1569,6 +1571,13 @@
         "m8": "Concentrati sulla tecnica, il peso arriverà da solo.",
         "m9": "La tua versione più forte è a pochi allenamenti da te."
       }
+    },
+    "date": {
+      "day": "Giorno",
+      "month": "Mese",
+      "year": "Anno",
+      "not_set": "Non indicato",
+      "clear": "Cancella data"
     }
   },
   "errors": {

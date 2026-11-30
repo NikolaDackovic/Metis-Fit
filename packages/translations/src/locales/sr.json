@@ -3912,7 +3912,9 @@
       "choose_title": "Izaberi svoju teretanu",
       "choose_text": "Pogledaj teretane, njihove slike, radno vreme i kako da stigneš. Do tada sve lične stvari rade: trening, ishrana, Moj dan i napredak.",
       "explore_intro": "Istraži teretane: slike, radno vreme, gde se nalaze i kako da stigneš. Izaberi onu koja ti odgovara.",
-      "classes_text": "Raspored grupnih treninga vidiš kad izabereš teretanu. Sopstveni trening i napredak rade i bez nje."
+      "classes_text": "Raspored grupnih treninga vidiš kad izabereš teretanu. Sopstveni trening i napredak rade i bez nje.",
+      "open_page": "Otvori stranu teretane",
+      "map_title": "Teretane na mapi"
     },
     "scratch": {
       "title": "Motivacija dana",
@@ -3951,6 +3953,13 @@
         "m8": "Fokus na tehniku, težina dolazi sama.",
         "m9": "Tvoja najjača verzija je samo nekoliko treninga dalje."
       }
+    },
+    "date": {
+      "day": "Dan",
+      "month": "Mesec",
+      "year": "Godina",
+      "not_set": "Nije uneto",
+      "clear": "Obriši datum"
     }
   },
   "equipment": {
