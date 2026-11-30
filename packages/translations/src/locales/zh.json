@@ -100,7 +100,9 @@
       "current_password_wrong": "当前密码不正确。",
       "password_changed": "密码已修改。",
       "show_password": "显示密码",
-      "hide_password": "隐藏密码"
+      "hide_password": "隐藏密码",
+      "link_expired": "邮件中的链接已过期或已被使用。请登录；如果账户尚未确认，请重新注册以收到新邮件。",
+      "confirmed": "您的账户已确认，请使用邮箱和密码登录。"
     },
     "settings": {
       "title": "设置",

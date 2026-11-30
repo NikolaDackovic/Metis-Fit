@@ -42,13 +42,18 @@ function sb(): SupabaseClient {
 
 type Status = 'loading' | 'signedOut' | 'signedIn';
 /** recovery: opened from a "reset password" email; the app asks for a new password first. */
-export const useAuth = create<{ status: Status; recovery: boolean; set: (s: Status) => void }>(
-  (set) => ({
-    status: 'loading',
-    recovery: false,
-    set: (status) => set({ status }),
-  }),
-);
+export const useAuth = create<{
+  status: Status;
+  recovery: boolean;
+  /** A message for the sign-in screen after an email link (expired, or account confirmed). */
+  notice: { key: string; ok: boolean } | null;
+  set: (s: Status) => void;
+}>((set) => ({
+  status: 'loading',
+  recovery: false,
+  notice: null,
+  set: (status) => set({ status }),
+}));
 
 /** At least 8 characters with an uppercase letter, a digit and a special character. */
 export function passwordOk(p: string): boolean {
@@ -74,9 +79,19 @@ async function consumeAuthRedirect() {
   window.history.replaceState(null, '', window.location.pathname + window.location.search);
   const access_token = p.get('access_token');
   const refresh_token = p.get('refresh_token');
+  // An old or already used link: say so instead of silently showing the sign-in screen.
+  if (p.get('error')) {
+    useAuth.setState({ notice: { key: 'app.auth.link_expired', ok: false } });
+    return;
+  }
   if (!access_token || !refresh_token) return;
   const { error } = await sb().auth.setSession({ access_token, refresh_token });
-  if (!error && p.get('type') === 'recovery') useAuth.setState({ recovery: true });
+  if (error) useAuth.setState({ notice: { key: 'app.auth.link_expired', ok: false } });
+  else if (p.get('type') === 'recovery') useAuth.setState({ recovery: true });
+  // Confirmed from the email (often opened in the browser, not the home-screen app):
+  // the account works now, also by signing in with the password in the app.
+  else if (p.get('type') === 'signup')
+    useAuth.setState({ notice: { key: 'app.auth.confirmed', ok: true } });
 }
 
 export async function getAccessToken(): Promise<string | null> {

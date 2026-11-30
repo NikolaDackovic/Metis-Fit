@@ -100,7 +100,9 @@
       "current_password_wrong": "Le mot de passe actuel est incorrect.",
       "password_changed": "Ton mot de passe a été modifié.",
       "show_password": "Afficher le mot de passe",
-      "hide_password": "Masquer le mot de passe"
+      "hide_password": "Masquer le mot de passe",
+      "link_expired": "Le lien de l'e-mail a expiré ou a déjà été utilisé. Connecte-toi ou, si le compte n'est pas encore confirmé, réinscris-toi pour recevoir un nouvel e-mail.",
+      "confirmed": "Ton compte est confirmé. Connecte-toi avec ton e-mail et ton mot de passe."
     },
     "settings": {
       "title": "Réglages",

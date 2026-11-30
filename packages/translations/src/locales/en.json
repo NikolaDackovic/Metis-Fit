@@ -2413,7 +2413,9 @@
       "current_password_wrong": "The current password is not correct.",
       "password_changed": "Your password has been changed.",
       "show_password": "Show password",
-      "hide_password": "Hide password"
+      "hide_password": "Hide password",
+      "link_expired": "The link from the email has expired or was already used. Sign in, or if the account is not confirmed yet, sign up again to get a new email.",
+      "confirmed": "Your account is confirmed. Sign in with your email and password."
     },
     "home": {
       "greeting": {

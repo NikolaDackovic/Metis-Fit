@@ -100,7 +100,9 @@
       "current_password_wrong": "La password attuale non è corretta.",
       "password_changed": "La password è stata cambiata.",
       "show_password": "Mostra password",
-      "hide_password": "Nascondi password"
+      "hide_password": "Nascondi password",
+      "link_expired": "Il link dell'email è scaduto o è già stato usato. Accedi oppure, se l'account non è ancora confermato, registrati di nuovo per ricevere una nuova email.",
+      "confirmed": "Il tuo account è confermato. Accedi con email e password."
     },
     "settings": {
       "title": "Impostazioni",

@@ -100,7 +100,9 @@
       "current_password_wrong": "La contraseña actual no es correcta.",
       "password_changed": "Tu contraseña se ha cambiado.",
       "show_password": "Mostrar contraseña",
-      "hide_password": "Ocultar contraseña"
+      "hide_password": "Ocultar contraseña",
+      "link_expired": "El enlace del correo ha caducado o ya se usó. Inicia sesión o, si la cuenta aún no está confirmada, regístrate de nuevo para recibir otro correo.",
+      "confirmed": "Tu cuenta está confirmada. Inicia sesión con tu correo y contraseña."
     },
     "settings": {
       "title": "Ajustes",

@@ -8,7 +8,7 @@ import { PlatformWordmark } from '@/components/PlatformWordmark';
 import { GoogleButton } from '@/components/auth/GoogleButton';
 import { Button, ErrorNote, Field, Screen } from '@/components/ui';
 import { ApiError } from '@/lib/api';
-import { AUTH_MODE, requestPasswordReset, signIn } from '@/lib/auth';
+import { AUTH_MODE, requestPasswordReset, signIn, useAuth } from '@/lib/auth';
 import { color, displayFont, fonts, type } from '@/theme';
 
 /** Accounts created by `pnpm db:dev` (local development only). */
@@ -21,6 +21,7 @@ export default function SignInScreen() {
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const notice = useAuth((a) => a.notice);
 
   async function submit() {
     setError(null);
@@ -96,6 +97,8 @@ export default function SignInScreen() {
                 onSubmitEditing={() => void submit()}
               />
             )}
+            {notice && !notice.ok && !error && <ErrorNote message={notice.key} />}
+            {notice?.ok && !info && <Text style={styles.info}>{t(notice.key)}</Text>}
             {error && <ErrorNote message={error} />}
             {info && <Text style={styles.info}>{t(info)}</Text>}
             <Button

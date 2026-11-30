@@ -2442,7 +2442,9 @@
       "current_password_wrong": "Trenutna lozinka nije tačna.",
       "password_changed": "Lozinka je promenjena.",
       "show_password": "Prikaži lozinku",
-      "hide_password": "Sakrij lozinku"
+      "hide_password": "Sakrij lozinku",
+      "link_expired": "Link iz mejla je istekao ili je već iskorišćen. Prijavite se, a ako nalog još nije potvrđen, registrujte se ponovo da stigne novi mejl.",
+      "confirmed": "Nalog je potvrđen. Prijavite se svojom email adresom i lozinkom."
     },
     "home": {
       "greeting": {

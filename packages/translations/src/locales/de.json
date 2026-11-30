@@ -100,7 +100,9 @@
       "current_password_wrong": "Das aktuelle Passwort ist falsch.",
       "password_changed": "Dein Passwort wurde geändert.",
       "show_password": "Passwort anzeigen",
-      "hide_password": "Passwort verbergen"
+      "hide_password": "Passwort verbergen",
+      "link_expired": "Der Link aus der E-Mail ist abgelaufen oder wurde schon benutzt. Melde dich an oder registriere dich erneut, um eine neue E-Mail zu bekommen.",
+      "confirmed": "Dein Konto ist bestätigt. Melde dich mit E-Mail und Passwort an."
     },
     "settings": {
       "title": "Einstellungen",
