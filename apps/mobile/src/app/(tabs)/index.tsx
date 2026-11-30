@@ -15,6 +15,7 @@ import { CaloriesCard } from '@/components/CaloriesCard';
 import { ChooseGymCard } from '@/components/ChooseGymCard';
 import { ChallengesCard } from '@/components/ChallengesCard';
 import { ProfileOverview } from '@/components/ProfileOverview';
+import { ScratchCard } from '@/components/ScratchCard';
 import { TrainingCheckCard } from '@/components/TrainingCheckCard';
 import { RateCard } from '@/components/RateCard';
 import { MembershipCard } from '@/components/MembershipCard';
@@ -165,6 +166,8 @@ export default function HomeScreen() {
       {me.data && linked && <ProfileOverview linked showMembership={false} />}
 
       {choice.chosen && <BusyCard />}
+      {/* One motivating line a day to scratch open (leans to the goal in the nutrition plan). */}
+      {me.data && <ScratchCard />}
 
       {linked && <ChallengesCard />}
     </Screen>
