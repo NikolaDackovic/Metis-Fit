@@ -415,7 +415,11 @@
       "volume": "Volume",
       "delete": "Elimina allenamento",
       "delete_confirm": "Eliminare questo allenamento dal diario?",
-      "show_all": "Mostra tutti ({{count}})"
+      "show_all": "Mostra tutti ({{count}})",
+      "first_title": "Primi passi",
+      "first_1": "Scegli un allenamento in «Proposta di oggi» qui sotto o apri la libreria esercizi.",
+      "first_2": "Tocca «Inizia»: pesi e ripetizioni sono già inseriti, cambiali come vuoi.",
+      "first_3": "Spunta ogni serie finita. Il recupero parte da solo; alla fine tocca «Termina»."
     },
     "workout": {
       "title": "Allenamento",
@@ -1357,7 +1361,18 @@
       "serving": "Porzione",
       "servings": "Porzioni",
       "grams": "Grammi",
-      "add_to": "Aggiungi · {{meal}}"
+      "add_to": "Aggiungi · {{meal}}",
+      "cuisine": {
+        "serbian": "Serba",
+        "italian": "Italiana",
+        "asian": "Asiatica",
+        "mexican": "Messicana",
+        "mediterranean": "Mediterranea",
+        "fast_food": "Fast food",
+        "breakfast": "Colazione",
+        "dessert": "Dolci",
+        "drinks": "Bevande"
+      }
     },
     "food_scan": {
       "title": "Codice a barre",
@@ -1577,7 +1592,8 @@
       "month": "Mese",
       "year": "Anno",
       "not_set": "Non indicato",
-      "clear": "Cancella data"
+      "clear": "Cancella data",
+      "done": "Fatto"
     }
   },
   "errors": {

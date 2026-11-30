@@ -92,6 +92,19 @@ export function WorkoutLog({ header }: { header: ReactNode }) {
             </Pressable>
           </Card>
 
+          {/* First time here: three short steps, gone after the first workout. */}
+          {!active && history.isSuccess && allSynced.length === 0 && pending.length === 0 && (
+            <Card style={{ gap: 12 }}>
+              <Text style={type.h3}>{t('app.log.first_title')}</Text>
+              {[1, 2, 3].map((n) => (
+                <View key={n} style={styles.step}>
+                  <Text style={styles.stepNum}>{n}</Text>
+                  <Text style={[type.body, { flex: 1 }]}>{t('app.log.first_' + n)}</Text>
+                </View>
+              ))}
+            </Card>
+          )}
+
           <PlanSection />
 
           {!active && <TodaySuggestion history={history.data?.items ?? []} />}
@@ -223,6 +236,19 @@ function Row({
 }
 
 const styles = StyleSheet.create({
+  step: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
+  stepNum: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    overflow: 'hidden',
+    textAlign: 'center',
+    lineHeight: 24,
+    fontFamily: fonts.bold,
+    fontSize: 12,
+    color: color.onAccent,
+    backgroundColor: color.accent[500],
+  },
   hero: { gap: 10 },
   libraryRow: {
     flexDirection: 'row',

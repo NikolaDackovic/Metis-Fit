@@ -2696,7 +2696,11 @@
       "volume": "Volumen",
       "delete": "Obriši trening",
       "delete_confirm": "Obrisati ovaj trening iz dnevnika?",
-      "show_all": "Prikaži sve ({{count}})"
+      "show_all": "Prikaži sve ({{count}})",
+      "first_title": "Prvi koraci",
+      "first_1": "Izaberi trening u \"Predlog za danas\" ispod ili otvori biblioteku vežbi.",
+      "first_2": "Dodirni \"Započni\": kilaže i ponavljanja su već upisani, menjaš ih po želji.",
+      "first_3": "Posle svake serije dodirni kvačicu. Pauza kreće sama, a na kraju dodirni \"Završi\"."
     },
     "workout": {
       "title": "Trening",
@@ -3737,7 +3741,18 @@
       "serving": "Porcija",
       "servings": "Broj porcija",
       "grams": "Grami",
-      "add_to": "Dodaj · {{meal}}"
+      "add_to": "Dodaj · {{meal}}",
+      "cuisine": {
+        "serbian": "Srpska",
+        "italian": "Italijanska",
+        "asian": "Azijska",
+        "mexican": "Meksička",
+        "mediterranean": "Mediteranska",
+        "fast_food": "Brza hrana",
+        "breakfast": "Doručak",
+        "dessert": "Deserti",
+        "drinks": "Pića"
+      }
     },
     "food_scan": {
       "title": "Bar-kod",
@@ -3959,7 +3974,8 @@
       "month": "Mesec",
       "year": "Godina",
       "not_set": "Nije uneto",
-      "clear": "Obriši datum"
+      "clear": "Obriši datum",
+      "done": "Potvrdi"
     }
   },
   "equipment": {

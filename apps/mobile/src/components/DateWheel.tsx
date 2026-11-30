@@ -1,5 +1,5 @@
 import { INTL_LOCALE, normalizeLocale } from '@grit/translations/core';
-import { CalendarDays, ChevronDown, X } from 'lucide-react-native';
+import { CalendarDays, Check, ChevronDown, X } from 'lucide-react-native';
 import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -86,7 +86,15 @@ export function BirthDateField({
           style={open ? { transform: [{ rotate: '180deg' }] } : undefined}
         />
       </Pressable>
-      {open && value && <DateWheel value={value} onChange={(v) => onChange(v)} />}
+      {open && value && (
+        <>
+          <DateWheel value={value} onChange={(v) => onChange(v)} />
+          <Pressable onPress={() => setOpen(false)} accessibilityRole="button" style={styles.done}>
+            <Check size={18} color={color.onAccent} />
+            <Text style={styles.doneText}>{t('app.date.done')}</Text>
+          </Pressable>
+        </>
+      )}
     </View>
   );
 }
@@ -226,6 +234,16 @@ function Wheel({
 }
 
 const styles = StyleSheet.create({
+  done: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    minHeight: 44,
+    borderRadius: radius.sm,
+    backgroundColor: color.accent[500],
+  },
+  doneText: { fontFamily: fonts.bold, fontSize: 15, color: color.onAccent },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

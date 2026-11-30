@@ -284,7 +284,24 @@ export const foodDto = z.object({
 });
 export type FoodDto = z.infer<typeof foodDto>;
 
-export const foodSearchQuery = z.object({ q: z.string().trim().max(60).optional() });
+/** Cuisines of catalog dishes (chips in "Add food"). */
+export const FOOD_CUISINES = [
+  'serbian',
+  'italian',
+  'asian',
+  'mexican',
+  'mediterranean',
+  'fast_food',
+  'breakfast',
+  'dessert',
+  'drinks',
+] as const;
+export type FoodCuisine = (typeof FOOD_CUISINES)[number];
+export const foodSearchQuery = z.object({
+  q: z.string().trim().max(60).optional(),
+  /** Every catalog dish of one cuisine (with q: only those matching it). */
+  cuisine: z.enum(FOOD_CUISINES).optional(),
+});
 export const foodListsDto = z.object({ recent: z.array(foodDto), mine: z.array(foodDto) });
 export type FoodListsDto = z.infer<typeof foodListsDto>;
 export const barcodeParams = z.object({

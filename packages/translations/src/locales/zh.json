@@ -401,7 +401,11 @@
       "volume": "训练量",
       "delete": "删除训练",
       "delete_confirm": "从日志中删除这次训练？",
-      "show_all": "显示全部（{{count}}）"
+      "show_all": "显示全部（{{count}}）",
+      "first_title": "入门步骤",
+      "first_1": "在下方的“今日推荐”中选择训练，或打开动作库。",
+      "first_2": "点击“开始”：重量和次数已填好，可按需修改。",
+      "first_3": "每完成一组就打勾。休息会自动开始，最后点击“完成”。"
     },
     "workout": {
       "title": "训练",
@@ -1332,7 +1336,18 @@
       "serving": "份",
       "servings": "份数",
       "grams": "克",
-      "add_to": "添加 · {{meal}}"
+      "add_to": "添加 · {{meal}}",
+      "cuisine": {
+        "serbian": "塞尔维亚菜",
+        "italian": "意大利菜",
+        "asian": "亚洲菜",
+        "mexican": "墨西哥菜",
+        "mediterranean": "地中海菜",
+        "fast_food": "快餐",
+        "breakfast": "早餐",
+        "dessert": "甜点",
+        "drinks": "饮品"
+      }
     },
     "food_scan": {
       "title": "条形码",
@@ -1550,7 +1565,8 @@
       "month": "月",
       "year": "年",
       "not_set": "未填写",
-      "clear": "清除日期"
+      "clear": "清除日期",
+      "done": "完成"
     }
   },
   "errors": {

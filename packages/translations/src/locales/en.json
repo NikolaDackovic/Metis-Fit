@@ -2657,7 +2657,11 @@
       "volume": "Volume",
       "delete": "Delete workout",
       "delete_confirm": "Delete this workout from your log?",
-      "show_all": "Show all ({{count}})"
+      "show_all": "Show all ({{count}})",
+      "first_title": "First steps",
+      "first_1": "Pick a workout in \"Today's suggestion\" below or open the exercise library.",
+      "first_2": "Tap \"Start\": weights and reps are already filled in, change them as you like.",
+      "first_3": "Tick each set when done. The rest starts by itself; tap \"Finish\" at the end."
     },
     "workout": {
       "title": "Workout",
@@ -3684,7 +3688,18 @@
       "serving": "Serving",
       "servings": "Servings",
       "grams": "Grams",
-      "add_to": "Add · {{meal}}"
+      "add_to": "Add · {{meal}}",
+      "cuisine": {
+        "serbian": "Serbian",
+        "italian": "Italian",
+        "asian": "Asian",
+        "mexican": "Mexican",
+        "mediterranean": "Mediterranean",
+        "fast_food": "Fast food",
+        "breakfast": "Breakfast",
+        "dessert": "Desserts",
+        "drinks": "Drinks"
+      }
     },
     "food_scan": {
       "title": "Barcode",
@@ -3904,7 +3919,8 @@
       "month": "Month",
       "year": "Year",
       "not_set": "Not set",
-      "clear": "Clear date"
+      "clear": "Clear date",
+      "done": "Done"
     }
   },
   "equipment": {

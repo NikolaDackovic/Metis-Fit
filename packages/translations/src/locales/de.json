@@ -414,7 +414,11 @@
       "volume": "Volumen",
       "delete": "Training löschen",
       "delete_confirm": "Dieses Training aus dem Tagebuch löschen?",
-      "show_all": "Alle anzeigen ({{count}})"
+      "show_all": "Alle anzeigen ({{count}})",
+      "first_title": "Erste Schritte",
+      "first_1": "Wähle unten ein Training im „Vorschlag für heute“ oder öffne die Übungsbibliothek.",
+      "first_2": "Tippe auf „Starten“: Gewichte und Wiederholungen sind schon eingetragen, ändere sie nach Belieben.",
+      "first_3": "Hake jeden Satz ab. Die Pause startet von selbst; tippe am Ende auf „Beenden“."
     },
     "workout": {
       "title": "Training",
@@ -1356,7 +1360,18 @@
       "serving": "Portion",
       "servings": "Portionen",
       "grams": "Gramm",
-      "add_to": "Hinzufügen · {{meal}}"
+      "add_to": "Hinzufügen · {{meal}}",
+      "cuisine": {
+        "serbian": "Serbisch",
+        "italian": "Italienisch",
+        "asian": "Asiatisch",
+        "mexican": "Mexikanisch",
+        "mediterranean": "Mediterran",
+        "fast_food": "Fast Food",
+        "breakfast": "Frühstück",
+        "dessert": "Desserts",
+        "drinks": "Getränke"
+      }
     },
     "food_scan": {
       "title": "Barcode",
@@ -1576,7 +1591,8 @@
       "month": "Monat",
       "year": "Jahr",
       "not_set": "Nicht angegeben",
-      "clear": "Datum löschen"
+      "clear": "Datum löschen",
+      "done": "Fertig"
     }
   },
   "errors": {

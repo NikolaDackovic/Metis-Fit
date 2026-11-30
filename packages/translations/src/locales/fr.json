@@ -427,7 +427,11 @@
       "volume": "Volume",
       "delete": "Supprimer la séance",
       "delete_confirm": "Supprimer cette séance de ton journal ?",
-      "show_all": "Tout afficher ({{count}})"
+      "show_all": "Tout afficher ({{count}})",
+      "first_title": "Premiers pas",
+      "first_1": "Choisis un entraînement dans « Suggestion du jour » ci-dessous ou ouvre la bibliothèque d'exercices.",
+      "first_2": "Appuie sur « Commencer » : charges et répétitions sont déjà remplies, modifie-les à ton gré.",
+      "first_3": "Coche chaque série terminée. Le repos démarre seul ; à la fin, appuie sur « Terminer »."
     },
     "workout": {
       "title": "Séance",
@@ -1380,7 +1384,18 @@
       "serving": "Portion",
       "servings": "Portions",
       "grams": "Grammes",
-      "add_to": "Ajouter · {{meal}}"
+      "add_to": "Ajouter · {{meal}}",
+      "cuisine": {
+        "serbian": "Serbe",
+        "italian": "Italienne",
+        "asian": "Asiatique",
+        "mexican": "Mexicaine",
+        "mediterranean": "Méditerranéenne",
+        "fast_food": "Fast-food",
+        "breakfast": "Petit-déjeuner",
+        "dessert": "Desserts",
+        "drinks": "Boissons"
+      }
     },
     "food_scan": {
       "title": "Code-barres",
@@ -1602,7 +1617,8 @@
       "month": "Mois",
       "year": "Année",
       "not_set": "Non renseigné",
-      "clear": "Effacer la date"
+      "clear": "Effacer la date",
+      "done": "Valider"
     }
   },
   "errors": {

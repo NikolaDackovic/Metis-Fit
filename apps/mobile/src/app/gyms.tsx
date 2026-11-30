@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { BackButton } from '@/components/BackHeader';
 import { GymLogo } from '@/components/GymLogo';
+import { AllGymsMap } from '@/components/GymsMap';
 import { Card, EmptyState, Screen, SectionTitle, Skeleton } from '@/components/ui';
 import { api } from '@/lib/api';
 import { selectedClub } from '@/lib/club-select';
@@ -71,6 +72,7 @@ export default function GymsScreen() {
       )}
 
       <SectionTitle>{t('app.gyms.find')}</SectionTitle>
+      <AllGymsMap />
       <View style={styles.search}>
         <Search size={18} color={color.text.muted} />
         <TextInput

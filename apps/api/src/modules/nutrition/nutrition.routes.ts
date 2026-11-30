@@ -358,6 +358,7 @@ export const nutritionRoutes = [
     query: foodSearchQuery,
     handler: async ({ actor, query, deps }) => {
       const svc = createFoodsService(deps.db);
+      if (query.cuisine) return { data: await svc.byCuisine(actor!, query.cuisine, query.q) };
       return { data: query.q ? await svc.search(actor!, query.q) : await svc.lists(actor!) };
     },
   }),

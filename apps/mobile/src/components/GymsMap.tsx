@@ -1,8 +1,10 @@
 import type { PublicClubDto } from '@grit/validation';
+import { useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { createElement, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View } from 'react-native';
+import { api } from '@/lib/api';
 import { color, radius } from '@/theme';
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -96,3 +98,12 @@ const styles = StyleSheet.create({
     backgroundColor: color.bg.surface2,
   },
 });
+
+/** The map with every gym on the platform (loads the list itself). */
+export function AllGymsMap() {
+  const all = useQuery({
+    queryKey: ['public', 'clubs', ''],
+    queryFn: () => api.get<PublicClubDto[]>('/public/clubs'),
+  });
+  return <GymsMap gyms={all.data ?? []} />;
+}

@@ -13,6 +13,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { ClubGallery } from '@/components/ClubGallery';
 import { ClubInfoCard } from '@/components/ClubInfoCard';
 import { GymDirectory } from '@/components/GymDirectory';
+import { AllGymsMap } from '@/components/GymsMap';
 import { useConversations } from '@/components/ConversationList';
 import { HubTile } from '@/components/HubTile';
 import { RecentVisits } from '@/components/RecentVisits';
@@ -117,6 +118,10 @@ export default function ClubScreen() {
       </View>
 
       {linked && <RecentVisits />}
+
+      {/* Every gym that uses the app, as pins (a tap opens the gym's page). */}
+      <SectionTitle>{t('app.gym.map_title')}</SectionTitle>
+      <AllGymsMap />
     </Screen>
   );
 }

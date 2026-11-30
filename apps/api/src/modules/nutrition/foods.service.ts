@@ -228,6 +228,25 @@ export function createFoodsService(db: Kysely<DB>) {
         return rows.map((r) => toDto(r, userId));
       }),
 
+    /** One cuisine from the catalog (Italian, Serbian...), optionally narrowed by words. */
+    byCuisine: (actor: Actor, cuisine: string, q?: string): Promise<FoodDto[]> =>
+      asUser(actor, async (tx, userId) => {
+        let query = tx
+          .selectFrom('foods')
+          .select([...COLS])
+          .where('owner_id', 'is', null)
+          .where('source', '=', 'catalog')
+          .where('cuisine', '=', cuisine);
+        for (const w of fold(q ?? '')
+          .split(/\s+/)
+          .map((x) => x.replace(/[%_\\]/g, ''))
+          .filter((x) => x.length >= 2)
+          .slice(0, 5))
+          query = query.where('search', 'like', `%${w}%`);
+        const rows = await query.orderBy('name').limit(150).execute();
+        return rows.map((r) => toDto(r, userId));
+      }),
+
     /** For the empty search: what I logged lately, and my own foods. */
     lists: (actor: Actor): Promise<FoodListsDto> =>
       asUser(actor, async (tx, userId) => {

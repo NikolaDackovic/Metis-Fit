@@ -1,4 +1,5 @@
-import type { FoodDayDto, FoodDto, FoodListsDto } from '@grit/validation';
+import { FOOD_CUISINES } from '@grit/validation';
+import type { FoodDayDto, FoodDto, FoodListsDto, FoodCuisine } from '@grit/validation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Flame, PencilLine, ScanBarcode, Search, Trash2, X } from 'lucide-react-native';
@@ -60,6 +61,8 @@ export default function FoodAddScreen() {
   const [tab, setTab] = useState<Tab>('recent');
   const [picked, setPicked] = useState<FoodDto | null>(null);
   const [quick, setQuick] = useState(false);
+  // One cuisine (Italian, Serbian...): its whole list, narrowed by what is typed.
+  const [cuisine, setCuisine] = useState<FoodCuisine | null>(null);
   useEffect(() => {
     const id = setTimeout(() => setTerm(text.trim()), 250);
     return () => clearTimeout(id);
@@ -73,6 +76,13 @@ export default function FoodAddScreen() {
     queryKey: ['me', 'foods', 'search', term],
     queryFn: () => api.get<FoodDto[]>('/me/foods', { q: term }),
     enabled: term.length >= 2,
+    placeholderData: (prev) => prev,
+  });
+  const byCuisine = useQuery({
+    queryKey: ['me', 'foods', 'cuisine', cuisine, term],
+    queryFn: () =>
+      api.get<FoodDto[]>('/me/foods', { cuisine: cuisine!, ...(term ? { q: term } : {}) }),
+    enabled: Boolean(cuisine),
     placeholderData: (prev) => prev,
   });
   // Coming back from the barcode scanner or "new food": open that food right away.
@@ -99,12 +109,14 @@ export default function FoodAddScreen() {
     else router.replace('/food-log');
   };
 
-  const searching = term.length >= 2;
-  const list = searching
-    ? (results.data ?? [])
-    : tab === 'recent'
-      ? (lists.data?.recent ?? [])
-      : (lists.data?.mine ?? []);
+  const searching = term.length >= 2 || Boolean(cuisine);
+  const list = cuisine
+    ? (byCuisine.data ?? [])
+    : searching
+      ? (results.data ?? [])
+      : tab === 'recent'
+        ? (lists.data?.recent ?? [])
+        : (lists.data?.mine ?? []);
 
   return (
     <Screen>
@@ -165,6 +177,28 @@ export default function FoodAddScreen() {
         </Pressable>
       </View>
 
+      {/* Cuisines: one tap lists every dish of that kitchen (tap again to go back). */}
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={{ flexGrow: 0 }}
+        contentContainerStyle={{ gap: 6 }}
+      >
+        {FOOD_CUISINES.map((c) => (
+          <Pressable
+            key={c}
+            onPress={() => setCuisine(c === cuisine ? null : c)}
+            accessibilityRole="button"
+            accessibilityState={{ selected: c === cuisine }}
+            style={[styles.chip, c === cuisine && styles.chipOn]}
+          >
+            <Text style={[styles.chipText, c === cuisine && { color: color.text.primary }]}>
+              {t(`app.food_add.cuisine.${c}`)}
+            </Text>
+          </Pressable>
+        ))}
+      </ScrollView>
+
       {!searching && (
         <View style={styles.quickRow}>
           <Pressable onPress={() => setQuick(true)} accessibilityRole="button" style={styles.quick}>
@@ -200,7 +234,7 @@ export default function FoodAddScreen() {
         </View>
       )}
 
-      {(searching ? results.isPending : lists.isPending) ? (
+      {(cuisine ? byCuisine.isPending : searching ? results.isPending : lists.isPending) ? (
         <Skeleton height={220} />
       ) : list.length === 0 ? (
         <Card>

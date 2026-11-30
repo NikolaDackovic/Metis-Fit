@@ -7,7 +7,7 @@ import { clubWeekday } from '@/lib/format';
 import { useClub } from '@/lib/queries';
 import { color, type } from '@/theme';
 
-/** Today's opening hours, address and phone of the current gym. */
+/** Today's opening hours, address (tap: directions) and phone (tap: call) of the current gym. */
 export function ClubInfoCard() {
   const { t } = useTranslation();
   const { data } = useClub();
@@ -24,7 +24,24 @@ export function ClubInfoCard() {
             : t('app.home.open_today', { from: today.opensAt, to: today.closesAt })
           : t('app.home.hours_unknown')}
       </Row>
-      {address && <Row icon={<MapPin size={18} color={color.accent[400]} />}>{address}</Row>}
+      {address && (
+        // A tap opens directions to the gym (Google Maps on the phone or in the browser).
+        <Pressable
+          onPress={() =>
+            void Linking.openURL(
+              `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+                [typeof data.info.name === 'string' ? data.info.name : '', address]
+                  .filter(Boolean)
+                  .join(', '),
+              )}`,
+            )
+          }
+          accessibilityRole="link"
+          accessibilityHint={t('app.gym.directions')}
+        >
+          <Row icon={<MapPin size={18} color={color.accent[400]} />}>{address}</Row>
+        </Pressable>
+      )}
       {phone && (
         <Pressable
           onPress={() => void Linking.openURL(`tel:${phone.replace(/\s/g, '')}`)}

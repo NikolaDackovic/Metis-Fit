@@ -415,7 +415,11 @@
       "volume": "Volumen",
       "delete": "Eliminar entreno",
       "delete_confirm": "¿Eliminar este entreno de tu diario?",
-      "show_all": "Ver todos ({{count}})"
+      "show_all": "Ver todos ({{count}})",
+      "first_title": "Primeros pasos",
+      "first_1": "Elige un entrenamiento en «Sugerencia de hoy» abajo o abre la biblioteca de ejercicios.",
+      "first_2": "Pulsa «Empezar»: pesos y repeticiones ya están puestos, cámbialos si quieres.",
+      "first_3": "Marca cada serie al terminarla. El descanso empieza solo; al final pulsa «Terminar»."
     },
     "workout": {
       "title": "Entreno",
@@ -1357,7 +1361,18 @@
       "serving": "Ración",
       "servings": "Raciones",
       "grams": "Gramos",
-      "add_to": "Añadir · {{meal}}"
+      "add_to": "Añadir · {{meal}}",
+      "cuisine": {
+        "serbian": "Serbia",
+        "italian": "Italiana",
+        "asian": "Asiática",
+        "mexican": "Mexicana",
+        "mediterranean": "Mediterránea",
+        "fast_food": "Comida rápida",
+        "breakfast": "Desayuno",
+        "dessert": "Postres",
+        "drinks": "Bebidas"
+      }
     },
     "food_scan": {
       "title": "Código de barras",
@@ -1577,7 +1592,8 @@
       "month": "Mes",
       "year": "Año",
       "not_set": "Sin indicar",
-      "clear": "Borrar fecha"
+      "clear": "Borrar fecha",
+      "done": "Listo"
     }
   },
   "errors": {

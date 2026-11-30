@@ -536,6 +536,7 @@ export interface FloorTranslations {
 }
 
 export interface Foods {
+  cuisine: string | null;
   barcode: string | null;
   brand: string | null;
   carbs_100g: Generated<Numeric>;
