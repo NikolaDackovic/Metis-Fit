@@ -56,11 +56,8 @@ Objaviti `apps/admin/dist`. Fajlovi `_headers` (bezbednosna zaglavlja, keš) i `
 
 ## 5. Javni sajt
 
-```sh
-PUBLIC_API_URL=https://api.<domen>/v1 PUBLIC_MEMBER_APP_URL=https://app.<domen> PUBLIC_SITE_URL=https://<domen> pnpm --filter @grit/web build
-```
-
-Objaviti `apps/web/dist` kao statički sajt (više strana, **ne** SPA preusmeravanje). Adresu sajta dodati u `CORS_ORIGINS` API-ja.
+Poseban sajt (apps/web) je uklonjen 2026-12-01: teretane i članovi koriste fit.metis.rs i
+admin.fit.metis.rs.
 
 ## 6. Aplikacija za članove
 
