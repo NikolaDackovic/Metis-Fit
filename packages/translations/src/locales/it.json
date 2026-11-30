@@ -1267,7 +1267,11 @@
       "ready_2": "Altra palestra: Profilo → Palestra",
       "ready_3": "Guida: Profilo → Guida all’app",
       "language_title": "Scegli la lingua",
-      "language_text": "L’app e questa guida useranno la lingua scelta. Puoi cambiarla nel Profilo."
+      "language_text": "L’app e questa guida useranno la lingua scelta. Puoi cambiarla nel Profilo.",
+      "about_title": "Qualcosa su di te",
+      "about_text": "Così i suggerimenti di allenamento e alimentazione sono più precisi. Se non sai qualcosa, lascia vuoto: puoi completarlo più tardi nel Profilo.",
+      "about_save": "Salva e inizia",
+      "about_check": "Controlla questo numero"
     },
     "legal": {
       "terms": "Condizioni d’uso",

@@ -17,8 +17,9 @@ import {
 } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { AboutYouForm, useAboutYou } from '@/components/AboutYou';
 import { GymLogo } from '@/components/GymLogo';
 import { LanguagePicker } from '@/components/LanguagePicker';
 import { PlatformWordmark } from '@/components/PlatformWordmark';
@@ -30,7 +31,7 @@ import { markGuideSeen } from '@/lib/guide';
 import { clubShortName, useClub, useMe } from '@/lib/queries';
 import { color, fonts, MAX_CONTENT_WIDTH, radius, type } from '@/theme';
 
-const STEPS = ['language', 'welcome', 'entry', 'training', 'health', 'ready'] as const;
+const STEPS = ['language', 'welcome', 'entry', 'training', 'health', 'ready', 'about'] as const;
 
 function Line({ icon: Icon, text }: { icon: LucideIcon; text: string }) {
   return (
@@ -45,7 +46,8 @@ function Line({ icon: Icon, text }: { icon: LucideIcon; text: string }) {
 
 /**
  * F15-1: a short walk through the app after the first sign-in (and from Profile at any time).
- * Five steps, skippable; nothing has to be scanned or set up to get in.
+ * Skippable steps; nothing has to be scanned or set up to get in. The last one asks for weight,
+ * height and the like, and saves whatever is filled (all of it is optional).
  */
 export default function GuideScreen() {
   const { t } = useTranslation();
@@ -59,6 +61,7 @@ export default function GuideScreen() {
   const step = STEPS[i]!;
   const last = i === STEPS.length - 1;
   const appMode = useAppMode();
+  const about = useAboutYou(me.data);
   const done = () => {
     void markGuideSeen(me.data?.id);
     // Trainers then choose how they use the app (work or train).
@@ -127,6 +130,7 @@ export default function GuideScreen() {
         <Line icon={Moon} text={t('app.guide.health_4')} />
       </View>
     ),
+    about: <AboutYouForm about={about} />,
     ready: (
       <View style={styles.panel}>
         <Line icon={QrIcon} text={t('app.guide.ready_1')} />
@@ -145,28 +149,43 @@ export default function GuideScreen() {
               <View key={s} style={[styles.bar, k <= i && styles.barOn]} />
             ))}
           </View>
-          {!last && (
-            <Pressable onPress={done} accessibilityRole="button" hitSlop={10}>
-              <Text style={styles.skip}>{t('app.guide.skip')}</Text>
-            </Pressable>
-          )}
+          <Pressable onPress={done} accessibilityRole="button" hitSlop={10}>
+            <Text style={styles.skip}>{t('app.guide.skip')}</Text>
+          </Pressable>
         </View>
 
-        <View style={styles.center}>{art[step]}</View>
-
-        <View style={styles.texts}>
-          <Text style={[type.h1, styles.titleText]}>
-            {t(`app.guide.${step}_title`, { name: me.data?.firstName ?? '' })}
-          </Text>
-          <Text style={[type.body, styles.body]}>{t(`app.guide.${step}_text`)}</Text>
-        </View>
+        {/* Scrolls on small phones, so the picture never slides under the title or the buttons. */}
+        <ScrollView
+          style={{ flex: 1 }}
+          contentContainerStyle={styles.middle}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          {step === 'about' && <Texts step={step} name={me.data?.firstName} />}
+          <View style={styles.center}>{art[step]}</View>
+          {step !== 'about' && <Texts step={step} name={me.data?.firstName} />}
+        </ScrollView>
 
         <Button
-          label={last ? t('app.guide.start') : t('app.guide.next')}
-          onPress={() => (last ? done() : setI(i + 1))}
+          label={last ? t('app.guide.about_save') : t('app.guide.next')}
+          loading={about.save.isPending}
+          disabled={last && !about.valid}
+          onPress={() => (last ? about.save.mutate(undefined, { onSuccess: done }) : setI(i + 1))}
         />
       </View>
     </SafeAreaView>
+  );
+}
+
+function Texts({ step, name }: { step: (typeof STEPS)[number]; name?: string }) {
+  const { t } = useTranslation();
+  return (
+    <View style={styles.texts}>
+      <Text style={[type.h1, styles.titleText]}>
+        {t(`app.guide.${step}_title`, { name: name ?? '' })}
+      </Text>
+      <Text style={[type.body, styles.body]}>{t(`app.guide.${step}_text`)}</Text>
+    </View>
   );
 }
 
@@ -191,7 +210,8 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: color.text.secondary,
   },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  middle: { flexGrow: 1, justifyContent: 'center', gap: 20, paddingVertical: 8 },
+  center: { alignItems: 'center', justifyContent: 'center' },
   texts: { gap: 10, alignItems: 'center' },
   titleText: { textAlign: 'center' },
   body: { textAlign: 'center', color: color.text.secondary },

@@ -132,7 +132,7 @@ export default function SignInScreen() {
 
 const styles = StyleSheet.create({
   wrap: { flex: 1, justifyContent: 'space-between', gap: 24 },
-  top: { alignItems: 'flex-end', paddingTop: 8 },
+  top: { alignItems: 'flex-end', paddingTop: 12 },
   hero: { alignItems: 'center', gap: 14, paddingTop: 24 },
   logo: { width: 170, height: 45 },
   tagline: { textAlign: 'center', fontSize: 22, lineHeight: 28, marginTop: 8 },

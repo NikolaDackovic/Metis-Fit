@@ -1267,7 +1267,11 @@
       "ready_2": "Otro gimnasio: Perfil → Gimnasio",
       "ready_3": "Guía: Perfil → Guía de la app",
       "language_title": "Elige tu idioma",
-      "language_text": "La app y esta guía usarán el idioma que elijas. Puedes cambiarlo en Perfil."
+      "language_text": "La app y esta guía usarán el idioma que elijas. Puedes cambiarlo en Perfil.",
+      "about_title": "Un poco sobre ti",
+      "about_text": "Así las sugerencias de entrenamiento y nutrición son más precisas. Si no sabes algo, déjalo vacío; puedes completarlo luego en Perfil.",
+      "about_save": "Guardar y empezar",
+      "about_check": "Revisa este número"
     },
     "legal": {
       "terms": "Condiciones de uso",

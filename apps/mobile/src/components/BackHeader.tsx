@@ -65,7 +65,8 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: color.border.subtle,
   },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8 },
-  solo: { paddingVertical: 8, alignItems: 'flex-start' },
+  // A little more room above than below, so the arrow sits clear of the status bar.
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingTop: 12, paddingBottom: 8 },
+  solo: { paddingTop: 12, paddingBottom: 8, alignItems: 'flex-start' },
   title: { flex: 1, fontSize: 24, lineHeight: 30 },
 });

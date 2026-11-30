@@ -3643,7 +3643,11 @@
       "ready_2": "Druga teretana: Profil → Teretana",
       "ready_3": "Vodič: Profil → Vodič kroz aplikaciju",
       "language_title": "Izaberi jezik",
-      "language_text": "Aplikacija i ovaj vodič biće na izabranom jeziku. Jezik menjaš kad god želiš u Profilu."
+      "language_text": "Aplikacija i ovaj vodič biće na izabranom jeziku. Jezik menjaš kad god želiš u Profilu.",
+      "about_title": "Malo o tebi",
+      "about_text": "Pomaže da predlozi treninga i ishrane budu tačniji. Ako nešto ne znaš, ostavi prazno, sve možeš dopuniti kasnije u Profilu.",
+      "about_save": "Sačuvaj i počni",
+      "about_check": "Proveri ovaj broj"
     },
     "legal": {
       "terms": "Uslovi korišćenja",

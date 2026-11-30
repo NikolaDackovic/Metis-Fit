@@ -1290,7 +1290,11 @@
       "ready_2": "Autre salle : Profil → Salle",
       "ready_3": "Guide : Profil → Guide de l’app",
       "language_title": "Choisis ta langue",
-      "language_text": "L’app et ce guide utiliseront la langue choisie. Tu peux la changer dans Profil."
+      "language_text": "L’app et ce guide utiliseront la langue choisie. Tu peux la changer dans Profil.",
+      "about_title": "Un peu sur toi",
+      "about_text": "Les suggestions d'entraînement et de nutrition seront plus précises. Si tu ne sais pas, laisse vide, tu pourras compléter plus tard dans Profil.",
+      "about_save": "Enregistrer et commencer",
+      "about_check": "Vérifie ce nombre"
     },
     "legal": {
       "terms": "Conditions d’utilisation",

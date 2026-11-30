@@ -3590,7 +3590,11 @@
       "ready_2": "Another gym: Profile → Gym",
       "ready_3": "Guide: Profile → App guide",
       "language_title": "Choose your language",
-      "language_text": "The app and this guide will use the language you pick. You can change it any time in Profile."
+      "language_text": "The app and this guide will use the language you pick. You can change it any time in Profile.",
+      "about_title": "A little about you",
+      "about_text": "It makes workout and nutrition suggestions more accurate. If you do not know something, leave it empty; you can fill it in later in Profile.",
+      "about_save": "Save and start",
+      "about_check": "Check this number"
     },
     "legal": {
       "terms": "Terms of use",

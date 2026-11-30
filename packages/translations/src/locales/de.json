@@ -1266,7 +1266,11 @@
       "ready_2": "Anderes Studio: Profil → Studio",
       "ready_3": "Anleitung: Profil → App-Anleitung",
       "language_title": "Sprache wählen",
-      "language_text": "App und Anleitung nutzen die gewählte Sprache. Du kannst sie jederzeit im Profil ändern."
+      "language_text": "App und Anleitung nutzen die gewählte Sprache. Du kannst sie jederzeit im Profil ändern.",
+      "about_title": "Ein wenig über dich",
+      "about_text": "So werden Trainings- und Ernährungsvorschläge genauer. Wenn du etwas nicht weißt, lass es leer, du kannst es später im Profil ergänzen.",
+      "about_save": "Speichern und loslegen",
+      "about_check": "Bitte diese Zahl prüfen"
     },
     "legal": {
       "terms": "Nutzungsbedingungen",
