@@ -115,6 +115,9 @@ const MaintenancePage = lazy(() =>
 const MemberDetailPage = lazy(() =>
   import('@/features/members/MemberDetailPage').then((m) => ({ default: m.MemberDetailPage })),
 );
+const ImportMembersPage = lazy(() =>
+  import('@/features/members/ImportMembersPage').then((m) => ({ default: m.ImportMembersPage })),
+);
 const MembersPage = lazy(() =>
   import('@/features/members/MembersPage').then((m) => ({ default: m.MembersPage })),
 );
@@ -199,6 +202,14 @@ const router = createBrowserRouter([
             element: (
               <RequirePermission permission="members.read">
                 <MembersPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'members/import',
+            element: (
+              <RequirePermission permission="members.create">
+                <ImportMembersPage />
               </RequirePermission>
             ),
           },

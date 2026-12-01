@@ -24,6 +24,7 @@ export * from './reports';
 export * from './shifts';
 export * from './clubs';
 export * from './burn';
+export * from './member-import';
 
 /** Stable machine-readable API error codes (docs/API.md §1). */
 export const ERROR_CODES = [

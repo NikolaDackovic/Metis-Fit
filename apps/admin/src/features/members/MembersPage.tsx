@@ -1,6 +1,6 @@
 import type { MemberListItemDto } from '@grit/validation';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { ChevronRight, Search, UserPlus, Users } from 'lucide-react';
+import { ChevronRight, Search, UserPlus, Users, FileSpreadsheet } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useSearchParams } from 'react-router';
@@ -66,9 +66,18 @@ export function MembersPage() {
         title={t('admin.members.title')}
         actions={
           can('members.create') && (
-            <Button icon={<UserPlus className="size-4" />} onClick={() => setCreating(true)}>
-              {t('admin.members.new')}
-            </Button>
+            <>
+              <Button
+                variant="secondary"
+                icon={<FileSpreadsheet className="size-4" />}
+                onClick={() => navigate('/members/import')}
+              >
+                {t('admin.import.open')}
+              </Button>
+              <Button icon={<UserPlus className="size-4" />} onClick={() => setCreating(true)}>
+                {t('admin.members.new')}
+              </Button>
+            </>
           )
         }
       />

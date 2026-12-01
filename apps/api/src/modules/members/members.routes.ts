@@ -1,6 +1,8 @@
 import { createAccountService } from '../me/account.service';
 import { z } from 'zod';
 import {
+  importMembersBody,
+  importReportDto,
   createMemberBody,
   deactivateMemberBody,
   idParams,
@@ -12,6 +14,7 @@ import {
 import { access, defineRoute } from '../../shared/route';
 import { createMembersService } from './members.service';
 import { memberPhotoUrl } from './member-photo';
+import { importMembers } from './member-import';
 
 const tags = ['Members'];
 const service = (deps: { db: Parameters<typeof createMembersService>[0] }) =>
@@ -42,6 +45,20 @@ export const membersRoutes = [
     handler: async ({ body, actor, req, deps }) => ({
       data: await service(deps).create(actor!, req, body),
       status: 201,
+    }),
+  }),
+  defineRoute({
+    method: 'post',
+    path: '/admin/members/import',
+    access: access.can('members.create'),
+    summary:
+      'Bring existing members in from a spreadsheet: check every row (dryRun) or save the good ones',
+    tags,
+    body: importMembersBody,
+    response: importReportDto,
+    handler: async ({ body, actor, req, deps }) => ({
+      data: await importMembers(deps.db, actor!, req, body),
+      status: body.dryRun ? 200 : 201,
     }),
   }),
   defineRoute({
