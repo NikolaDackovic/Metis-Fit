@@ -70,6 +70,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Shared packages (design tokens, translations, validation) are used as built files.
+      - run: pnpm turbo run build --filter=@grit/api^... --filter=@grit/admin^... --filter=@grit/mobile^...
 
       - name: Database (fresh, with seed and dev accounts)
         run: |
