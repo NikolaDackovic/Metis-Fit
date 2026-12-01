@@ -16,6 +16,7 @@ import {
 import { withStaffTx } from '../../database/tx';
 import { AppError } from '../../shared/errors';
 import { access, defineRoute } from '../../shared/route';
+import { emailNow } from '../email/email';
 import { createNotificationService } from './notifications.service';
 import { isPushEndpoint, webToken } from './web-push';
 
@@ -202,10 +203,10 @@ export const notificationsRoutes = [
       'Send an announcement to all members with the app (or only those with an active membership)',
     tags: TAG,
     body: createAnnouncementBody,
-    response: z.object({ id: z.string(), recipients: z.number() }),
+    response: z.object({ id: z.string(), recipients: z.number(), emailRecipients: z.number() }),
     handler: async ({ actor, body, req, deps }) => ({
       status: 201,
-      data: await createNotificationService(deps.db).announce(actor!, req, body),
+      data: await createNotificationService(deps.db).announce(actor!, req, body).finally(emailNow),
     }),
   }),
 ];

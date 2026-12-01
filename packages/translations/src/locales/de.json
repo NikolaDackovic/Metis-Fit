@@ -2944,7 +2944,11 @@
       "recipients": "Empfänger: {{count}}",
       "empty": "Du hast noch keine Mitteilungen gesendet.",
       "confirm": "Die Nachricht wird sofort gesendet und kann nicht zurückgezogen werden.",
-      "audience_marketing": "Nur Mitglieder, die Angebote wünschen (Marketing-Einwilligung)"
+      "audience_marketing": "Nur Mitglieder, die Angebote wünschen (Marketing-Einwilligung)",
+      "by_email": "Auch per E-Mail senden",
+      "by_email_hint": "Erreicht auch Mitglieder ohne App, die eine E-Mail haben. Nicht an Abgemeldete.",
+      "sent_email": "In die App: {{count}}, per E-Mail: {{emails}}",
+      "email_recipients": "per E-Mail: {{count}}"
     },
     "promos": {
       "title": "Aktionscodes",
@@ -3977,6 +3981,67 @@
         "validUntil": "Gültig bis",
         "note": "Notiz"
       }
+    },
+    "email": {
+      "title": "E-Mails an Mitglieder",
+      "not_ready": "Der E-Mail-Versand ist auf dem Server noch nicht eingeschaltet. E-Mails warten in der Warteschlange und verfallen nach zwei Tagen.",
+      "expiring": "Mitgliedschaft endet",
+      "expiring_hint": "Automatische E-Mail 7 und 3 Tage vor dem Ende, wenn noch keine Folgemitgliedschaft besteht.",
+      "receipt": "Zahlungsbestätigung",
+      "receipt_hint": "E-Mail direkt nach jeder erfassten Zahlung (keine Steuerquittung).",
+      "stat_sent": "Gesendet: {{count}}",
+      "stat_pending": "Wartend: {{count}}",
+      "stat_failed": "Fehlgeschlagen: {{count}}",
+      "stat_skipped": "Übersprungen: {{count}}",
+      "last_30": "letzte 30 Tage",
+      "saved": "Gespeichert",
+      "kind": {
+        "announcement": "Mitteilung",
+        "membership_expiring": "Mitgliedschaft endet",
+        "payment_receipt": "Zahlungsbestätigung"
+      },
+      "status": {
+        "pending": "Wartend",
+        "sent": "Gesendet",
+        "failed": "Fehlgeschlagen",
+        "skipped": "Übersprungen",
+        "expired": "Verfallen"
+      },
+      "skip": {
+        "no_email": "Keine E-Mail",
+        "unsubscribed": "Abgemeldet"
+      }
+    }
+  },
+  "email": {
+    "common": {
+      "greeting": "Hallo {{name}},",
+      "open_app": "App öffnen",
+      "footer": "Diese E-Mail sendet dir {{club}} über die App Metis Fit.",
+      "unsubscribe": "Ich möchte keine E-Mails vom Studio"
+    },
+    "membership_expiring": {
+      "subject": "{{club}}: deine Mitgliedschaft endet in {{days}} Tagen",
+      "heading": "Deine Mitgliedschaft endet bald",
+      "body": "Deine Mitgliedschaft {{plan}} gilt noch {{days}} Tage, bis {{endDate}}. Verlängere sie am Empfang, damit dein Training nicht unterbrochen wird.",
+      "button": "Mitgliedschaft ansehen"
+    },
+    "payment_receipt": {
+      "subject": "{{club}}: Zahlungsbestätigung",
+      "heading": "Zahlung erhalten",
+      "body": "Danke! Wir haben deine Zahlung von {{amount}} am {{date}} erfasst.",
+      "plan": "Für: {{plan}}",
+      "plan_until": "Für: {{plan}}, gültig bis {{endDate}}",
+      "note": "Dies bestätigt eine erfasste Zahlung und ist keine Steuerquittung."
+    },
+    "unsubscribe": {
+      "ask_title": "Von E-Mails abmelden",
+      "ask_text": "Du bekommst keine Nachrichten von {{club}} mehr per E-Mail. Zahlungsbestätigungen kommen weiterhin.",
+      "confirm": "Abmelden",
+      "done_title": "Du bist abgemeldet",
+      "done_text": "Wir senden dir keine Nachrichten von {{club}} mehr per E-Mail. Zahlungsbestätigungen kommen weiterhin.",
+      "bad_title": "Der Link ist ungültig",
+      "bad_text": "Dieser Abmeldelink funktioniert nicht. Bitte wende dich an den Empfang."
     }
   }
 }

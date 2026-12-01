@@ -8,6 +8,13 @@ import { createAuthAdmin } from './modules/staff/auth-admin';
 import { startNotificationScheduler } from './modules/notifications/jobs';
 import { createExpoPushSender, deliverPending, setPushNow } from './modules/notifications/push';
 import {
+  configureEmail,
+  createResendSender,
+  deliverEmails,
+  setEmailNow,
+} from './modules/email/email';
+import { queueReceiptEmails } from './modules/email/email.jobs';
+import {
   combineSenders,
   createWebPushSender,
   loadWebPushKeys,
@@ -91,6 +98,26 @@ const push = webPushKeys
 // Chat messages and similar: deliver right away instead of at the next 5-minute run.
 setPushNow(() => {
   void deliverPending(db, push).catch((err: unknown) => logger.warn({ err }, 'push now failed'));
+});
+if (env.EMAIL_PROVIDER === 'resend' && !env.RESEND_API_KEY)
+  logger.warn('EMAIL_PROVIDER=resend without RESEND_API_KEY: emails stay queued');
+// Emails to members (Resend). Without a key they stay queued and expire after two days.
+configureEmail({
+  sender:
+    env.EMAIL_PROVIDER === 'resend' && env.RESEND_API_KEY
+      ? createResendSender(env.RESEND_API_KEY, logger)
+      : null,
+  fromAddress: env.EMAIL_FROM,
+  appUrl: env.APP_PUBLIC_URL.replace(/\/$/, ''),
+  apiUrl: env.API_PUBLIC_URL.replace(/\/$/, ''),
+  secret: env.QR_TOKEN_SECRET,
+  mediaUrl: (path) => media.url(path),
+});
+// After a payment or an announcement: queue the receipt and send right away.
+setEmailNow(() => {
+  void queueReceiptEmails(db)
+    .then(() => deliverEmails(db))
+    .catch((err: unknown) => logger.warn({ err }, 'email now failed'));
 });
 const stopJobs = env.NOTIFICATION_JOBS ? startNotificationScheduler(db, push, logger) : () => {};
 // Café: retry POS hand-overs that failed (the POS may have been offline).

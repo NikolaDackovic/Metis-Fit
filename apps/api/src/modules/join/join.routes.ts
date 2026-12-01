@@ -10,6 +10,7 @@ import {
 } from '@grit/validation';
 import { access, defineRoute } from '../../shared/route';
 import { createJoinService } from './join.service';
+import { emailNow } from '../email/email';
 
 const TAG = ['Join'];
 const ok = z.object({ ok: z.literal(true) });
@@ -75,7 +76,9 @@ export const joinRoutes = [
     body: activateMembershipBody,
     response: membershipDto,
     handler: async ({ actor, req, params, body, deps }) => ({
-      data: await createJoinService(deps.db).activate(actor!, req, params.id, body.payment),
+      data: await createJoinService(deps.db)
+        .activate(actor!, req, params.id, body.payment)
+        .finally(emailNow),
     }),
   }),
 ];

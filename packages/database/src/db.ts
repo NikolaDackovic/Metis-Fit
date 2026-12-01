@@ -93,15 +93,33 @@ export interface Activities {
   user_id: string;
 }
 
-export interface Announcements {
+export interface AlertDismissals {
   club_id: Generated<string>;
-  audience: string;
-  body: string;
   created_at: Generated<Timestamp>;
   created_by: string | null;
   id: Generated<string>;
+  kind: string;
+  member_id: string;
+  until: string;
+}
+
+export interface Announcements {
+  audience: string;
+  body: string;
+  club_id: Generated<string>;
+  created_at: Generated<Timestamp>;
+  created_by: string | null;
+  email_recipients: Generated<number>;
+  id: Generated<string>;
   recipients: Generated<number>;
+  send_email: Generated<boolean>;
   title: string;
+}
+
+export interface AppSecrets {
+  created_at: Generated<Timestamp>;
+  key: string;
+  value: string;
 }
 
 export interface Attendance {
@@ -163,18 +181,18 @@ export interface BodyMeasurements {
   muscle_mass_kg: Numeric | null;
   note: string | null;
   thigh_cm: Numeric | null;
+  user_id: string;
   visceral_fat: number | null;
   waist_cm: Numeric | null;
   weight_kg: Numeric | null;
-  user_id: string;
 }
 
 export interface Bookings {
-  club_id: Generated<string>;
   attendance_marked_by: string | null;
   cancelled_at: Timestamp | null;
   cancelled_by: string | null;
   class_id: string;
+  club_id: Generated<string>;
   created_at: Generated<Timestamp>;
   created_by: string | null;
   id: Generated<string>;
@@ -187,9 +205,9 @@ export interface Bookings {
 }
 
 export interface BusinessDocumentLines {
-  club_id: Generated<string>;
   cafe_item_id: string | null;
   category: Generated<string>;
+  club_id: Generated<string>;
   discount_pct: Generated<Numeric>;
   document_id: string;
   id: Generated<string>;
@@ -238,8 +256,8 @@ export interface CafeCategories {
 }
 
 export interface CafeItems {
-  club_id: Generated<string>;
   category_id: string;
+  club_id: Generated<string>;
   created_at: Generated<Timestamp>;
   currency: Generated<string>;
   id: Generated<string>;
@@ -268,8 +286,8 @@ export interface CafeOrderItems {
 }
 
 export interface CafeOrders {
-  club_id: Generated<string>;
   cancelled_reason: string | null;
+  club_id: Generated<string>;
   created_at: Generated<Timestamp>;
   created_by: string | null;
   currency: Generated<string>;
@@ -316,6 +334,15 @@ export interface CafeTables {
   sort_order: Generated<number>;
 }
 
+export interface CalendarFeeds {
+  club_id: Generated<string>;
+  created_at: Generated<Timestamp>;
+  id: Generated<string>;
+  last_used_at: Timestamp | null;
+  token_hash: string;
+  user_id: string;
+}
+
 export interface Challenges {
   club_id: Generated<string>;
   created_at: Generated<Timestamp>;
@@ -340,18 +367,18 @@ export interface ChangingRooms {
 }
 
 export interface ChangingRoomTranslations {
-  club_id: Generated<string>;
   changing_room_id: string;
+  club_id: Generated<string>;
   locale: string;
   name: string;
 }
 
 export interface Classes {
-  club_id: Generated<string>;
   cancelled_by: string | null;
   cancelled_reason: string | null;
   capacity: number;
   class_type_id: string;
+  club_id: Generated<string>;
   created_at: Generated<Timestamp>;
   created_by: string | null;
   ends_at: Timestamp;
@@ -366,9 +393,9 @@ export interface Classes {
 }
 
 export interface ClassSeries {
-  club_id: Generated<string>;
   capacity: number;
   class_type_id: string;
+  club_id: Generated<string>;
   created_at: Generated<Timestamp>;
   created_by: string | null;
   duration_min: number;
@@ -397,20 +424,60 @@ export interface ClassTypes {
 }
 
 export interface ClassTypeTranslations {
-  club_id: Generated<string>;
   class_type_id: string;
+  club_id: Generated<string>;
   description: string | null;
   locale: string;
   name: string;
 }
 
-export interface ClubPhotos {
+export interface ClientErrors {
+  app: string;
+  created_at: Generated<Timestamp>;
+  id: Generated<Int8>;
+  message: string;
+  path: string | null;
+  release: string | null;
+  stack: string | null;
+  user_agent: string | null;
+}
+
+export interface ClubClosures {
   club_id: Generated<string>;
+  created_at: Generated<Timestamp>;
+  created_by: string | null;
+  day: string;
+  id: Generated<string>;
+  is_closed: Generated<boolean>;
+  name: string;
+}
+
+export interface ClubPhotos {
   captions: Generated<Json>;
+  club_id: Generated<string>;
   created_at: Generated<Timestamp>;
   id: Generated<string>;
   path: string;
   sort_order: Generated<number>;
+}
+
+export interface Clubs {
+  address: string | null;
+  approved_at: Timestamp | null;
+  city: string | null;
+  created_at: Generated<Timestamp>;
+  email: string | null;
+  geocoded_at: Timestamp | null;
+  id: Generated<string>;
+  is_default: Generated<boolean>;
+  lat: number | null;
+  lng: number | null;
+  name: string;
+  owner_user_id: string | null;
+  phone: string | null;
+  slug: string;
+  status: Generated<string>;
+  suspended_reason: string | null;
 }
 
 export interface DailyCheckins {
@@ -421,15 +488,31 @@ export interface DailyCheckins {
   sleep_h: Numeric | null;
   steps: number | null;
   updated_at: Generated<Timestamp>;
-  water_ml: number | null;
   user_id: string;
+  water_ml: number | null;
+}
+
+export interface EmailOutbox {
+  attempts: Generated<number>;
+  club_id: Generated<string>;
+  created_at: Generated<Timestamp>;
+  dedupe_key: string;
+  id: Generated<string>;
+  kind: string;
+  last_error: string | null;
+  member_id: string;
+  params: Generated<Json>;
+  provider_id: string | null;
+  sent_at: Timestamp | null;
+  skip_reason: string | null;
+  status: Generated<string>;
 }
 
 export interface Equipment {
-  club_id: Generated<string>;
   archived_at: Timestamp | null;
   asset_tag: string | null;
   category_id: string;
+  club_id: Generated<string>;
   created_at: Generated<Timestamp>;
   id: Generated<string>;
   manufacturer: string | null;
@@ -515,9 +598,9 @@ export interface ExerciseTranslations {
 }
 
 export interface Floors {
-  club_id: Generated<string>;
   background_opacity: Generated<Numeric>;
   background_path: string | null;
+  club_id: Generated<string>;
   height: Generated<Numeric>;
   id: Generated<string>;
   key: string;
@@ -535,25 +618,6 @@ export interface FloorTranslations {
   name: string;
 }
 
-export interface Foods {
-  cuisine: string | null;
-  barcode: string | null;
-  brand: string | null;
-  carbs_100g: Generated<Numeric>;
-  created_at: Generated<Timestamp>;
-  fat_100g: Generated<Numeric>;
-  id: Generated<string>;
-  kcal_100g: Numeric;
-  name: string;
-  name_en: string | null;
-  owner_id: string | null;
-  protein_100g: Generated<Numeric>;
-  search: Generated<string>;
-  serving_g: Generated<Numeric>;
-  serving_label: string | null;
-  source: string;
-}
-
 export interface FoodLogEntries {
   carbs_g: Numeric | null;
   created_at: Generated<Timestamp>;
@@ -569,9 +633,28 @@ export interface FoodLogEntries {
   user_id: string;
 }
 
+export interface Foods {
+  barcode: string | null;
+  brand: string | null;
+  carbs_100g: Generated<Numeric>;
+  created_at: Generated<Timestamp>;
+  cuisine: string | null;
+  fat_100g: Generated<Numeric>;
+  id: Generated<string>;
+  kcal_100g: Numeric;
+  name: string;
+  name_en: string | null;
+  owner_id: string | null;
+  protein_100g: Generated<Numeric>;
+  search: Generated<string | null>;
+  serving_g: Generated<Numeric>;
+  serving_label: string | null;
+  source: string;
+}
+
 export interface Lockers {
-  club_id: Generated<string>;
   changing_room_id: string;
+  club_id: Generated<string>;
   created_at: Generated<Timestamp>;
   id: Generated<string>;
   note: string | null;
@@ -604,8 +687,8 @@ export interface LoyaltyRewards {
 }
 
 export interface MaintenanceRequests {
-  club_id: Generated<string>;
   assigned_to: string | null;
+  club_id: Generated<string>;
   created_at: Generated<Timestamp>;
   description: string;
   equipment_id: string | null;
@@ -621,7 +704,6 @@ export interface MaintenanceRequests {
 }
 
 export interface MapVersions {
-  published_revision: number | null;
   club_id: Generated<string>;
   created_at: Generated<Timestamp>;
   id: Generated<string>;
@@ -629,10 +711,18 @@ export interface MapVersions {
   note: string | null;
   published_at: Timestamp | null;
   published_by: string | null;
+  published_revision: number | null;
   revision: Generated<number>;
   status: string;
   updated_at: Generated<Timestamp>;
   version: number;
+}
+
+export interface MediaObjects {
+  content_type: string;
+  created_at: Generated<Timestamp>;
+  data: Buffer;
+  key: string;
 }
 
 export interface MemberConsents {
@@ -671,8 +761,8 @@ export interface MemberGoals {
 }
 
 export interface MemberLinkCodes {
-  club_id: Generated<string>;
   attempts: Generated<number>;
+  club_id: Generated<string>;
   code_hash: string;
   created_at: Generated<Timestamp>;
   created_by: string;
@@ -682,10 +772,22 @@ export interface MemberLinkCodes {
   used_at: Timestamp | null;
 }
 
-export interface MemberNotes {
+export interface MemberLoans {
   club_id: Generated<string>;
+  id: Generated<string>;
+  item: string;
+  lent_at: Generated<Timestamp>;
+  lent_by: string | null;
+  member_id: string;
+  note: string | null;
+  returned_at: Timestamp | null;
+  returned_by: string | null;
+}
+
+export interface MemberNotes {
   author_id: string;
   body: string;
+  club_id: Generated<string>;
   created_at: Generated<Timestamp>;
   id: Generated<string>;
   member_id: string;
@@ -701,13 +803,14 @@ export interface MemberNutritionPlans {
 }
 
 export interface Members {
-  club_id: Generated<string>;
   anonymized_at: Timestamp | null;
+  club_id: Generated<string>;
   created_at: Generated<Timestamp>;
   created_by: string | null;
   date_of_birth: string | null;
   deactivated_at: Timestamp | null;
   email: string | null;
+  email_opt_out_at: Timestamp | null;
   first_name: string;
   id: Generated<string>;
   last_name: string;
@@ -800,8 +903,8 @@ export interface MembershipPlanZones {
 }
 
 export interface Memberships {
-  club_id: Generated<string>;
   cancelled_reason: string | null;
+  club_id: Generated<string>;
   created_at: Generated<Timestamp>;
   currency: Generated<string>;
   end_date: string | null;
@@ -815,6 +918,17 @@ export interface Memberships {
   updated_at: Generated<Timestamp>;
   visit_limit: number | null;
   visits_used: Generated<number>;
+}
+
+export interface Messages {
+  body: string;
+  club_id: Generated<string>;
+  created_at: Generated<Timestamp>;
+  id: Generated<string>;
+  member_id: string;
+  read_at: Timestamp | null;
+  sender: string;
+  trainer_id: string;
 }
 
 export interface MuscleGroups {
@@ -881,16 +995,16 @@ export interface NutritionTemplateTranslations {
 }
 
 export interface OpeningHours {
-  club_id: Generated<string>;
   closes_at: string | null;
+  club_id: Generated<string>;
   is_closed: Generated<boolean>;
   opens_at: string | null;
   weekday: number;
 }
 
 export interface OpeningHoursExceptions {
-  club_id: Generated<string>;
   closes_at: string | null;
+  club_id: Generated<string>;
   date: string;
   is_closed: Generated<boolean>;
   note: string | null;
@@ -898,9 +1012,9 @@ export interface OpeningHoursExceptions {
 }
 
 export interface Partners {
-  club_id: Generated<string>;
   address: string | null;
   city: string | null;
+  club_id: Generated<string>;
   contact: string | null;
   created_at: Generated<Timestamp>;
   email: string | null;
@@ -916,8 +1030,8 @@ export interface Partners {
 }
 
 export interface Payments {
-  club_id: Generated<string>;
   amount: number;
+  club_id: Generated<string>;
   created_at: Generated<Timestamp>;
   currency: Generated<string>;
   discount_amount: Generated<number>;
@@ -940,6 +1054,11 @@ export interface Permissions {
   key: string;
 }
 
+export interface PlatformAdmins {
+  created_at: Generated<Timestamp>;
+  user_id: string;
+}
+
 export interface Profiles {
   avatar_path: string | null;
   birth_date: string | null;
@@ -952,6 +1071,20 @@ export interface Profiles {
   phone: string | null;
   training_level: string | null;
   updated_at: Generated<Timestamp>;
+}
+
+export interface ProgressPhotos {
+  content_type: string;
+  created_at: Generated<Timestamp>;
+  id: Generated<string>;
+  image: Buffer;
+  note: string | null;
+  pose: Generated<string>;
+  shared: Generated<boolean>;
+  taken_on: Generated<string>;
+  thumb: Buffer;
+  user_id: string;
+  weight_kg: Numeric | null;
 }
 
 export interface PromoCodes {
@@ -1024,23 +1157,6 @@ export interface PushTokens {
   user_id: string;
 }
 
-export interface RolePermissions {
-  club_id: Generated<string>;
-  permission_key: string;
-  role_id: string;
-}
-
-export interface Messages {
-  body: string;
-  club_id: Generated<string>;
-  created_at: Generated<Timestamp>;
-  id: Generated<string>;
-  member_id: string;
-  read_at: Timestamp | null;
-  sender: string;
-  trainer_id: string;
-}
-
 export interface Ratings {
   appointment_id: string | null;
   booking_id: string | null;
@@ -1064,6 +1180,12 @@ export interface Referrals {
   referrer_points: Generated<number>;
   rewarded_at: Timestamp | null;
   status: Generated<string>;
+}
+
+export interface RolePermissions {
+  club_id: Generated<string>;
+  permission_key: string;
+  role_id: string;
 }
 
 export interface Roles {
@@ -1135,6 +1257,14 @@ export interface ServiceSales {
   voided_by: string | null;
 }
 
+export interface Settings {
+  club_id: Generated<string>;
+  key: string;
+  updated_at: Generated<Timestamp>;
+  updated_by: string | null;
+  value: Json;
+}
+
 export interface ShiftTypes {
   club_id: Generated<string>;
   color: Generated<string>;
@@ -1145,6 +1275,39 @@ export interface ShiftTypes {
   name: string;
   sort_order: Generated<number>;
   starts_at: string;
+}
+
+export interface StaffAbsences {
+  club_id: Generated<string>;
+  created_at: Generated<Timestamp>;
+  created_by: string | null;
+  ends_on: string;
+  id: Generated<string>;
+  kind: string;
+  note: string | null;
+  starts_on: string;
+  user_id: string;
+}
+
+export interface StaffPayRates {
+  club_id: Generated<string>;
+  currency: Generated<string>;
+  hourly_rate_minor: Int8;
+  updated_at: Generated<Timestamp>;
+  updated_by: string | null;
+  user_id: string;
+}
+
+export interface StaffProfiles {
+  bio: string | null;
+  club_id: Generated<string>;
+  created_at: Generated<Timestamp>;
+  deactivated_at: Timestamp | null;
+  is_trainer: Generated<boolean>;
+  job_title: string | null;
+  public_profile: Generated<boolean>;
+  updated_at: Generated<Timestamp>;
+  user_id: string;
 }
 
 export interface StaffShiftRules {
@@ -1160,32 +1323,10 @@ export interface StaffShiftRules {
   weekdays: number[];
 }
 
-export interface StaffAbsences {
-  club_id: Generated<string>;
-  created_at: Generated<Timestamp>;
-  created_by: string | null;
-  ends_on: string;
-  id: Generated<string>;
-  kind: string;
-  note: string | null;
-  starts_on: string;
-  user_id: string;
-}
-
-export interface ClubClosures {
-  club_id: Generated<string>;
-  created_at: Generated<Timestamp>;
-  created_by: string | null;
-  day: string;
-  id: Generated<string>;
-  is_closed: Generated<boolean>;
-  name: string;
-}
-
 export interface StaffTimeEntries {
-  club_id: Generated<string>;
   clock_in: Timestamp;
   clock_out: Timestamp | null;
+  club_id: Generated<string>;
   created_at: Generated<Timestamp>;
   edited_by: string | null;
   id: Generated<string>;
@@ -1194,38 +1335,9 @@ export interface StaffTimeEntries {
   user_id: string;
 }
 
-export interface StaffPayRates {
-  club_id: Generated<string>;
-  currency: Generated<string>;
-  hourly_rate_minor: Int8;
-  updated_at: Generated<Timestamp>;
-  updated_by: string | null;
-  user_id: string;
-}
-
-export interface Settings {
-  club_id: Generated<string>;
-  key: string;
-  updated_at: Generated<Timestamp>;
-  updated_by: string | null;
-  value: Json;
-}
-
-export interface StaffProfiles {
-  club_id: Generated<string>;
-  bio: string | null;
-  created_at: Generated<Timestamp>;
-  deactivated_at: Timestamp | null;
-  is_trainer: Generated<boolean>;
-  job_title: string | null;
-  public_profile: Generated<boolean>;
-  updated_at: Generated<Timestamp>;
-  user_id: string;
-}
-
 export interface StockCountLines {
-  club_id: Generated<string>;
   cafe_item_id: string;
+  club_id: Generated<string>;
   count_id: string;
   counted_qty: number;
   system_qty: number;
@@ -1257,12 +1369,13 @@ export interface TrainerAppointments {
   updated_at: Generated<Timestamp>;
 }
 
-export interface TrainingChecks {
-  answered_at: Generated<Timestamp>;
-  attended: boolean;
-  kind: string;
-  ref_id: string;
-  user_id: string;
+export interface TrainerAvailability {
+  club_id: Generated<string>;
+  ends_at: string;
+  id: Generated<string>;
+  starts_at: string;
+  trainer_id: string;
+  weekday: number;
 }
 
 export interface TrainerClients {
@@ -1276,108 +1389,9 @@ export interface TrainerClients {
   trainer_id: string;
 }
 
-export interface AlertDismissals {
-  club_id: Generated<string>;
-  created_at: Generated<Timestamp>;
-  created_by: string | null;
-  id: Generated<string>;
-  kind: string;
-  member_id: string;
-  until: string;
-}
-
-export interface WorkoutTemplates {
-  club_id: Generated<string>;
-  created_at: Generated<Timestamp>;
-  created_by: string | null;
-  days: Json;
-  id: Generated<string>;
-  notes: string | null;
-  shared: Generated<boolean>;
-  title: string;
-  trainer_id: string | null;
-  updated_at: Generated<Timestamp>;
-}
-
-export interface AppSecrets {
-  created_at: Generated<Timestamp>;
-  key: string;
-  value: string;
-}
-
-export interface WebPushSubscriptions {
-  auth: string;
-  created_at: Generated<Timestamp>;
-  endpoint: string;
-  p256dh: string;
-  token: string;
-}
-
-export interface ClientErrors {
-  app: string;
-  created_at: Generated<Timestamp>;
-  id: Generated<string>;
-  message: string;
-  path: string | null;
-  release: string | null;
-  stack: string | null;
-  user_agent: string | null;
-}
-
-export interface MemberLoans {
-  club_id: Generated<string>;
-  id: Generated<string>;
-  item: string;
-  lent_at: Generated<Timestamp>;
-  lent_by: string | null;
-  member_id: string;
-  note: string | null;
-  returned_at: Timestamp | null;
-  returned_by: string | null;
-}
-
-export interface MediaObjects {
-  content_type: string;
-  created_at: Generated<Timestamp>;
-  data: Buffer;
-  key: string;
-}
-
-export interface ProgressPhotos {
-  content_type: string;
-  created_at: Generated<Timestamp>;
-  id: Generated<string>;
-  image: Buffer;
-  note: string | null;
-  pose: Generated<string>;
-  shared: Generated<boolean>;
-  taken_on: Generated<string>;
-  thumb: Buffer;
-  user_id: string;
-  weight_kg: Numeric | null;
-}
-
-export interface CalendarFeeds {
-  club_id: Generated<string>;
-  created_at: Generated<Timestamp>;
-  id: Generated<string>;
-  last_used_at: Timestamp | null;
-  token_hash: string;
-  user_id: string;
-}
-
-export interface TrainerAvailability {
-  club_id: Generated<string>;
-  ends_at: string;
-  id: Generated<string>;
-  starts_at: string;
-  trainer_id: string;
-  weekday: number;
-}
-
 export interface Trainers {
-  club_id: Generated<string>;
   archived_at: Timestamp | null;
+  club_id: Generated<string>;
   created_at: Generated<Timestamp>;
   first_name: string;
   id: Generated<string>;
@@ -1402,11 +1416,19 @@ export interface TrainerServiceRates {
 }
 
 export interface TrainerTranslations {
-  club_id: Generated<string>;
   bio: string | null;
+  club_id: Generated<string>;
   locale: string;
   title: string | null;
   trainer_id: string;
+}
+
+export interface TrainingChecks {
+  answered_at: Generated<Timestamp>;
+  attended: boolean;
+  kind: string;
+  ref_id: string;
+  user_id: string;
 }
 
 export interface UserRoles {
@@ -1418,8 +1440,8 @@ export interface UserRoles {
 }
 
 export interface Visits {
-  club_id: Generated<string>;
   attempt_id: string | null;
+  club_id: Generated<string>;
   ended_at: Timestamp | null;
   ended_by: string | null;
   ended_by_user: string | null;
@@ -1428,6 +1450,14 @@ export interface Visits {
   locker_taken_at: Timestamp | null;
   member_id: string;
   started_at: Generated<Timestamp>;
+}
+
+export interface WebPushSubscriptions {
+  auth: string;
+  created_at: Generated<Timestamp>;
+  endpoint: string;
+  p256dh: string;
+  token: string;
 }
 
 export interface WorkoutPlanDays {
@@ -1488,6 +1518,19 @@ export interface WorkoutSets {
   weight_kg: Numeric | null;
 }
 
+export interface WorkoutTemplates {
+  club_id: Generated<string>;
+  created_at: Generated<Timestamp>;
+  created_by: string | null;
+  days: Json;
+  id: Generated<string>;
+  notes: string | null;
+  shared: Generated<boolean>;
+  title: string;
+  trainer_id: string | null;
+  updated_at: Generated<Timestamp>;
+}
+
 export interface Zones {
   club_id: Generated<string>;
   id: Generated<string>;
@@ -1495,34 +1538,12 @@ export interface Zones {
   key: string;
 }
 
-export interface Clubs {
-  address: string | null;
-  geocoded_at: Timestamp | null;
-  lat: number | null;
-  lng: number | null;
-  approved_at: Timestamp | null;
-  city: string | null;
-  email: string | null;
-  phone: string | null;
-  suspended_reason: string | null;
-  created_at: Generated<Timestamp>;
-  id: Generated<string>;
-  is_default: Generated<boolean>;
-  name: string;
-  owner_user_id: string | null;
-  slug: string;
-  status: Generated<string>;
-}
-
-export interface PlatformAdmins {
-  created_at: Generated<Timestamp>;
-  user_id: string;
-}
-
 export interface DB {
   access_tokens: AccessTokens;
   activities: Activities;
+  alert_dismissals: AlertDismissals;
   announcements: Announcements;
+  app_secrets: AppSecrets;
   attendance: Attendance;
   attendance_attempts: AttendanceAttempts;
   audit_logs: AuditLogs;
@@ -1536,15 +1557,20 @@ export interface DB {
   cafe_orders: CafeOrders;
   cafe_stock_movements: CafeStockMovements;
   cafe_tables: CafeTables;
-  changing_room_translations: ChangingRoomTranslations;
+  calendar_feeds: CalendarFeeds;
   challenges: Challenges;
+  changing_room_translations: ChangingRoomTranslations;
   changing_rooms: ChangingRooms;
   class_series: ClassSeries;
   class_type_translations: ClassTypeTranslations;
   class_types: ClassTypes;
   classes: Classes;
+  client_errors: ClientErrors;
+  club_closures: ClubClosures;
   club_photos: ClubPhotos;
+  clubs: Clubs;
   daily_checkins: DailyCheckins;
+  email_outbox: EmailOutbox;
   equipment: Equipment;
   equipment_categories: EquipmentCategories;
   equipment_category_translations: EquipmentCategoryTranslations;
@@ -1558,22 +1584,20 @@ export interface DB {
   floor_translations: FloorTranslations;
   floors: Floors;
   food_log_entries: FoodLogEntries;
+  foods: Foods;
   lockers: Lockers;
   loyalty_ledger: LoyaltyLedger;
   loyalty_rewards: LoyaltyRewards;
   maintenance_requests: MaintenanceRequests;
   map_versions: MapVersions;
+  media_objects: MediaObjects;
   member_consents: MemberConsents;
   member_current_status: MemberCurrentStatus;
   member_goals: MemberGoals;
   member_link_codes: MemberLinkCodes;
+  member_loans: MemberLoans;
   member_notes: MemberNotes;
   member_nutrition_plans: MemberNutritionPlans;
-  app_secrets: AppSecrets;
-  client_errors: ClientErrors;
-  web_push_subscriptions: WebPushSubscriptions;
-  media_objects: MediaObjects;
-  member_loans: MemberLoans;
   members: Members;
   membership_overview: MembershipOverview;
   membership_pauses: MembershipPauses;
@@ -1582,6 +1606,7 @@ export interface DB {
   membership_plan_zones: MembershipPlanZones;
   membership_plans: MembershipPlans;
   memberships: Memberships;
+  messages: Messages;
   muscle_group_translations: MuscleGroupTranslations;
   muscle_groups: MuscleGroups;
   notification_preferences: NotificationPreferences;
@@ -1596,22 +1621,20 @@ export interface DB {
   permissions: Permissions;
   platform_admins: PlatformAdmins;
   profiles: Profiles;
+  progress_photos: ProgressPhotos;
   promo_codes: PromoCodes;
   promo_redemptions: PromoRedemptions;
   pt_requests: PtRequests;
   pt_sessions: PtSessions;
-  messages: Messages;
+  push_tokens: PushTokens;
   ratings: Ratings;
   referrals: Referrals;
-  push_tokens: PushTokens;
   role_permissions: RolePermissions;
   roles: Roles;
   room_translations: RoomTranslations;
   rooms: Rooms;
   service_sales: ServiceSales;
   services: Services;
-  club_closures: ClubClosures;
-  clubs: Clubs;
   settings: Settings;
   shift_types: ShiftTypes;
   staff_absences: StaffAbsences;
@@ -1622,23 +1645,20 @@ export interface DB {
   stock_count_lines: StockCountLines;
   stock_counts: StockCounts;
   trainer_appointments: TrainerAppointments;
+  trainer_availability: TrainerAvailability;
   trainer_clients: TrainerClients;
-  training_checks: TrainingChecks;
   trainer_service_rates: TrainerServiceRates;
   trainer_translations: TrainerTranslations;
-  trainer_availability: TrainerAvailability;
-  calendar_feeds: CalendarFeeds;
-  progress_photos: ProgressPhotos;
-  workout_templates: WorkoutTemplates;
-  alert_dismissals: AlertDismissals;
-  foods: Foods;
   trainers: Trainers;
+  training_checks: TrainingChecks;
   user_roles: UserRoles;
   visits: Visits;
+  web_push_subscriptions: WebPushSubscriptions;
   workout_plan_days: WorkoutPlanDays;
   workout_plan_items: WorkoutPlanItems;
   workout_plans: WorkoutPlans;
   workout_sessions: WorkoutSessions;
   workout_sets: WorkoutSets;
+  workout_templates: WorkoutTemplates;
   zones: Zones;
 }

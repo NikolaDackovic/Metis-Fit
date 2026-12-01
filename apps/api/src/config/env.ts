@@ -78,6 +78,18 @@ const envSchema = z
       .string()
       .optional()
       .or(z.literal('').transform(() => undefined)),
+    /** Emails to members: 'none' (queued, not sent) or 'resend' (needs RESEND_API_KEY). */
+    EMAIL_PROVIDER: z.enum(['none', 'resend']).default('none'),
+    RESEND_API_KEY: z
+      .string()
+      .optional()
+      .or(z.literal('').transform(() => undefined)),
+    /** Sender address (a domain verified in Resend); the gym name is shown as the sender name. */
+    EMAIL_FROM: z.string().default('fit@metis.rs'),
+    /** Member app URL for the buttons in emails. */
+    APP_PUBLIC_URL: z.string().default('http://localhost:8081'),
+    /** This API's public URL (unsubscribe links). */
+    API_PUBLIC_URL: z.string().default('http://localhost:4000'),
     /** Run notification automations in this process (turn off on extra API instances or in scripts). */
     NOTIFICATION_JOBS: bool.default(true),
   })

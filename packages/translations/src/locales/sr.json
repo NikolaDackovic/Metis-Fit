@@ -1324,7 +1324,11 @@
       "recipients": "primalaca: {{count}}",
       "empty": "Još niste poslali nijedno obaveštenje.",
       "confirm": "Poruka se šalje odmah i ne može se povući.",
-      "audience_marketing": "Samo članovima koji žele akcije (marketinška saglasnost)"
+      "audience_marketing": "Samo članovima koji žele akcije (marketinška saglasnost)",
+      "by_email": "Pošalji i mejlom",
+      "by_email_hint": "Stiže i članovima bez aplikacije koji imaju mejl. Ne stiže onima koji su se odjavili od mejlova.",
+      "sent_email": "Poslato u aplikaciju: {{count}}, mejlom: {{emails}}",
+      "email_recipients": "mejlom: {{count}}"
     },
     "promos": {
       "title": "Promo kodovi",
@@ -2429,6 +2433,36 @@
         "plan": "Paket",
         "validUntil": "Važi do",
         "note": "Napomena"
+      }
+    },
+    "email": {
+      "title": "Mejlovi članovima",
+      "not_ready": "Slanje mejlova još nije uključeno na serveru. Mejlovi čekaju u redu i ističu posle dva dana.",
+      "expiring": "Članarina ističe",
+      "expiring_hint": "Automatski mejl 7 i 3 dana pre isteka, ako član još nema sledeću članarinu.",
+      "receipt": "Potvrda uplate",
+      "receipt_hint": "Mejl odmah posle svake evidentirane uplate (nije fiskalni račun).",
+      "stat_sent": "Poslato: {{count}}",
+      "stat_pending": "U redu: {{count}}",
+      "stat_failed": "Neuspešno: {{count}}",
+      "stat_skipped": "Preskočeno: {{count}}",
+      "last_30": "poslednjih 30 dana",
+      "saved": "Sačuvano",
+      "kind": {
+        "announcement": "Obaveštenje",
+        "membership_expiring": "Članarina ističe",
+        "payment_receipt": "Potvrda uplate"
+      },
+      "status": {
+        "pending": "Čeka",
+        "sent": "Poslato",
+        "failed": "Neuspešno",
+        "skipped": "Preskočeno",
+        "expired": "Isteklo"
+      },
+      "skip": {
+        "no_email": "Nema mejl",
+        "unsubscribed": "Odjavljen"
       }
     }
   },
@@ -4032,6 +4066,37 @@
       "available": "Ispravna",
       "maintenance": "Na servisu",
       "out_of_service": "Van upotrebe"
+    }
+  },
+  "email": {
+    "common": {
+      "greeting": "Zdravo {{name}},",
+      "open_app": "Otvori aplikaciju",
+      "footer": "Ovaj mejl vam šalje {{club}} preko aplikacije Metis Fit.",
+      "unsubscribe": "Ne želim više mejlove od teretane"
+    },
+    "membership_expiring": {
+      "subject": "{{club}}: članarina ističe za {{days}} dana",
+      "heading": "Članarina uskoro ističe",
+      "body": "Vaša članarina {{plan}} važi još {{days}} dana, do {{endDate}}. Obnovite je na recepciji da trening ne stane.",
+      "button": "Pogledaj članarinu"
+    },
+    "payment_receipt": {
+      "subject": "{{club}}: potvrda uplate",
+      "heading": "Uplata je primljena",
+      "body": "Hvala! Evidentirali smo vašu uplatu od {{amount}}, {{date}}.",
+      "plan": "Za: {{plan}}",
+      "plan_until": "Za: {{plan}}, važi do {{endDate}}",
+      "note": "Ovo je potvrda o evidentiranoj uplati, nije fiskalni račun."
+    },
+    "unsubscribe": {
+      "ask_title": "Odjava od mejlova",
+      "ask_text": "Nećete više dobijati obaveštenja od teretane {{club}} mejlom. Potvrde uplata i dalje stižu.",
+      "confirm": "Odjavi me",
+      "done_title": "Odjavljeni ste",
+      "done_text": "Više vam nećemo slati obaveštenja od teretane {{club}} mejlom. Potvrde uplata i dalje stižu.",
+      "bad_title": "Link nije ispravan",
+      "bad_text": "Ovaj link za odjavu ne važi. Javite se teretani na recepciji."
     }
   }
 }

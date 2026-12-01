@@ -177,7 +177,13 @@ export function createNotificationService(db: Kysely<DB>) {
       withStaffTx(db, async (tx) => {
         const a = await tx
           .insertInto('announcements')
-          .values({ title: b.title, body: b.body, audience: b.audience, created_by: actor.userId })
+          .values({
+            title: b.title,
+            body: b.body,
+            audience: b.audience,
+            send_email: b.sendEmail,
+            created_by: actor.userId,
+          })
           .returning('id')
           .executeTakeFirstOrThrow();
         const r = await sql`
@@ -194,14 +200,36 @@ export function createNotificationService(db: Kysely<DB>) {
           on conflict (user_id, dedupe_key) where dedupe_key is not null do nothing
         `.execute(tx);
         const recipients = Number(r.numAffectedRows ?? 0);
-        await tx.updateTable('announcements').set({ recipients }).where('id', '=', a.id).execute();
+        // By email too: every member in the audience with an address (also without the app),
+        // except those who unsubscribed. Sent right after this request (see the route).
+        let emailRecipients = 0;
+        if (b.sendEmail) {
+          const e = await sql`
+            insert into public.email_outbox (member_id, kind, params, dedupe_key)
+            select m.id, 'announcement',
+                   jsonb_build_object('title', ${b.title}::text, 'body', ${b.body}::text),
+                   'announcement:' || ${a.id}::text
+            from public.members m
+            ${b.audience === 'active' ? sql`join public.member_current_status s on s.member_id = m.id and s.status in ('active', 'expiring_soon')` : sql``}
+            where m.deactivated_at is null and m.email_opt_out_at is null
+              and (m.email is not null or m.user_id is not null)
+              ${b.audience === 'marketing' ? sql`and public.has_consent(m.id, 'marketing')` : sql``}
+            on conflict (member_id, dedupe_key) do nothing
+          `.execute(tx);
+          emailRecipients = Number(e.numAffectedRows ?? 0);
+        }
+        await tx
+          .updateTable('announcements')
+          .set({ recipients, email_recipients: emailRecipients })
+          .where('id', '=', a.id)
+          .execute();
         await writeAudit(tx, actor, req, {
           action: 'announcement.send',
           entityType: 'announcement',
           entityId: a.id,
-          diff: { after: { title: b.title, audience: b.audience, recipients } },
+          diff: { after: { title: b.title, audience: b.audience, recipients, emailRecipients } },
         });
-        return { id: a.id, recipients };
+        return { id: a.id, recipients, emailRecipients };
       }),
     announcements: () =>
       withStaffTx(db, async (tx): Promise<AnnouncementDto[]> => {
@@ -214,6 +242,8 @@ export function createNotificationService(db: Kysely<DB>) {
             'a.body',
             'a.audience',
             'a.recipients',
+            'a.send_email',
+            'a.email_recipients',
             'a.created_at',
             'p.first_name',
             'p.last_name',
@@ -227,6 +257,8 @@ export function createNotificationService(db: Kysely<DB>) {
           body: r.body,
           audience: r.audience as AnnouncementDto['audience'],
           recipients: r.recipients,
+          sendEmail: r.send_email,
+          emailRecipients: r.email_recipients,
           createdAt: iso(r.created_at)!,
           createdByName: r.first_name ? `${r.first_name} ${r.last_name ?? ''}`.trim() : null,
         }));

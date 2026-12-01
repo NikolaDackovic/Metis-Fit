@@ -101,6 +101,8 @@ export const createAnnouncementBody = z.object({
     .min(1, { error: 'validation.required' })
     .max(1000, { error: 'validation.too_long' }),
   audience: z.enum(ANNOUNCEMENT_AUDIENCES),
+  /** Also by email: reaches members without the app too (not those who unsubscribed). */
+  sendEmail: z.boolean().default(false),
 });
 export type CreateAnnouncementBody = z.infer<typeof createAnnouncementBody>;
 export const announcementDto = z.object({
@@ -109,6 +111,8 @@ export const announcementDto = z.object({
   body: z.string(),
   audience: z.enum(ANNOUNCEMENT_AUDIENCES),
   recipients: z.number(),
+  sendEmail: z.boolean(),
+  emailRecipients: z.number(),
   createdAt: z.string(),
   createdByName: z.string().nullable(),
 });
@@ -175,3 +179,33 @@ export const webPushBody = z.object({
   keys: z.object({ p256dh: z.string().min(10).max(200), auth: z.string().min(4).max(100) }),
 });
 export const webPushRemoveBody = z.object({ endpoint: z.string().url().max(1000) });
+
+// ── Emails to members ─────────────────────────────────────────────────────────
+/** The gym's automatic emails (both on unless the owner turns them off). */
+export const emailSettingsBody = z.object({
+  membershipExpiring: z.boolean(),
+  paymentReceipt: z.boolean(),
+});
+export type EmailSettingsBody = z.infer<typeof emailSettingsBody>;
+export const emailSettingsDto = emailSettingsBody.extend({
+  /** Whether the server can send at all (a provider key is configured). */
+  sendingReady: z.boolean(),
+  /** Last 30 days. */
+  stats: z.object({
+    sent: z.number(),
+    pending: z.number(),
+    failed: z.number(),
+    skipped: z.number(),
+  }),
+  recent: z.array(
+    z.object({
+      id: z.string(),
+      kind: z.enum(['announcement', 'membership_expiring', 'payment_receipt']),
+      memberName: z.string(),
+      status: z.enum(['pending', 'sent', 'failed', 'skipped', 'expired']),
+      skipReason: z.string().nullable(),
+      createdAt: z.string(),
+    }),
+  ),
+});
+export type EmailSettingsDto = z.infer<typeof emailSettingsDto>;

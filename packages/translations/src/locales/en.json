@@ -1306,7 +1306,11 @@
       "recipients": "recipients: {{count}}",
       "empty": "You have not sent any announcements yet.",
       "confirm": "The message is sent immediately and cannot be recalled.",
-      "audience_marketing": "Only members who want offers (marketing consent)"
+      "audience_marketing": "Only members who want offers (marketing consent)",
+      "by_email": "Also send by email",
+      "by_email_hint": "Also reaches members without the app who have an email. Not sent to those who unsubscribed.",
+      "sent_email": "Sent to the app: {{count}}, by email: {{emails}}",
+      "email_recipients": "by email: {{count}}"
     },
     "promos": {
       "title": "Promo codes",
@@ -2400,6 +2404,36 @@
         "plan": "Package",
         "validUntil": "Valid until",
         "note": "Note"
+      }
+    },
+    "email": {
+      "title": "Emails to members",
+      "not_ready": "Email sending is not turned on on the server yet. Emails wait in the queue and expire after two days.",
+      "expiring": "Membership ending",
+      "expiring_hint": "Automatic email 7 and 3 days before the end, if the member has no next membership yet.",
+      "receipt": "Payment confirmation",
+      "receipt_hint": "Email right after every recorded payment (not a fiscal receipt).",
+      "stat_sent": "Sent: {{count}}",
+      "stat_pending": "Queued: {{count}}",
+      "stat_failed": "Failed: {{count}}",
+      "stat_skipped": "Skipped: {{count}}",
+      "last_30": "last 30 days",
+      "saved": "Saved",
+      "kind": {
+        "announcement": "Announcement",
+        "membership_expiring": "Membership ending",
+        "payment_receipt": "Payment confirmation"
+      },
+      "status": {
+        "pending": "Queued",
+        "sent": "Sent",
+        "failed": "Failed",
+        "skipped": "Skipped",
+        "expired": "Expired"
+      },
+      "skip": {
+        "no_email": "No email",
+        "unsubscribed": "Unsubscribed"
       }
     }
   },
@@ -3977,6 +4011,37 @@
       "available": "Working",
       "maintenance": "In maintenance",
       "out_of_service": "Out of service"
+    }
+  },
+  "email": {
+    "common": {
+      "greeting": "Hi {{name}},",
+      "open_app": "Open the app",
+      "footer": "This email is sent to you by {{club}} through the Metis Fit app.",
+      "unsubscribe": "I do not want emails from the gym"
+    },
+    "membership_expiring": {
+      "subject": "{{club}}: your membership ends in {{days}} days",
+      "heading": "Your membership ends soon",
+      "body": "Your {{plan}} membership is valid for {{days}} more days, until {{endDate}}. Renew it at the front desk so your training does not stop.",
+      "button": "View membership"
+    },
+    "payment_receipt": {
+      "subject": "{{club}}: payment confirmation",
+      "heading": "Payment received",
+      "body": "Thank you! We recorded your payment of {{amount}} on {{date}}.",
+      "plan": "For: {{plan}}",
+      "plan_until": "For: {{plan}}, valid until {{endDate}}",
+      "note": "This confirms a recorded payment. It is not a fiscal receipt."
+    },
+    "unsubscribe": {
+      "ask_title": "Unsubscribe from emails",
+      "ask_text": "You will no longer get messages from {{club}} by email. Payment confirmations will still be sent.",
+      "confirm": "Unsubscribe me",
+      "done_title": "You are unsubscribed",
+      "done_text": "We will no longer email you messages from {{club}}. Payment confirmations will still be sent.",
+      "bad_title": "This link is not valid",
+      "bad_text": "This unsubscribe link does not work. Please ask the gym at the front desk."
     }
   }
 }

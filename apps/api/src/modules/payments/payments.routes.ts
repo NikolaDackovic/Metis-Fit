@@ -9,6 +9,7 @@ import {
 } from '@grit/validation';
 import { access, defineRoute } from '../../shared/route';
 import { createPaymentsService } from './payments.service';
+import { emailNow } from '../email/email';
 
 // Payment records are an internal ledger, NOT fiscal receipts (docs/BUSINESS_RULES.md §3).
 const tags = ['Payments'];
@@ -36,7 +37,7 @@ export const paymentsRoutes = [
     body: recordPaymentBody,
     response: paymentDto,
     handler: async ({ body, actor, req, deps }) => ({
-      data: await createPaymentsService(deps.db).record(actor!, req, body),
+      data: await createPaymentsService(deps.db).record(actor!, req, body).finally(emailNow),
       status: 201,
     }),
   }),

@@ -2945,7 +2945,11 @@
       "recipients": "destinatarios: {{count}}",
       "empty": "Aún no has enviado avisos.",
       "confirm": "El mensaje se envía al instante y no se puede retirar.",
-      "audience_marketing": "Solo socios que quieren ofertas (consentimiento de marketing)"
+      "audience_marketing": "Solo socios que quieren ofertas (consentimiento de marketing)",
+      "by_email": "Enviar también por correo",
+      "by_email_hint": "También llega a socios sin la app que tienen correo. No se envía a quienes se dieron de baja.",
+      "sent_email": "A la app: {{count}}, por correo: {{emails}}",
+      "email_recipients": "por correo: {{count}}"
     },
     "promos": {
       "title": "Códigos promocionales",
@@ -3983,6 +3987,67 @@
         "validUntil": "Válido hasta",
         "note": "Nota"
       }
+    },
+    "email": {
+      "title": "Correos a los socios",
+      "not_ready": "El envío de correos aún no está activado en el servidor. Los correos esperan en cola y caducan a los dos días.",
+      "expiring": "Membresía por vencer",
+      "expiring_hint": "Correo automático 7 y 3 días antes del final, si el socio aún no tiene la siguiente membresía.",
+      "receipt": "Confirmación de pago",
+      "receipt_hint": "Correo justo después de cada pago registrado (no es un recibo fiscal).",
+      "stat_sent": "Enviados: {{count}}",
+      "stat_pending": "En cola: {{count}}",
+      "stat_failed": "Fallidos: {{count}}",
+      "stat_skipped": "Omitidos: {{count}}",
+      "last_30": "últimos 30 días",
+      "saved": "Guardado",
+      "kind": {
+        "announcement": "Aviso",
+        "membership_expiring": "Membresía por vencer",
+        "payment_receipt": "Confirmación de pago"
+      },
+      "status": {
+        "pending": "En cola",
+        "sent": "Enviado",
+        "failed": "Fallido",
+        "skipped": "Omitido",
+        "expired": "Caducado"
+      },
+      "skip": {
+        "no_email": "Sin correo",
+        "unsubscribed": "Dado de baja"
+      }
+    }
+  },
+  "email": {
+    "common": {
+      "greeting": "Hola, {{name}}:",
+      "open_app": "Abrir la app",
+      "footer": "Este correo te lo envía {{club}} a través de la app Metis Fit.",
+      "unsubscribe": "No quiero correos del gimnasio"
+    },
+    "membership_expiring": {
+      "subject": "{{club}}: tu membresía termina en {{days}} días",
+      "heading": "Tu membresía termina pronto",
+      "body": "Tu membresía {{plan}} es válida {{days}} días más, hasta el {{endDate}}. Renuévala en recepción para no interrumpir tu entrenamiento.",
+      "button": "Ver membresía"
+    },
+    "payment_receipt": {
+      "subject": "{{club}}: confirmación de pago",
+      "heading": "Pago recibido",
+      "body": "¡Gracias! Registramos tu pago de {{amount}} el {{date}}.",
+      "plan": "Por: {{plan}}",
+      "plan_until": "Por: {{plan}}, válida hasta el {{endDate}}",
+      "note": "Esto confirma un pago registrado. No es un recibo fiscal."
+    },
+    "unsubscribe": {
+      "ask_title": "Darse de baja de los correos",
+      "ask_text": "Ya no recibirás mensajes de {{club}} por correo. Las confirmaciones de pago seguirán llegando.",
+      "confirm": "Darme de baja",
+      "done_title": "Te has dado de baja",
+      "done_text": "Ya no te enviaremos mensajes de {{club}} por correo. Las confirmaciones de pago seguirán llegando.",
+      "bad_title": "El enlace no es válido",
+      "bad_text": "Este enlace para darse de baja no funciona. Consulta en la recepción del gimnasio."
     }
   }
 }

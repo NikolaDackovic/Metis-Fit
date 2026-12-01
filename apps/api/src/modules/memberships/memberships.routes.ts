@@ -7,6 +7,7 @@ import {
 } from '@grit/validation';
 import { access, defineRoute } from '../../shared/route';
 import { createMembershipsService } from './memberships.service';
+import { emailNow } from '../email/email';
 
 const tags = ['Memberships'];
 
@@ -33,7 +34,9 @@ export const membershipsRoutes = [
     body: assignMembershipBody,
     response: membershipDto,
     handler: async ({ params, body, actor, req, deps }) => ({
-      data: await createMembershipsService(deps.db).assign(actor!, req, params.id, body),
+      data: await createMembershipsService(deps.db)
+        .assign(actor!, req, params.id, body)
+        .finally(emailNow),
       status: 201,
     }),
   }),

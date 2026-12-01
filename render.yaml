@@ -45,6 +45,16 @@ services:
         value: true
       - key: PUSH_PROVIDER
         value: none
+      - key: EMAIL_PROVIDER
+        value: resend
+      - key: EMAIL_FROM
+        value: fit@metis.rs
+      - key: APP_PUBLIC_URL
+        value: https://fit.metis.rs
+      - key: API_PUBLIC_URL
+        value: https://api.fit.metis.rs
+      - key: RESEND_API_KEY
+        sync: false
       - key: QR_TOKEN_SECRET
         generateValue: true
       # From the Supabase project (Settings → Database / API); entered in the Render dashboard.

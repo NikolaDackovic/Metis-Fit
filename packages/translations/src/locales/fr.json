@@ -2987,7 +2987,11 @@
       "recipients": "destinataires : {{count}}",
       "empty": "Tu n’as encore envoyé aucune annonce.",
       "confirm": "Le message est envoyé immédiatement et ne peut pas être retiré.",
-      "audience_marketing": "Seulement les membres qui veulent des offres (consentement marketing)"
+      "audience_marketing": "Seulement les membres qui veulent des offres (consentement marketing)",
+      "by_email": "Envoyer aussi par e-mail",
+      "by_email_hint": "Atteint aussi les membres sans l'app qui ont un e-mail. Pas envoyé à ceux qui se sont désabonnés.",
+      "sent_email": "Dans l'app : {{count}}, par e-mail : {{emails}}",
+      "email_recipients": "par e-mail : {{count}}"
     },
     "promos": {
       "title": "Codes promo",
@@ -4032,6 +4036,67 @@
         "validUntil": "Valable jusqu’au",
         "note": "Note"
       }
+    },
+    "email": {
+      "title": "E-mails aux membres",
+      "not_ready": "L'envoi d'e-mails n'est pas encore activé sur le serveur. Les e-mails attendent en file et expirent après deux jours.",
+      "expiring": "Fin d'abonnement",
+      "expiring_hint": "E-mail automatique 7 et 3 jours avant la fin, si le membre n'a pas encore d'abonnement suivant.",
+      "receipt": "Confirmation de paiement",
+      "receipt_hint": "E-mail juste après chaque paiement enregistré (ce n'est pas un reçu fiscal).",
+      "stat_sent": "Envoyés : {{count}}",
+      "stat_pending": "En file : {{count}}",
+      "stat_failed": "Échecs : {{count}}",
+      "stat_skipped": "Ignorés : {{count}}",
+      "last_30": "30 derniers jours",
+      "saved": "Enregistré",
+      "kind": {
+        "announcement": "Annonce",
+        "membership_expiring": "Fin d'abonnement",
+        "payment_receipt": "Confirmation de paiement"
+      },
+      "status": {
+        "pending": "En file",
+        "sent": "Envoyé",
+        "failed": "Échec",
+        "skipped": "Ignoré",
+        "expired": "Expiré"
+      },
+      "skip": {
+        "no_email": "Pas d'e-mail",
+        "unsubscribed": "Désabonné"
+      }
+    }
+  },
+  "email": {
+    "common": {
+      "greeting": "Bonjour {{name}},",
+      "open_app": "Ouvrir l'app",
+      "footer": "Cet e-mail t'est envoyé par {{club}} via l'app Metis Fit.",
+      "unsubscribe": "Je ne veux plus d'e-mails de la salle"
+    },
+    "membership_expiring": {
+      "subject": "{{club}} : ton abonnement se termine dans {{days}} jours",
+      "heading": "Ton abonnement se termine bientôt",
+      "body": "Ton abonnement {{plan}} est valable encore {{days}} jours, jusqu'au {{endDate}}. Renouvelle-le à l'accueil pour ne pas interrompre ton entraînement.",
+      "button": "Voir l'abonnement"
+    },
+    "payment_receipt": {
+      "subject": "{{club}} : confirmation de paiement",
+      "heading": "Paiement reçu",
+      "body": "Merci ! Nous avons enregistré ton paiement de {{amount}} le {{date}}.",
+      "plan": "Pour : {{plan}}",
+      "plan_until": "Pour : {{plan}}, valable jusqu'au {{endDate}}",
+      "note": "Ceci confirme un paiement enregistré. Ce n'est pas un reçu fiscal."
+    },
+    "unsubscribe": {
+      "ask_title": "Se désabonner des e-mails",
+      "ask_text": "Tu ne recevras plus les messages de {{club}} par e-mail. Les confirmations de paiement continueront.",
+      "confirm": "Me désabonner",
+      "done_title": "Tu es désabonné",
+      "done_text": "Nous ne t’enverrons plus les messages de {{club}} par e-mail. Les confirmations de paiement continueront.",
+      "bad_title": "Le lien n'est pas valide",
+      "bad_text": "Ce lien de désabonnement ne fonctionne pas. Adresse-toi à l'accueil de la salle."
     }
   }
 }

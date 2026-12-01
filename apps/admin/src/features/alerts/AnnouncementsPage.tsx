@@ -1,6 +1,7 @@
 import type { AnnouncementDto, CreateAnnouncementBody } from '@grit/validation';
+import { EmailSettingsCard } from './EmailSettingsCard';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Megaphone, Send } from 'lucide-react';
+import { Mail, Megaphone, Send } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/Badge';
@@ -31,13 +32,23 @@ export function AnnouncementsPage() {
     title: '',
     body: '',
     audience: 'all',
+    sendEmail: false,
   });
   const send = useMutation({
-    mutationFn: () => api.post<{ id: string; recipients: number }>('/admin/announcements', form),
+    mutationFn: () =>
+      api.post<{ id: string; recipients: number; emailRecipients: number }>(
+        '/admin/announcements',
+        form,
+      ),
     onSuccess: (r) => {
-      toast.success(t('admin.announcements.sent', { count: r.recipients }));
-      setForm({ title: '', body: '', audience: form.audience });
+      toast.success(
+        form.sendEmail
+          ? t('admin.announcements.sent_email', { count: r.recipients, emails: r.emailRecipients })
+          : t('admin.announcements.sent', { count: r.recipients }),
+      );
+      setForm({ title: '', body: '', audience: form.audience, sendEmail: form.sendEmail });
       void qc.invalidateQueries({ queryKey: ['announcements'] });
+      void qc.invalidateQueries({ queryKey: ['email-settings'] });
     },
   });
   const valid = form.title.trim().length > 0 && form.body.trim().length > 0;
@@ -97,6 +108,20 @@ export function AnnouncementsPage() {
                 </Select>
               )}
             </Field>
+            <label className="flex items-start gap-2 rounded-md border border-border-subtle p-3 text-sm">
+              <input
+                type="checkbox"
+                className="mt-0.5 size-4 shrink-0 accent-[var(--color-accent-500)]"
+                checked={form.sendEmail}
+                onChange={(e) => setForm({ ...form, sendEmail: e.target.checked })}
+              />
+              <span>
+                <span className="font-semibold">{t('admin.announcements.by_email')}</span>
+                <span className="block text-xs text-text-secondary">
+                  {t('admin.announcements.by_email_hint')}
+                </span>
+              </span>
+            </label>
             <p className="text-xs text-text-secondary">{t('admin.announcements.confirm')}</p>
             {send.error && (
               <p role="alert" className="text-sm text-status-danger">
@@ -137,6 +162,12 @@ export function AnnouncementsPage() {
                     {f.dateTime(a.createdAt)}
                     {a.createdByName ? ` · ${a.createdByName}` : ''} ·{' '}
                     {t('admin.announcements.recipients', { count: a.recipients })}
+                    {a.sendEmail && (
+                      <span className="ms-2 inline-flex items-center gap-1">
+                        <Mail className="size-3" aria-hidden />
+                        {t('admin.announcements.email_recipients', { count: a.emailRecipients })}
+                      </span>
+                    )}
                   </p>
                 </li>
               ))}
@@ -144,6 +175,7 @@ export function AnnouncementsPage() {
           )}
         </Card>
       </div>
+      <EmailSettingsCard />
     </>
   );
 }

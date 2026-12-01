@@ -1,7 +1,9 @@
-# Email preko Resend-a (potvrda naloga, nova lozinka, promena email-a)
+# Email preko Resend-a
 
-Sve mejlove za nalog šalje Supabase Auth. API ne šalje mejlove, pa je dovoljno da Supabase šalje
-preko Resend-a (SMTP). Bez toga Supabase pušta samo nekoliko mejlova na sat i registracija zapinje.
+Postoje dve vrste mejlova:
+
+- **Nalog** (potvrda naloga, nova lozinka, promena email-a): šalje ih Supabase Auth preko SMTP-a (koraci 1 do 5).
+- **Teretana članovima** (obaveštenja iz admina, članarina ističe za 7 i 3 dana, potvrda uplate): šalje ih API preko Resend API-ja (korak 7).
 
 Stanje 2026-11-30: DNS zapisi su upisani u Loopiju i vidljivi (DKIM, send, rsend). Zapisi sa
 `.send` pripadaju domenu send.metis.rs drugog projekta i ostaju.
@@ -75,3 +77,32 @@ Ako Supabase ne prihvati šablon u polju Subject, upišite običan naslov, npr. 
 3. Posle potvrde nalog radi bez teretane: trening, ishrana, Moj dan i napredak. Teretana se bira
    kasnije u Profil → Teretana.
 4. Proverite i "Zaboravljena lozinka?" na ekranu prijave.
+
+## 7. API: mejlovi teretane članovima
+
+API šalje tri vrste mejlova u ime teretane (ime teretane je pošiljalac, adresa `fit@metis.rs`,
+odgovor ide na mejl teretane iz podešavanja kluba):
+
+| Mejl             | Kada                                                  | Isključuje se                 |
+| ---------------- | ----------------------------------------------------- | ----------------------------- |
+| Obaveštenje      | Admin → Obaveštenja, kvačica "Pošalji i mejlom"       | Ne šalje se bez kvačice       |
+| Članarina ističe | 7 i 3 dana pre kraja, ako član nema sledeću članarinu | Admin → Obaveštenja → Mejlovi |
+| Potvrda uplate   | Odmah posle svake uplate (recepcija, prodaja, online) | Admin → Obaveštenja → Mejlovi |
+
+Mejl stiže i članovima bez aplikacije (npr. uvezenim iz Excel-a), na jeziku naloga člana (bez
+naloga srpski). Svaki mejl osim potvrde uplate ima link za odjavu (i zaglavlje List-Unsubscribe
+za Gmail). Svaki mejl se prvo upiše u tabelu `email_outbox`, pa se ništa ne šalje dvaput.
+Neuspešan mejl se pokušava još dva puta (na 5 minuta); mejl stariji od dva dana se ne šalje.
+
+Uključivanje na Render-u (servis metis-api, Environment):
+
+| Promenljiva      | Vrednost                                          |
+| ---------------- | ------------------------------------------------- |
+| `EMAIL_PROVIDER` | `resend`                                          |
+| `RESEND_API_KEY` | novi ključ iz Resend-a (Sending access, metis.rs) |
+| `EMAIL_FROM`     | `fit@metis.rs`                                    |
+| `APP_PUBLIC_URL` | `https://fit.metis.rs`                            |
+| `API_PUBLIC_URL` | `https://api.fit.metis.rs`                        |
+
+Za API napravite poseban ključ (npr. `metis-api`), ne onaj od Supabase-a, da se može ugasiti
+posebno. Dok ključ nije upisan, admin prikazuje upozorenje i mejlovi čekaju u redu.

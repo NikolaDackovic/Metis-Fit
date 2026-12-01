@@ -9,6 +9,7 @@ import { ratingRoutes } from './ratings/ratings.routes';
 import { messageRoutes } from './messages/messages.routes';
 import { availabilityRoutes } from './availability/availability.routes';
 import { calendarRoutes } from './calendar/calendar.routes';
+import { emailRoutes } from './email/email.routes';
 import { cafeRoutes } from './cafe/cafe.routes';
 import { classesRoutes } from './classes/classes.routes';
 import { notificationsRoutes } from './notifications/notifications.routes';
@@ -68,6 +69,7 @@ export const allRoutes: RouteDef[] = [
   ...messageRoutes,
   ...availabilityRoutes,
   ...calendarRoutes,
+  ...emailRoutes,
   ...wellbeingRoutes,
   ...cafeRoutes,
   ...servicesRoutes,

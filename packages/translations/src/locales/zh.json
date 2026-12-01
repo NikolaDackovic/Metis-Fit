@@ -2901,7 +2901,11 @@
       "recipients": "收件人：{{count}}",
       "empty": "你还没有发送过公告。",
       "confirm": "消息会立即发送，且无法撤回。",
-      "audience_marketing": "仅限希望接收优惠的会员（营销同意）"
+      "audience_marketing": "仅限希望接收优惠的会员（营销同意）",
+      "by_email": "同时通过邮件发送",
+      "by_email_hint": "没有应用但有邮箱的会员也能收到。已取消订阅的人不会收到。",
+      "sent_email": "应用内：{{count}}，邮件：{{emails}}",
+      "email_recipients": "邮件：{{count}}"
     },
     "promos": {
       "title": "优惠码",
@@ -3922,6 +3926,67 @@
         "validUntil": "有效期至",
         "note": "备注"
       }
+    },
+    "email": {
+      "title": "发送给会员的邮件",
+      "not_ready": "服务器尚未开启邮件发送。邮件会在队列中等待，两天后过期。",
+      "expiring": "会籍即将到期",
+      "expiring_hint": "到期前 7 天和 3 天自动发送邮件（如果会员还没有下一份会籍）。",
+      "receipt": "付款确认",
+      "receipt_hint": "每笔付款记录后立即发送邮件（不是税务发票）。",
+      "stat_sent": "已发送：{{count}}",
+      "stat_pending": "排队中：{{count}}",
+      "stat_failed": "失败：{{count}}",
+      "stat_skipped": "已跳过：{{count}}",
+      "last_30": "最近 30 天",
+      "saved": "已保存",
+      "kind": {
+        "announcement": "通知",
+        "membership_expiring": "会籍即将到期",
+        "payment_receipt": "付款确认"
+      },
+      "status": {
+        "pending": "排队中",
+        "sent": "已发送",
+        "failed": "失败",
+        "skipped": "已跳过",
+        "expired": "已过期"
+      },
+      "skip": {
+        "no_email": "无邮箱",
+        "unsubscribed": "已取消订阅"
+      }
+    }
+  },
+  "email": {
+    "common": {
+      "greeting": "{{name}}，您好：",
+      "open_app": "打开应用",
+      "footer": "此邮件由 {{club}} 通过 Metis Fit 应用发送给您。",
+      "unsubscribe": "我不想再收到健身房的邮件"
+    },
+    "membership_expiring": {
+      "subject": "{{club}}：您的会籍将在 {{days}} 天后到期",
+      "heading": "您的会籍即将到期",
+      "body": "您的 {{plan}} 会籍还剩 {{days}} 天，有效期至 {{endDate}}。请到前台续费，以免训练中断。",
+      "button": "查看会籍"
+    },
+    "payment_receipt": {
+      "subject": "{{club}}：付款确认",
+      "heading": "已收到付款",
+      "body": "谢谢！我们已于 {{date}} 记录您的付款 {{amount}}。",
+      "plan": "用于：{{plan}}",
+      "plan_until": "用于：{{plan}}，有效期至 {{endDate}}",
+      "note": "这是已记录付款的确认，不是税务发票。"
+    },
+    "unsubscribe": {
+      "ask_title": "取消订阅邮件",
+      "ask_text": "您将不再通过邮件收到 {{club}} 的消息。付款确认仍会发送。",
+      "confirm": "取消订阅",
+      "done_title": "已取消订阅",
+      "done_text": "我们将不再通过邮件向您发送 {{club}} 的消息。付款确认仍会发送。",
+      "bad_title": "链接无效",
+      "bad_text": "此取消订阅链接无效。请联系健身房前台。"
     }
   }
 }

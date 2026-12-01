@@ -4,6 +4,8 @@ import type { DB } from '@grit/database';
 import { categoryAllowed, pushStateFor } from './notify';
 import { awardChallenges } from '../challenges/challenges.service';
 import { deliverPending, type PushSender } from './push';
+import { deliverEmails } from '../email/email';
+import { queueExpiringEmails, queueReceiptEmails } from '../email/email.jobs';
 
 /**
  * Scheduled automations. Each is one set-based INSERT … SELECT with a dedupe key, so running
@@ -278,6 +280,7 @@ async function trainerDay(db: Kysely<DB>, at: Date) {
 export interface JobResult {
   created: number;
   pushed: number;
+  emailed: number;
 }
 
 /** Water at 11, 14, 17 and 20 h (first half hour) for those who asked, while today's goal is not met. */
@@ -356,7 +359,13 @@ export async function runNotificationJobs(
     db,
   );
   const pushed = await deliverPending(db, push);
-  return { created, pushed };
+  // Emails (Resend): membership ending and payment receipts, then everything queued.
+  for (const job of [queueExpiringEmails, queueReceiptEmails]) {
+    const r = await job(db);
+    created += Number(r.numAffectedRows ?? 0);
+  }
+  const emailed = await deliverEmails(db);
+  return { created, pushed, emailed };
 }
 
 /**
@@ -379,7 +388,7 @@ export function startNotificationScheduler(
         if (!got.rows[0]?.ok) return;
         try {
           const r = await runNotificationJobs(conn, push);
-          if (r.created || r.pushed) logger.info(r, 'notification jobs');
+          if (r.created || r.pushed || r.emailed) logger.info(r, 'notification jobs');
         } finally {
           await sql`select pg_advisory_unlock(${LOCK})`.execute(conn);
         }
