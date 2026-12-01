@@ -96,10 +96,10 @@ export function WorkoutLog({ header }: { header: ReactNode }) {
           {!active && history.isSuccess && allSynced.length === 0 && pending.length === 0 && (
             <Card style={{ gap: 12 }}>
               <Text style={type.h3}>{t('app.log.first_title')}</Text>
-              {[1, 2, 3].map((n) => (
-                <View key={n} style={styles.step}>
-                  <Text style={styles.stepNum}>{n}</Text>
-                  <Text style={[type.body, { flex: 1 }]}>{t('app.log.first_' + n)}</Text>
+              {[t('app.log.first_1'), t('app.log.first_2'), t('app.log.first_3')].map((s, i) => (
+                <View key={i} style={styles.step}>
+                  <Text style={styles.stepNum}>{i + 1}</Text>
+                  <Text style={[type.body, { flex: 1 }]}>{s}</Text>
                 </View>
               ))}
             </Card>

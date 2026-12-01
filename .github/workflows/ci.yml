@@ -52,3 +52,72 @@ jobs:
       - uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  e2e:
+    # Main flows in a real browser (admin + member app + API) on a fresh database with DEV login:
+    # sign-in, QR entry, class booking, payment at the desk, café order. apps/e2e/README.md
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      E2E_API_URL: http://localhost:4000/v1
+      E2E_ADMIN_URL: http://localhost:5180
+      E2E_APP_URL: http://localhost:8081
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Database (fresh, with seed and dev accounts)
+        run: |
+          nohup pnpm db:dev --reset > db.log 2>&1 &
+          for i in $(seq 1 90); do grep -q "dev database ready" db.log && break; sleep 2; done
+          cat db.log
+
+      - name: API (development mode, DEV login)
+        env:
+          NODE_ENV: development
+          PORT: 4000
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:54322/grit
+          SUPABASE_JWT_SECRET: ci-only-secret-not-used-anywhere-else-0123456789
+          QR_TOKEN_SECRET: ci-only-qr-secret-not-used-anywhere-else-0123456789
+          CORS_ORIGINS: http://localhost:5180,http://localhost:8081
+          DEV_LOGIN: 'true'
+          REQUIRE_MFA_FOR_ADMIN: 'true'
+          LOG_LEVEL: warn
+        run: |
+          cd apps/api
+          nohup pnpm exec tsx src/server.ts > ../../api.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:4000/health && break; sleep 2; done
+
+      - name: Admin and member app (built like production, DEV sign-in)
+        env:
+          VITE_API_URL: http://localhost:4000/v1
+          VITE_AUTH_MODE: dev
+          VITE_MEMBER_APP_URL: http://localhost:8081
+          EXPO_PUBLIC_API_URL: http://localhost:4000/v1
+          EXPO_PUBLIC_AUTH_MODE: dev
+        run: |
+          pnpm --filter @grit/admin exec vite build
+          pnpm --filter @grit/mobile export:web
+          nohup npx --yes serve@14.2.4 -s apps/admin/dist -l 5180 > admin.log 2>&1 &
+          nohup npx --yes serve@14.2.4 -s apps/mobile/dist -l 8081 > app.log 2>&1 &
+          for p in 5180 8081; do for i in $(seq 1 30); do curl -sf http://localhost:$p > /dev/null && break; sleep 1; done; done
+
+      - run: pnpm --filter @grit/e2e exec playwright install --with-deps chromium
+      - run: pnpm --filter @grit/e2e e2e
+
+      - name: Logs
+        if: failure()
+        run: tail -n 80 db.log api.log admin.log app.log || true
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-report
+          path: |
+            apps/e2e/playwright-report
+            apps/e2e/test-results
+          retention-days: 7
