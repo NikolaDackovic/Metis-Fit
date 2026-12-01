@@ -29,6 +29,8 @@ const envSchema = z
           .filter(Boolean),
       ),
     REQUIRE_MFA_FOR_ADMIN: bool.default(true),
+    /** The platform owner (all gyms) always needs a second factor; only tests may turn it off. */
+    REQUIRE_MFA_FOR_PLATFORM: bool.default(true),
     /**
      * LOCAL DEVELOPMENT ONLY: enables POST /v1/dev/login, which signs HS256 tokens with
      * SUPABASE_JWT_SECRET for seeded dev users, so the stack runs without a Supabase project.

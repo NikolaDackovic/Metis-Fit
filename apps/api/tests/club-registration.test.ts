@@ -8,7 +8,7 @@ let platform: TestUser;
 
 beforeAll(async () => {
   h = await createHarness();
-  platform = await h.user();
+  platform = await h.user({ aal: 'aal2' });
   await h.db.insertInto('platform_admins').values({ user_id: platform.userId }).execute();
 });
 afterAll(async () => h?.close());

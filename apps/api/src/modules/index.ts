@@ -10,6 +10,7 @@ import { messageRoutes } from './messages/messages.routes';
 import { availabilityRoutes } from './availability/availability.routes';
 import { calendarRoutes } from './calendar/calendar.routes';
 import { emailRoutes } from './email/email.routes';
+import { platformRoutes } from './platform/platform.routes';
 import { cafeRoutes } from './cafe/cafe.routes';
 import { classesRoutes } from './classes/classes.routes';
 import { notificationsRoutes } from './notifications/notifications.routes';
@@ -70,6 +71,7 @@ export const allRoutes: RouteDef[] = [
   ...availabilityRoutes,
   ...calendarRoutes,
   ...emailRoutes,
+  ...platformRoutes,
   ...wellbeingRoutes,
   ...cafeRoutes,
   ...servicesRoutes,

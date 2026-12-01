@@ -35,7 +35,8 @@ export interface AppDeps {
   db: Kysely<DB>;
   verifyToken: TokenVerifier;
   logger: Logger;
-  env: Pick<Env, 'NODE_ENV' | 'CORS_ORIGINS' | 'REQUIRE_MFA_FOR_ADMIN'>;
+  env: Pick<Env, 'NODE_ENV' | 'CORS_ORIGINS' | 'REQUIRE_MFA_FOR_ADMIN'> &
+    Partial<Pick<Env, 'REQUIRE_MFA_FOR_PLATFORM'>>;
   /** Local development only (see modules/dev/dev-login.ts). Never set in staging/production. */
   devLogin?: { jwtSecret: string };
   /** HMAC secret for QR access tokens (docs/SECURITY.md §5). */
@@ -74,6 +75,10 @@ function authorize(route: RouteDef, actor: Actor | null, deps: AppDeps): void {
   if (route.access.kind === 'self') return;
   if (route.access.kind === 'platform') {
     if (!actor.isPlatformAdmin) throw new AppError('FORBIDDEN', 'errors.auth.forbidden');
+    // The platform owner sees every gym: always a second factor (authenticator code), even
+    // when the gyms' own admin does not require one.
+    if ((deps.env.REQUIRE_MFA_FOR_PLATFORM ?? true) && actor.aal !== 'aal2')
+      throw new AppError('MFA_REQUIRED', 'errors.auth.mfa_required');
     return;
   }
   if (!actor.permissions.has(route.access.permission)) {

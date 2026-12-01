@@ -1059,6 +1059,41 @@ export interface PlatformAdmins {
   user_id: string;
 }
 
+export interface PlatformClubAccounts {
+  billing_address: string | null;
+  club_id: string;
+  contact_email: string | null;
+  contact_name: string | null;
+  contact_phone: string | null;
+  currency: Generated<string>;
+  legal_name: string | null;
+  mb: string | null;
+  monthly_price: Generated<number>;
+  note: string | null;
+  paid_until: string | null;
+  pib: string | null;
+  plan: Generated<string>;
+  trial_until: string | null;
+  updated_at: Generated<Timestamp>;
+  updated_by: string | null;
+}
+
+export interface PlatformPayments {
+  amount: number;
+  club_id: string;
+  created_at: Generated<Timestamp>;
+  currency: Generated<string>;
+  id: Generated<string>;
+  months: Generated<number>;
+  note: string | null;
+  paid_on: string;
+  period_from: string | null;
+  period_to: string | null;
+  recorded_by: string | null;
+  void_reason: string | null;
+  voided_at: Timestamp | null;
+}
+
 export interface Profiles {
   avatar_path: string | null;
   birth_date: string | null;
@@ -1620,6 +1655,8 @@ export interface DB {
   payments: Payments;
   permissions: Permissions;
   platform_admins: PlatformAdmins;
+  platform_club_accounts: PlatformClubAccounts;
+  platform_payments: PlatformPayments;
   profiles: Profiles;
   progress_photos: ProgressPhotos;
   promo_codes: PromoCodes;

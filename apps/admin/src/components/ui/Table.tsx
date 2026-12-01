@@ -43,7 +43,9 @@ export function Th({ className, ...rest }: ThHTMLAttributes<HTMLTableCellElement
     <th
       scope="col"
       className={cn(
-        'sticky top-0 border-b border-border-strong bg-bg-surface px-4 py-2.5 text-start text-[11px] font-semibold tracking-wider whitespace-nowrap text-text-secondary uppercase',
+        'sticky top-0 border-b border-border-strong bg-bg-surface px-4 py-2.5 text-[11px] font-semibold tracking-wider whitespace-nowrap text-text-secondary uppercase',
+        // Left by default; a column aligned to the end or center keeps its own alignment.
+        !/\btext-(end|center|right)\b/.test(className ?? '') && 'text-start',
         className,
       )}
       {...rest}

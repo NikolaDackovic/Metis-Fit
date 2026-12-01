@@ -99,7 +99,13 @@ export async function adminPage(browser: Browser, width = 1366): Promise<Page> {
   const page = await ctx.newPage();
   await page.goto(URLS.admin);
   await page.getByRole('button', { name: tr('admin.login.submit') }).click();
-  await expect(page.getByRole('link', { name: tr('admin.nav.members') }).first()).toBeVisible();
+  // The dev owner is also the platform owner, so the first stop may be the platform overview.
+  await expect(
+    page
+      .getByRole('link', { name: tr('admin.nav.members') })
+      .or(page.getByRole('link', { name: tr('admin.pf.nav.gyms') }))
+      .first(),
+  ).toBeVisible();
   return page;
 }
 

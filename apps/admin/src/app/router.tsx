@@ -82,8 +82,20 @@ const ShiftsPage = lazy(() =>
 const OpenGymPage = lazy(() =>
   import('@/features/clubs/OpenGymPage').then((m) => ({ default: m.OpenGymPage })),
 );
-const PlatformPage = lazy(() =>
-  import('@/features/clubs/PlatformPage').then((m) => ({ default: m.PlatformPage })),
+const PlatformOverview = lazy(() =>
+  import('@/features/platform/OverviewPage').then((m) => ({ default: m.OverviewPage })),
+);
+const PlatformGyms = lazy(() =>
+  import('@/features/platform/GymsPage').then((m) => ({ default: m.GymsPage })),
+);
+const PlatformGym = lazy(() =>
+  import('@/features/platform/GymPage').then((m) => ({ default: m.GymPage })),
+);
+const PlatformPayments = lazy(() =>
+  import('@/features/platform/PaymentsPage').then((m) => ({ default: m.PaymentsPage })),
+);
+const PlatformSystem = lazy(() =>
+  import('@/features/platform/SystemPage').then((m) => ({ default: m.SystemPage })),
 );
 const SettingsPage = lazy(() =>
   import('@/features/settings/SettingsPage').then((m) => ({ default: m.SettingsPage })),
@@ -157,7 +169,13 @@ const router = createBrowserRouter([
       // Metis Fit platform: a separate screen, not inside any gym's admin.
       {
         element: <PlatformLayout />,
-        children: [{ path: 'platform', element: <PlatformPage /> }],
+        children: [
+          { path: 'platform', element: <PlatformOverview /> },
+          { path: 'platform/gyms', element: <PlatformGyms /> },
+          { path: 'platform/gyms/:id', element: <PlatformGym /> },
+          { path: 'platform/payments', element: <PlatformPayments /> },
+          { path: 'platform/system', element: <PlatformSystem /> },
+        ],
       },
       {
         element: <AppLayout />,

@@ -64,3 +64,4 @@ export * from './ratings';
 export * from './messages';
 export * from './availability';
 export * from './calendar';
+export * from './platform';

@@ -7,7 +7,7 @@ let member: TestUser;
 
 beforeAll(async () => {
   h = await createHarness();
-  platform = await h.user();
+  platform = await h.user({ aal: 'aal2' });
   member = await h.user({ member: true });
   await h.db.insertInto('platform_admins').values({ user_id: platform.userId }).execute();
 });
