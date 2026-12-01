@@ -6,3 +6,6 @@ supabase/.temp
 .tmp
 dist-preview
 .astro
+
+# Supabase email templates (Go templates, not plain HTML)
+docs/email-templates/

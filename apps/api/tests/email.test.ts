@@ -66,15 +66,12 @@ describe('emails to members', () => {
     const plain = `plain.${stamp}@test.rs`;
     await plainMember('Pera', plain);
     await plainMember('Bez', null, '+381601112233');
-    const r = await h.http
-      .post('/v1/admin/announcements')
-      .set(manager.auth)
-      .send({
-        title: 'Praznično radno vreme',
-        body: 'Sutra radimo 10-16 h.',
-        audience: 'all',
-        sendEmail: true,
-      });
+    const r = await h.http.post('/v1/admin/announcements').set(manager.auth).send({
+      title: 'Praznično radno vreme',
+      body: 'Sutra radimo 10-16 h.',
+      audience: 'all',
+      sendEmail: true,
+    });
     expect(r.status).toBe(201);
     expect(r.body.data.emailRecipients).toBeGreaterThanOrEqual(2);
     await deliverEmails(h.db);
