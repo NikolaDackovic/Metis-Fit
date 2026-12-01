@@ -99,8 +99,18 @@ const push = webPushKeys
 setPushNow(() => {
   void deliverPending(db, push).catch((err: unknown) => logger.warn({ err }, 'push now failed'));
 });
-if (env.EMAIL_PROVIDER === 'resend' && !env.RESEND_API_KEY)
-  logger.warn('EMAIL_PROVIDER=resend without RESEND_API_KEY: emails stay queued');
+// One line at start-up that says whether member emails go out (never the key itself).
+logger.info(
+  {
+    provider: env.EMAIL_PROVIDER,
+    keySet: Boolean(env.RESEND_API_KEY),
+    from: env.EMAIL_FROM,
+    appUrl: env.APP_PUBLIC_URL,
+  },
+  env.EMAIL_PROVIDER === 'resend' && env.RESEND_API_KEY
+    ? 'member emails: ON'
+    : 'member emails: OFF (set EMAIL_PROVIDER=resend and RESEND_API_KEY)',
+);
 // Emails to members (Resend). Without a key they stay queued and expire after two days.
 configureEmail({
   sender:
