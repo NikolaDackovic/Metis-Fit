@@ -56,7 +56,8 @@ jobs:
   e2e:
     # Main flows in a real browser (admin + member app + API) on a fresh database with DEV login:
     # sign-in, QR entry, class booking, payment at the desk, café order. apps/e2e/README.md
-    runs-on: ubuntu-latest
+    # Playwright browsers need a supported Ubuntu (ubuntu-latest moved to 26.04).
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       E2E_API_URL: http://localhost:4000/v1
